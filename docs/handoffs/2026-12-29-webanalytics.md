@@ -1,7 +1,7 @@
 # Handoff — Ekliptik Groove Web Analytics
 
 **Stand:** 2026-12-29  
-**Status:** Web Analytics ist im Vercel-Projekt aktiv und auf der Live-Seite eingebunden.  
+**Status:** Web Analytics ist live. Stand auf `main`: `f849a03`.  
 **Workspace:** `/Users/nilspocklitz/Desktop/Cursor Projekte/ekliptik-groove`  
 **Live:** https://ekliptik-groove.vercel.app/  
 **Repo:** https://github.com/N-i-l-s-P/ekliptik-groove (`origin`, Branch `main`)  
@@ -28,7 +28,7 @@ Besuche der statischen Seite mit Vercel Web Analytics im Free-Plan zählen. Kein
 
 - HTML-Snippet statt `@vercel/analytics`, weil das Projekt eine einzelne `index.html` ohne Build ist.
 - Eindeutiger Skriptpfad statt `/_vercel/insights/script.js`.
-- Zuerst per `vercel deploy --prod` live geschaltet, danach auf `main` bringen, damit der nächste Git-Deploy das Skript behält.
+- Zuerst per `vercel deploy --prod` live geschaltet, danach Commit `f849a03` auf `main` gepusht. Der Git-Deploy `ekliptik-groove-iyvvnio3h` ist Production und liefert das Skript weiter aus.
 
 ## Offen
 
