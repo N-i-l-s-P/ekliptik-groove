@@ -510,7 +510,29 @@
   .ring-card.active-track{border-color:color-mix(in srgb,var(--accent) 55%,transparent);box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent)}
   .ring-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
   .ring-dot{width:14px;height:14px;border-radius:50%;flex:0 0 auto;box-shadow:0 0 10px currentColor}
-  .ring-title{font-size:15px;font-weight:650;letter-spacing:.03em;white-space:nowrap}
+  .ring-title{font-size:15px;font-weight:650;letter-spacing:.03em;white-space:nowrap;
+    display:flex;align-items:baseline;min-width:0;max-width:100%}
+  .track-name-btn{
+    display:flex;align-items:baseline;min-width:0;max-width:min(46%,220px);
+    flex:0 1 auto;background:none;border:none;padding:2px 0;margin:0;color:inherit;
+    text-align:left;cursor:text;font:inherit;
+  }
+  .detail-head .track-name-input{flex:0 1 18ch}
+  .track-name-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .track-custom,.mixer-name .track-custom{
+    min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .track-role{
+    flex:0 0 auto;font-size:11px;font-weight:600;letter-spacing:.02em;
+    color:var(--faint);white-space:nowrap;
+  }
+  .track-name-input{
+    width:min(18ch,100%);max-width:100%;min-width:0;
+    font:650 15px/1.2 "Avenir Next","Segoe UI",system-ui,sans-serif;
+    color:var(--text);background:rgba(255,255,255,.04);
+    border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);
+    border-radius:8px;padding:3px 7px;
+  }
   .ring-voice{color:var(--faint);font-size:12px}
   .ring-head .spacer{flex:1}
   /* Detailkarten (Ring/Layer/Zelle/Ending) einzeln klappbar:
@@ -967,9 +989,11 @@
       color-mix(in srgb,var(--accent) 10%,transparent),
       rgba(255,255,255,.018));
   }
-  .mixer-head{display:flex;align-items:center;gap:7px;min-height:22px}
+  .mixer-head{display:flex;align-items:center;gap:7px;min-height:22px;min-width:0;width:100%}
   .mixer-head .ring-dot{width:11px;height:11px}
-  .mixer-name{font-size:13.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap}
+  .mixer-name{font-size:13.5px;font-weight:700;letter-spacing:.03em;white-space:nowrap;
+    display:flex;align-items:baseline;min-width:0;flex:1 1 auto;overflow:hidden}
+  .mixer-name .track-role{font-size:10.5px;font-weight:650}
   .effect-channel .mixer-name{color:var(--accent);text-transform:uppercase;letter-spacing:.1em;font-size:12.5px}
   .mixer-status{
     font-size:10.5px;font-weight:650;letter-spacing:.08em;
@@ -1437,7 +1461,8 @@
     .detail-head{gap:5px;flex-wrap:wrap;justify-content:flex-end}
     .detail-head .color-dot-btn{margin-right:auto}
     .detail-toggle{gap:6px;padding-inline:4px;flex:1 1 96px}
-    .ring-title{white-space:normal;overflow-wrap:anywhere}
+    .ring-title{white-space:nowrap;overflow:hidden}
+    .track-name-btn{max-width:100%}
     .detail-summary{
       white-space:normal;overflow:visible;text-overflow:clip;
       font-size:11.5px;line-height:1.3;
@@ -1805,6 +1830,7 @@
   <div class="info-body">
     <h2 id="infoTitle">So funktioniert Ekliptik Groove</h2>
     <p>Drei Modi, ein Kern: <strong>Orbit</strong> zeigt Rhythmus als Bewegung, <strong>Studie</strong> als Schichten, <strong>Riff</strong> als Muster gegen den Takt. Oben zwischen den Modi wechseln — jeder behält seinen eigenen Zustand. Unter der Geometrie stehen die Editierfelder in einklappbaren Gruppen: standardmäßig zuerst der <strong>Mixer</strong> mit den Kanälen des aktiven Modus sowie Hall-, Delay- und Master-Out-Karte, darunter die globale <strong>Ansicht</strong>-Gruppe, danach Presets, Editoren des aktiven Modus, Tonart und Export. Alle Gruppen starten geschlossen, auch der Mixer — in allen drei Modi, ebenso nach Moduswechsel und Preset- oder Szenen-Laden. Ring-, Layer-, Zellen- und Ending-Karten lassen sich einzeln auf- und zuklappen. Presets und eigene Szenen lassen sich mit einem Stern als Favorit merken. Mixer, Ansicht, Tonart und Editoren haben einen Anfasser zum Umsortieren: ziehen zeigt die Zielposition und legt beim Loslassen ab, antippen zeigt Knöpfe „Nach oben“ und „Nach unten“; die Reihenfolge bleibt in diesem Browser gespeichert. Die Playbar mit Play, Neustart, Zufall, Zufall+, „Bühne“ und Tempo-Slider (BPM-Wert direkt editierbar, Stepper daneben, Doppelklick auf den Slider setzt den Standard 35 BPM) bleibt beim Scrollen am unteren Rand sichtbar; der Vollbild-Knopf sitzt dezent in der Bühnenecke, und im Vollbild lassen sich die Presets des aktiven Modus mit Vor und Zurück durchsteppen, zurück geht es über das X oben rechts oder „Vollbild beenden“; die Leertaste spielt und pausiert ebenfalls; Presets bringen ihr eigenes Tempo mit, auch das Start-Preset jedes Modus. „Bühne“ bringt dich zurück ans Hauptfenster.</p>
+    <p><strong>Bahn-Namen.</strong> Jede Bahn lässt sich im Kartenkopf benennen, zum Beispiel Kick, Bass oder Fläche. Der Name ist nur Anzeige; Ring 1, Layer 2, Zelle A und Ending bleiben die feste Rolle. Der Name wandert beim Modus-Import mit und steht auch in der MIDI-Spur.</p>
     <p><strong>Punkte in allen Modi.</strong> Jede Bahn — Ring, Layer, Zelle und Ending — trägt eigene Punkte mit Position, Aktiv-Flag, Akzent und Tonstufe. Auf eine freie Stelle der Bahn klicken setzt einen Punkt, Ziehen verschiebt ihn im 48er-Raster mit Positionsanzeige als Bruch, Antippen schaltet aktiv/stumm, Umschalt-Klick setzt oder entfernt den Akzent, Alt-Klick oder langes Drücken löscht ihn — bis zur leeren Bahn. Die Zahl in der Karte ist die eingestellte Basis-Punktzahl; Punkte in der Geometrie zu setzen oder zu löschen ändert sie nicht. „Punkte zurücksetzen“ (runder Pfeil) stellt genau diese Basis-Punkte gleichmäßig verteilt wieder her — Tonfolge, Schaltungen und Akzente bleiben erhalten, während der Wiedergabe greift es sauber ab dem nächsten Umlauf beziehungsweise Takt.</p>
     <p><strong>Orbit.</strong> Jeder Ring ist eine Bahn; ein laufender Punkt umkreist alle Ringe in derselben Zeit und löst beim Passieren jedes aktiven Punkts einen Ton aus. Die Detailkarten sprechen dieselbe Sprache: links Punkte beziehungsweise Pattern und Form (Symbole), daneben Stimme, Oktave und Tonfolge. In der Ringkarte zeigt eine Punktzeile alle Punkte in Phasenreihenfolge, das Lauflicht markiert während der Wiedergabe den gerade passierten Punkt; Antippen schaltet aktiv/stumm, Umschalt-Klick oder langes Drücken den Akzent. Volume, Decay sowie Reverb- und Delay-Sends aller Bahnen stehen im globalen Mixer (vertikale Fader: ziehen oder Pfeiltasten, Doppelklick setzt den Standard). Die Farbe steckt im Punkt im Kartenkopf — ein Klick öffnet die kleine Palette. Mit dem Schalter „Eigene Skala“ bekommt eine Bahn eigenen Grundton und eigene Skala, sonst erbt sie die globale Tonart aus der Tonart-Gruppe, der Master-Out steht als eigener Kanalzug am Ende des Mixers — der Tempo-Slider selbst wohnt in der Playbar.</p>
     <p><strong>Solo und Stumm.</strong> Jede Karte trägt im Kopf zwei Schalter wie am Mischpult: <strong>S</strong> für Solo und <strong>M</strong> für Stumm, auch eingeklappt erreichbar; im Mixer stehen dieselben Schalter an jedem Kanalzug und bleiben mit den Kartenköpfen synchron. Ist mindestens ein Solo aktiv, spielen nur die Solo-Bahnen — mehrere Solos gleichzeitig sind möglich, und Stumm schlägt Solo: Eine stumme Solo-Bahn bleibt still. Alle Solos aus heißt normaler Betrieb. Nicht hörbare Bahnen sind in der Geometrie gedimmt, bleiben aber editierbar; Abschnitte in der Studie und die Zellen-Kette im Riff gelten weiter und filtern zusätzlich. Der MIDI-Export enthält nur hörbare Bahnen, eigene Szenen und JSON speichern den Solo-Zustand mit — Presets, Init und Zufall laden ohne Solo.</p>
@@ -1815,7 +1841,7 @@
       <li><strong>Presets:</strong> 51 eigene Presets, 17 je Modus, nach Kategorien filterbar und durchsuchbar. Die Kategorie „Groove“ bringt je Modus drei Presets mit den Rhythmus-Stimmen — vom leisen Puls bis zum treibenden Vier-auf-dem-Boden. Ganz oben steht je Modus „Init – leerer Anfang“: alles auf Null, eine leere Bahn für den kompletten Neuaufbau. Die farbigen Punkte vor jedem Preset zählen seine Ringe beziehungsweise Layer; im Riff-Modus zählen die genutzten Zellen, plus ein Punkt fürs aktive Ending. Eigene Szenen lassen sich speichern (bleiben in diesem Browser). Der Download-Knopf an jedem Eintrag exportiert genau dieses Preset oder diese Szene als JSON, ohne sie vorher laden zu müssen. Importieren geht in jeden Modus: Eine Orbit-Szene wird in Studie zu Layern und im Riff zu Zellen plus Ending übersetzt, Punkte, Tonfolgen, Stimmen, Pegel, Sends, Tonart und Effekte wandern mit. In den Riff schaltet der Import Parallel ein und die Klicks aus, damit alle Bahnen gleichzeitig spielen; das Tempo wird umgerechnet, weil Orbit und Studie Umläufe zählen (Kreis = 4 Viertel) und Riff Viertel — 24 BPM Orbit werden 96 BPM Riff, umgekehrt durch 4. So lässt sich aus einem Groove ein Song in mehreren Modi aufbauen.</li>
       <li><strong>Ansicht:</strong> Die globale Gruppe gilt für Orbit, Studie und Riff zugleich: <strong>Flächen</strong> füllt Layer-Polygone, Riff-Form und Ringflächen dezent in Bahnfarbe, <strong>Puls</strong> lässt gespielte Knoten in allen Modi aufblitzen und pulsieren (in Studie dazu ein expandierender Ring je Umlauf), <strong>Raster</strong> und <strong>Zahlen</strong> sind Lesehilfen mit Hilfslinien und Punktnummern. Eigene Szenen und JSON speichern die Ansicht mit; Presets ohne eigene Ansicht-Werte behalten deine Einstellung. <strong>Gemeinsam/Geteilt</strong> schaltet die Bühne für alle Modi: Geteilt gibt jeder Bahn einen eigenen Bereich im Raster — Ringe in Orbit, Layer in Studie, genutzte Zellen und Ending im Riff mit Takt-Ring als Referenz in jedem Bereich; Punkte lassen sich dort direkt setzen, ziehen und schalten, ein Klick in einen Bereich wählt die Bahn und öffnet ihre Karte, pausierende oder gedimmte Bahnen bleiben mit Tag sichtbar. Der <strong>Zeichenmodus</strong> Spuren/Linien steht ebenfalls hier und wirkt nur in Orbit: Spuren sammeln die Bewegung als Zeichnung, Linien verbinden die laufenden Punkte der Ringe; „Zeichnung löschen“ daneben leert die Spuren.</li>
       <li><strong>Zufall und Zufall+:</strong> Zufall würfelt eine spielbare Geometrie und bleibt melodisch, Zufall+ greift weiter — mehr Schichten, ungerade Verhältnisse, eigene Muster, Stimmen und Skalen, Rhythmus-Stimmen inklusive. Beide tragen dasselbe Symbol in der Playbar, Zufall+ mit kleinem Plus.</li>
-      <li><strong>MIDI-Export:</strong> Standard-MIDI-Datei für den aktiven Modus, 2 bis 16 Umläufe oder Takte, eine Spur je Ring, Layer oder Zelle, Tempo und Taktart als Meta-Events, Akzente lauter. Rhythmus-Stimmen landen als GM-Schlagzeugnoten auf Kanal 10 (Kick, Snare, HiHat und Co. gleich richtig belegt), die Tom exportiert ihre Tonfolge-Noten auf einem normalen Kanal. Direkt in die DAW ziehen.</li>
+      <li><strong>MIDI-Export:</strong> Standard-MIDI-Datei für den aktiven Modus, 2 bis 16 Umläufe oder Takte, eine Spur je Ring, Layer oder Zelle. Der Spurname ist der Bahnname, sonst die Rolle. Tempo und Taktart als Meta-Events, Akzente lauter. Rhythmus-Stimmen landen als GM-Schlagzeugnoten auf Kanal 10 (Kick, Snare, HiHat und Co. gleich richtig belegt), die Tom exportiert ihre Tonfolge-Noten auf einem normalen Kanal. Direkt in die DAW ziehen.</li>
       <li><strong>WAV-Export:</strong> Der aktive Modus als Stereo-WAV (44,1 kHz, 16 Bit), 2 bis 16 Umläufe oder Takte, offline berechnet — mit allen hörbaren Bahnen, Stimmen, Effekt-Sends, Master und Limiter wie eingestellt, plus drei Sekunden Ausklang für Hall- und Delay-Fahnen. Die Live-Wiedergabe läuft dabei ungestört weiter.</li>
       <li><strong>PNG-Export:</strong> Bild der Bühne in 1:1, 4:5, 9:16 oder 16:9.</li>
       <li><strong>Tempo:</strong> In Orbit und Studie zählt BPM volle Umläufe beziehungsweise Takte pro Minute, im Riff-Modus Viertel pro Minute.</li>
@@ -2022,6 +2048,7 @@
       voice: DEFAULT_VOICE[idx], registerDegree: RING_REGISTER[idx],
       octave: 0, decay: 50, reverbSend:DEFAULT_REVERB_SEND, delaySend:DEFAULT_DELAY_SEND, direction: "auf", customSeq: false,
       scaleOverride: null,   /* null = globale Tonart/Skala erben */
+      name:"",   /* leer = Standardname Ring n, nur Anzeige */
       scheduledUntil: 0   /* Ereignisphase, bis zu der der Scheduler geplant hat */
     };
   }
@@ -2033,6 +2060,24 @@
   var SCALE_ORDER = ["dur","moll","dorisch","durPent","mollPent","alle"];
   function validTonality(t){
     return !!(t && ROOTS[t.root]!=null && SCALES[t.scale]);
+  }
+  var TRACK_NAME_MAX=18;
+  /* Bahnname ist reine Anzeige. Leer oder fehlend heißt Standardrolle
+     (Ring 1, Layer 2, Zelle A, Ending). Beim Speichern trimmen und
+     auf 18 Zeichen kürzen. Doppelte Namen sind erlaubt. */
+  function cleanTrackName(value){
+    var name=String(value==null?"":value).replace(/\s+/g," ").trim();
+    if(name.length>TRACK_NAME_MAX) name=name.slice(0,TRACK_NAME_MAX).trim();
+    return name;
+  }
+  function trackDisplayLabel(track,role){
+    var name=cleanTrackName(track&&track.name);
+    return name?name+" · "+role:role;
+  }
+  function putTrackName(out,track){
+    var name=cleanTrackName(track&&track.name);
+    if(name) out.name=name;
+    return out;
   }
   function overrideFromSpec(spec){
     return validTonality(spec && spec.scaleOverride)
@@ -2307,6 +2352,7 @@
     ring.customSeq = customSeqFromSpec(spec,
       sortedNodes(ring).map(function(nd){ return nd.degree; }),
       ring.direction);
+    ring.name=cleanTrackName(spec.name);
     return ring;
   }
   function serializeRing(ring){
@@ -2323,7 +2369,7 @@
     if(validTonality(ring.scaleOverride))
       out.scaleOverride={root:ring.scaleOverride.root, scale:ring.scaleOverride.scale};
     if(isCustomSequence(ring)) out.eigenSeq=true;
-    return out;
+    return putTrackName(out,ring);
   }
   function hydrateLayer(spec,i){
     spec=spec||{};
@@ -2347,7 +2393,8 @@
       customSeq:customSeqFromSpec(spec,
         sortedPoints(pattern).map(function(pt){ return pt.degree; }),
         direction),
-      scheduledUntil:0
+      scheduledUntil:0,
+      name:cleanTrackName(spec.name)
     };
   }
   function serializeLayer(layer){
@@ -2365,7 +2412,7 @@
     if(validTonality(layer.scaleOverride))
       out.scaleOverride={root:layer.scaleOverride.root, scale:layer.scaleOverride.scale};
     if(isCustomSequence(layer)) out.eigenSeq=true;
-    return out;
+    return putTrackName(out,layer);
   }
   function hydrateSections(spec, layerCount){
     if(!Array.isArray(spec)||!spec.length)
@@ -2397,7 +2444,8 @@
         direction),
       muted:!!spec.muted, solo:!!spec.solo,
       reverbSend:sendFromSpec(spec,"reverbSend",DEFAULT_REVERB_SEND),
-      delaySend:sendFromSpec(spec,"delaySend",DEFAULT_DELAY_SEND)
+      delaySend:sendFromSpec(spec,"delaySend",DEFAULT_DELAY_SEND),
+      name:cleanTrackName(spec.name)
     };
   }
   function serializeCell(cell){
@@ -2414,7 +2462,7 @@
     if(validTonality(cell.scaleOverride))
       out.scaleOverride={root:cell.scaleOverride.root, scale:cell.scaleOverride.scale};
     if(isCustomSequence(cell)) out.eigenSeq=true;
-    return out;
+    return putTrackName(out,cell);
   }
   var METERS=[[3,4],[4,4],[5,4],[7,8],[6,8],[2,4]];
   function hydrateRiff(spec){
@@ -2458,7 +2506,8 @@
         shape:shapeFromSpec(endSpec), scaleOverride:overrideFromSpec(endSpec),
         muted:!!endSpec.muted, solo:!!endSpec.solo,
         reverbSend:sendFromSpec(endSpec,"reverbSend",DEFAULT_REVERB_SEND),
-        delaySend:sendFromSpec(endSpec,"delaySend",DEFAULT_DELAY_SEND) },
+        delaySend:sendFromSpec(endSpec,"delaySend",DEFAULT_DELAY_SEND),
+        name:cleanTrackName(endSpec.name) },
       accentVoice:validVoice(spec.accentVoice,"metall"),
       meterVoice:validVoice(spec.meterVoice,"klick"),
       meterVolume:clamp(spec.meterVol==null?0.5:spec.meterVol,0,1),
@@ -2495,7 +2544,7 @@
     if(validTonality(ending.scaleOverride))
       out.scaleOverride={root:ending.scaleOverride.root, scale:ending.scaleOverride.scale};
     if(isCustomSequence(ending)) out.eigenSeq=true;
-    return out;
+    return putTrackName(out,ending);
   }
   function serializeRiff(r){
     return { steps:r.steps, meter:r.meter.slice(), sub:r.subdivision,
@@ -2681,6 +2730,8 @@
       t.scaleOverride={root:holder.scaleOverride.root,
         scale:holder.scaleOverride.scale};
     if(isCustomSequence(holder)) t.eigenSeq=true;
+    var trackName=cleanTrackName(holder&&holder.name);
+    if(trackName) t.name=trackName;
     return t;
   }
   function genericTracks(mode,d){
@@ -4779,13 +4830,13 @@
     var out=[];
     state.riff.cells.forEach(function(cell,i){
       if(state.riff.parallel||state.riff.chain.indexOf(cell.label)>=0)
-        out.push({kind:"cell",holder:cell,index:i,label:"Zelle "+cell.label});
+        out.push({kind:"cell",holder:cell,index:i,label:cellShown(cell)});
     });
     if(!out.length&&state.riff.cells[0])
       out.push({kind:"cell",holder:state.riff.cells[0],index:0,
-        label:"Zelle "+state.riff.cells[0].label});
+        label:cellShown(state.riff.cells[0])});
     if(state.riff.ending.enabled)
-      out.push({kind:"ending",holder:state.riff.ending,index:3,label:"Ending"});
+      out.push({kind:"ending",holder:state.riff.ending,index:3,label:endingShown(state.riff.ending)});
     return out;
   }
   function roundedRectPath(x,y,w,h,r){
@@ -4825,13 +4876,45 @@
       }
     }
   }
-  function endSplitPanel(cell,hex,label,tags,bright){
-    ctx.restore();
+  function fitCanvasText(text,maxWidth){
+    var value=String(text||"");
+    if(ctx.measureText(value).width<=maxWidth) return value;
+    var ell="…";
+    while(value.length&&ctx.measureText(value+ell).width>maxWidth)
+      value=value.slice(0,-1);
+    return value?value+ell:ell;
+  }
+  function drawSplitCaption(cell,hex,track,role,fallback,bright){
     ctx.fillStyle=hexToRgba(hex,bright?0.95:0.72);
     ctx.beginPath(); ctx.arc(cell.x+15,cell.y+17,4,0,Math.PI*2); ctx.fill();
-    ctx.font='650 12.5px "Avenir Next","Segoe UI",system-ui,sans-serif';
     ctx.textAlign="left"; ctx.textBaseline="middle";
-    ctx.fillText(label,cell.x+26,cell.y+17);
+    var name=cleanTrackName(track&&track.name);
+    var maxW=Math.max(24,cell.w-40);
+    var x=cell.x+26;
+    if(!name){
+      ctx.font='650 12.5px "Avenir Next","Segoe UI",system-ui,sans-serif';
+      ctx.fillText(fitCanvasText(fallback,maxW),x,cell.y+17);
+      return;
+    }
+    ctx.font='650 12.5px "Avenir Next","Segoe UI",system-ui,sans-serif';
+    var nameText=fitCanvasText(name,Math.max(24,maxW*0.62));
+    ctx.fillText(nameText,x,cell.y+17);
+    x+=ctx.measureText(nameText).width;
+    ctx.fillStyle=hexToRgba(hex,bright?0.72:0.55);
+    ctx.font='600 10.5px "Avenir Next","Segoe UI",system-ui,sans-serif';
+    var rest=" · "+role+(fallback.indexOf(" · ")>=0?fallback.slice(fallback.indexOf(" · ")):"");
+    ctx.fillText(fitCanvasText(rest,Math.max(12,cell.x+cell.w-12-x)),x,cell.y+17);
+  }
+  function endSplitPanel(cell,hex,label,tags,bright,track,role){
+    ctx.restore();
+    if(track&&role) drawSplitCaption(cell,hex,track,role,label,bright);
+    else{
+      ctx.fillStyle=hexToRgba(hex,bright?0.95:0.72);
+      ctx.beginPath(); ctx.arc(cell.x+15,cell.y+17,4,0,Math.PI*2); ctx.fill();
+      ctx.font='650 12.5px "Avenir Next","Segoe UI",system-ui,sans-serif';
+      ctx.textAlign="left"; ctx.textBaseline="middle";
+      ctx.fillText(label,cell.x+26,cell.y+17);
+    }
     if(tags&&tags.length){
       ctx.fillStyle="rgba(154,167,160,0.92)";
       ctx.font='600 10.5px "Avenir Next","Segoe UI",system-ui,sans-serif';
@@ -4995,11 +5078,9 @@
       /* Beschriftung: L1 · n Punkte in Layerfarbe oben links,
          Pausen-/Stumm-Tag unten rechts im Bereich */
       var n=layer.pattern.length;
-      ctx.fillStyle=hexToRgba(hex,inSection&&trackAudible(layer)?0.95:0.72);
-      ctx.beginPath(); ctx.arc(cell.x+15,cell.y+17,4,0,Math.PI*2); ctx.fill();
-      ctx.font='650 12.5px "Avenir Next","Segoe UI",system-ui,sans-serif';
-      ctx.textAlign="left"; ctx.textBaseline="middle";
-      ctx.fillText("L"+(i+1)+" · "+n+(n===1?" Punkt":" Punkte"),cell.x+26,cell.y+17);
+      drawSplitCaption(cell,hex,layer,"Layer "+(i+1),
+        "L"+(i+1)+" · "+n+(n===1?" Punkt":" Punkte"),
+        inSection&&trackAudible(layer));
       var tags=[];
       if(!inSection) tags.push("pausiert");
       if(layer.muted) tags.push("stumm");
@@ -5201,7 +5282,7 @@
       else if(!r.parallel&&track.kind==="ending"&&state.playing) tags.push("letzter Takt");
       var n=holder.pattern.length;
       endSplitPanel(cell,hex,track.label+" · "+n+(n===1?" Punkt":" Punkte"),
-        tags,dim>=1);
+        tags,dim>=1,holder,track.kind==="ending"?"Ending":"Zelle "+holder.label);
     });
   }
   function drawRiffFrame(nowMs){
@@ -5420,7 +5501,7 @@
       drawOrbitRing(ring,i,cell.cx,cell.cy,cell.R,phase,selected);
       var n=ring.nodes.length;
       endSplitPanel(cell,hex,"Ring "+(i+1)+" · "+n+(n===1?" Punkt":" Punkte"),
-        trackTags(ring),trackAudible(ring));
+        trackTags(ring),trackAudible(ring),ring,"Ring "+(i+1));
     });
   }
   function drawOrbitFrame(nowMs){
@@ -6320,6 +6401,142 @@
       return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
     });
   }
+  function trackNameInnerHTML(track,role){
+    var name=cleanTrackName(track&&track.name);
+    if(!name) return escapeHTML(role);
+    return '<span class="track-custom">'+escapeHTML(name)+
+      '</span><span class="track-role"> · '+escapeHTML(role)+'</span>';
+  }
+  function trackNameButtonHTML(track,role,channelId){
+    var shown=trackDisplayLabel(track,role);
+    return '<button type="button" class="track-name-btn" data-track-name="'+
+      escapeHTML(channelId)+'" aria-label="Namen von '+escapeHTML(shown)+
+      ' ändern" title="Bahn benennen">'+
+      '<span class="ring-title">'+trackNameInnerHTML(track,role)+'</span></button>';
+  }
+  function mixerNameHTML(track,role){
+    return '<span class="mixer-name">'+trackNameInnerHTML(track,role)+'</span>';
+  }
+  function ringRole(ring){ return "Ring "+(state.rings.indexOf(ring)+1); }
+  function ringShown(ring){ return trackDisplayLabel(ring,ringRole(ring)); }
+  function layerRoleOf(layer){ return "Layer "+(state.layers.indexOf(layer)+1); }
+  function layerShown(layer){ return trackDisplayLabel(layer,layerRoleOf(layer)); }
+  function cellRole(cell){ return "Zelle "+cell.label; }
+  function cellShown(cell){ return trackDisplayLabel(cell,cellRole(cell)); }
+  function endingShown(ending){ return trackDisplayLabel(ending,"Ending"); }
+  function trackChannelId(track){
+    if(!track) return "";
+    if(state.appMode==="orbit") return "ring"+track.id;
+    if(state.appMode==="studie") return "layer"+track.id;
+    if(state.riff&&track===state.riff.ending) return "ending";
+    if(track.label) return "cell"+track.label;
+    return "";
+  }
+  function applyTrackNameDisplay(card,track,role){
+    if(!card) return;
+    var shown=trackDisplayLabel(track,role);
+    var btn=card.querySelector("[data-track-name]");
+    if(btn){
+      btn.innerHTML='<span class="ring-title">'+trackNameInnerHTML(track,role)+'</span>';
+      btn.setAttribute("aria-label","Namen von "+shown+" ändern");
+    }
+    var remove=card.querySelector('[data-act="remove"]');
+    if(remove){
+      remove.setAttribute("aria-label",shown+" löschen");
+      remove.setAttribute("title",shown+" löschen");
+    }
+    if(state.appMode==="riff"&&track&&track.label){
+      var idx=state.riff.cells.indexOf(track);
+      var tab=idx>=0?document.querySelector('#cellTabs [data-cell="'+idx+'"]'):null;
+      if(tab){
+        tab.setAttribute("aria-label",shown+" bearbeiten"+trackStateSuffix(track));
+        var marks="";
+        if(track.solo) marks+=' <span class="tab-sm solo" title="Solo">S</span>';
+        if(track.muted) marks+=' <span class="tab-sm mute" title="Stumm">M</span>';
+        tab.innerHTML=escapeHTML(shown)+marks+
+          ' <span class="playing-dot" data-playing="'+idx+'" hidden>●</span>';
+      }
+    }
+    card.querySelectorAll("[data-card-toggle]").forEach(function(toggle){
+      toggle.dataset.detailTitle=shown;
+    });
+    applyDetailCardState(card);
+  }
+  function applyMixerTrackName(channelId,track,role){
+    if(!mixerBody||!channelId) return;
+    var section=mixerBody.querySelector('[data-mixer-channel="'+channelId+'"]');
+    if(!section) return;
+    var shown=trackDisplayLabel(track,role);
+    section.setAttribute("aria-label","Mixer-Kanal "+shown);
+    var nameEl=section.querySelector(".mixer-name");
+    if(nameEl) nameEl.innerHTML=trackNameInnerHTML(track,role);
+    var edit=section.querySelector('.mixer-edit-btn[data-act="edit"]');
+    if(edit){
+      edit.setAttribute("aria-label",shown+" bearbeiten");
+      edit.setAttribute("title","Zur Karte von "+shown+" springen");
+    }
+    section.querySelectorAll(".sm-btn").forEach(function(btn){
+      var solo=btn.dataset.act==="solo";
+      var on=btn.getAttribute("aria-pressed")==="true";
+      btn.setAttribute("aria-label",solo
+        ? shown+" Solo "+(on?"ausschalten":"einschalten")
+        : shown+" "+(on?"Ton einschalten":"stumm schalten"));
+    });
+  }
+  function wireTrackName(card,track,role){
+    if(!card||!track) return;
+    var btn=card.querySelector("[data-track-name]");
+    if(!btn||btn.dataset.wired) return;
+    btn.dataset.wired="1";
+    btn.addEventListener("click",function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      beginTrackRename(card,track,role);
+    });
+  }
+  function beginTrackRename(card,track,role){
+    var btn=card.querySelector("[data-track-name]");
+    if(!btn||card.querySelector(".track-name-input")) return;
+    var input=document.createElement("input");
+    input.type="text";
+    input.className="track-name-input";
+    input.maxLength=TRACK_NAME_MAX;
+    input.value=cleanTrackName(track.name);
+    input.placeholder=role;
+    input.setAttribute("aria-label","Name für "+role);
+    input.autocomplete="off";
+    btn.replaceWith(input);
+    input.focus({preventScroll:true});
+    input.select();
+    var closed=false;
+    function close(save){
+      if(closed) return;
+      closed=true;
+      if(save) track.name=cleanTrackName(input.value);
+      var holder=document.createElement("span");
+      holder.innerHTML=trackNameButtonHTML(track,role,trackChannelId(track));
+      var fresh=holder.firstChild;
+      if(input.parentNode) input.replaceWith(fresh);
+      wireTrackName(card,track,role);
+      applyTrackNameDisplay(card,track,role);
+      applyMixerTrackName(trackChannelId(track),track,role);
+      if(card.dataset.ringId) refreshRingCard(track);
+      else refreshTrackCard(card,trackDisplayLabel(track,role),track,
+        (card.querySelector('[data-role="cardSummary"]')||{}).textContent||"");
+      if(save) showReadout(cleanTrackName(track.name)
+        ? trackDisplayLabel(track,role)
+        : role+": Standardname");
+      drawFrame(performance.now());
+      if(fresh) fresh.focus({preventScroll:true});
+    }
+    input.addEventListener("keydown",function(e){
+      if(e.key==="Enter"){ e.preventDefault(); close(true); }
+      else if(e.key==="Escape"){ e.preventDefault(); close(false); }
+    });
+    input.addEventListener("blur",function(){ close(true); });
+    input.addEventListener("click",function(e){ e.stopPropagation(); });
+    input.addEventListener("pointerdown",function(e){ e.stopPropagation(); });
+  }
   function loadMyScenes(){
     try{
       var raw=localStorage.getItem(MY_SCENES_KEY);
@@ -6908,34 +7125,37 @@
   }
   function trackHeadHTML(key,title,summary,bodyId,open,track,label,extraHTML,meterKey){
     var hex=PALETTE[track.colorIdx].hex;
+    var role=label;
+    var shown=trackDisplayLabel(track,role);
     var swatches=PALETTE.map(function(c,ci){
       return '<button type="button" class="swatch" data-color="'+ci+'" '+
         'style="background:'+c.hex+'" aria-pressed="'+(ci===track.colorIdx)+'" '+
-        'title="'+c.name+'" aria-label="Farbe '+c.name+' für '+label+'"></button>';
+        'title="'+c.name+'" aria-label="Farbe '+c.name+' für '+shown+'"></button>';
     }).join("");
     return '<div class="ring-head detail-head orbit-head">'+
       '<button type="button" class="color-dot-btn" data-act="color" '+
         'aria-haspopup="true" aria-expanded="false" '+
-        'aria-label="Farbe von '+label+' ändern, aktuell '+PALETTE[track.colorIdx].name+'" '+
+        'aria-label="Farbe von '+shown+' ändern, aktuell '+PALETTE[track.colorIdx].name+'" '+
         'title="Farbe ändern">'+
         '<span class="ring-dot" style="background:'+hex+';color:'+hex+'"></span></button>'+
       '<div class="color-popover" data-role="colorPopover" role="group" '+
-        'aria-label="Farbe für '+label+' wählen" hidden>'+swatches+'</div>'+
+        'aria-label="Farbe für '+shown+' wählen" hidden>'+swatches+'</div>'+
+      trackNameButtonHTML(track,role,trackChannelId(track))+
       '<button type="button" class="detail-toggle" data-card-toggle="'+key+'" '+
-        'data-detail-title="'+title+'" data-detail-summary="'+summary+'" '+
+        'data-detail-title="'+escapeHTML(shown)+'" data-detail-summary="'+summary+'" '+
         'aria-expanded="'+open+'" aria-controls="'+bodyId+'" '+
-        'aria-label="'+title+': '+summary+(track.muted?", stumm":"")+
+        'aria-label="'+escapeHTML(shown)+': '+summary+(track.muted?", stumm":"")+
         '. Details '+(open?"schließen":"öffnen")+'">'+
-        '<span class="detail-heading"><span class="ring-title">'+title+'</span>'+
+        '<span class="detail-heading">'+
         '<span class="detail-summary" data-role="cardSummary">'+summary+'</span>'+
-        (meterKey?cardLevelHTML(meterKey,label):"")+'</span>'+
+        (meterKey?cardLevelHTML(meterKey,shown):"")+'</span>'+
         '<span class="spacer"></span>'+
         '<span class="detail-action" data-card-action>'+(open?"Schließen":"Öffnen")+'</span>'+
         '</button>'+
       (extraHTML||"")+
       '<span class="head-mute-label" data-role="muteState"'+(track.muted?"":" hidden")+'>Stumm</span>'+
-      smButtonsHTML(label,track)+
-      detailChevronHTML(key,title,summary+(track.muted?", stumm":""),bodyId,open)+
+      smButtonsHTML(shown,track)+
+      detailChevronHTML(key,shown,summary+(track.muted?", stumm":""),bodyId,open)+
     '</div>';
   }
   function pointsZoneHTML(label,count,caption,min,max,extraHTML){
@@ -7298,7 +7518,8 @@
     var key="studie:"+layer.id;
     var open=detailOpen(key,false);
     var bodyId="detailBodyStudie"+layer.id;
-    var label="Layer "+(i+1);
+    var role="Layer "+(i+1);
+    var label=trackDisplayLabel(layer,role);
     var card=document.createElement("div");
     card.className="ring-card detail-card orbit-card track-card"+(open?" open":"")+
       (i===state.selectedLayer?" active-track":"");
@@ -7309,7 +7530,7 @@
       'title="'+label+' löschen" '+(state.layers.length<=1?"disabled":"")+'>'+TRASH_ICON+'</button>';
     card.innerHTML=
       trackHeadHTML(key,label,trackSummary(layer,layer.pattern.length),
-        bodyId,open,layer,label,trash,"layer"+layer.id)+
+        bodyId,open,layer,role,trash,"layer"+layer.id)+
       '<div class="detail-body orbit-body" id="'+bodyId+'"'+(open?"":" hidden")+'>'+
       '<div class="orbit-zones zones-pattern">'+
         pointsZoneHTML(label,basePointCount("layer",layer),"Basis-Punkte",0,16,
@@ -7327,6 +7548,8 @@
       return first?first.degree:0;
     }
     function refresh(){
+      label=layerShown(layer);
+      applyTrackNameDisplay(card,layer,layerRoleOf(layer));
       refreshTrackCard(card,label,layer,trackSummary(layer,layer.pattern.length));
     }
     var rowEl=card.querySelector('[data-role="pattern"]');
@@ -7345,7 +7568,7 @@
     wireTrackShape(card,layer,refresh);
     card.addEventListener("pointerdown",function(){ selectLayer(i); });
     card.querySelector('[data-act="resetPoints"]').addEventListener("click",function(){
-      resetPoints("layer",layer,label);
+      resetPoints("layer",layer,layerShown(layer));
     });
     function setSteps(n){
       n=clamp(Math.round(n),0,16);
@@ -7371,6 +7594,7 @@
       });
       renderStudieEditor(); afterPatternEdit();
     });
+    wireTrackName(card,layer,role);
     refresh();
     return card;
   }
@@ -7385,7 +7609,8 @@
     extra=extra||{};
     track.meterKey=id;
     return {
-      id:id, label:label, hex:PALETTE[track.colorIdx].hex,
+      id:id, label:label, role:extra.role||label, track:track,
+      hex:PALETTE[track.colorIdx].hex,
       selected:!!extra.selected, click:false,
       isSolo:function(){ return !!track.solo; },
       isMuted:function(){ return !!track.muted; },
@@ -7420,14 +7645,14 @@
   function mixerChannels(){
     if(state.appMode==="orbit"){
       return state.rings.map(function(ring,i){
-        return mixerTrackChannel("ring"+ring.id,"Ring "+(i+1),ring,80,50,
-          {edit:{group:"orbitRings",key:"orbit:"+ring.id}});
+        return mixerTrackChannel("ring"+ring.id,ringShown(ring),ring,80,50,
+          {role:"Ring "+(i+1),edit:{group:"orbitRings",key:"orbit:"+ring.id}});
       });
     }
     if(state.appMode==="studie"){
       return state.layers.map(function(layer,i){
-        return mixerTrackChannel("layer"+layer.id,"Layer "+(i+1),layer,80,50,
-          {selected:i===state.selectedLayer,
+        return mixerTrackChannel("layer"+layer.id,layerShown(layer),layer,80,50,
+          {role:"Layer "+(i+1),selected:i===state.selectedLayer,
            edit:{group:"studieLayer",key:"studie:"+layer.id,layerIndex:i}});
       });
     }
@@ -7466,14 +7691,16 @@
       };
     }
     var channels=r.cells.map(function(cell,ci){
-      return mixerTrackChannel("cell"+cell.label,"Zelle "+cell.label,cell,85,50,{
+      return mixerTrackChannel("cell"+cell.label,cellShown(cell),cell,85,50,{
+        role:"Zelle "+cell.label,
         selected:ci===state.selectedCell,
         edit:{group:"riffCells",key:"riff:cell",cellIndex:ci},
         extraAudible:function(){ return !r.muted; },
         globalMuted:function(){ return r.muted; }
       });
     });
-    channels.push(mixerTrackChannel("ending","Ending",r.ending,70,55,{
+    channels.push(mixerTrackChannel("ending",endingShown(r.ending),r.ending,70,55,{
+      role:"Ending",
       edit:{group:"riffEnding",selector:"#endingCard"},
       enabled:function(){ return r.ending.enabled; },
       extraAudible:function(){ return !r.muted; },
@@ -7592,10 +7819,10 @@
       return '<section class="mixer-channel'+(ch.selected?" selected":"")+
         (ch.click?" click-channel":"")+(ch.audible()?"":" silent")+
         '" data-mixer-channel="'+ch.id+'" style="--ring-color:'+ch.hex+
-        '" aria-label="Mixer-Kanal '+ch.label+'">'+
+        '" aria-label="Mixer-Kanal '+escapeHTML(ch.label)+'">'+
         '<div class="mixer-head"><span class="ring-dot" style="background:'+
           ch.hex+';color:'+ch.hex+'"></span>'+
-          '<span class="mixer-name">'+ch.label+'</span></div>'+
+          mixerNameHTML(ch.click?null:ch.track,ch.click?ch.label:(ch.role||ch.label))+'</div>'+
         '<span class="mixer-status'+(status==="Solo"?" is-solo":
           status==="Stumm"?" is-mute":"")+'">'+status+'</span>'+
         smButtonsHTML(ch.label,{solo:ch.isSolo(),muted:ch.isMuted()})+
@@ -7887,7 +8114,8 @@
     var cellHex=PALETTE[cell.colorIdx].hex;
     var endingHex=PALETTE[r.ending.colorIdx].hex;
     var cellOpen=detailOpen("riff:cell",false);
-    var cellLabel="Zelle "+cell.label;
+    var cellRoleLabel="Zelle "+cell.label;
+    var cellLabel=trackDisplayLabel(cell,cellRoleLabel);
     var meterOpts=METERS.map(function(m){
       var v=m[0]+"/"+m[1];
       return '<option value="'+v+'"'+(m[0]===r.meter[0]&&m[1]===r.meter[1]?" selected":"")+'>'+v+'</option>';
@@ -7927,14 +8155,15 @@
       '<div class="cell-tabs" id="cellTabs" role="group" aria-label="Zelle bearbeiten">'+
       r.cells.map(function(c,ci){
         return '<button type="button" data-cell="'+ci+'" aria-pressed="'+(ci===state.selectedCell)+'" '+
-          'aria-label="Zelle '+c.label+' bearbeiten'+trackStateSuffix(c)+'">Zelle '+c.label+
+          'aria-label="'+escapeHTML(cellShown(c))+' bearbeiten'+trackStateSuffix(c)+'">'+
+          escapeHTML(cellShown(c))+
           (c.solo?' <span class="tab-sm solo" title="Solo">S</span>':"")+
           (c.muted?' <span class="tab-sm mute" title="Stumm">M</span>':"")+
           ' <span class="playing-dot" data-playing="'+ci+'" hidden>●</span></button>';
       }).join("")+'</div>'+
       '<div class="ring-card detail-card orbit-card track-card'+(cellOpen?" open":"")+'" id="cellCard" data-detail-card="riff:cell" style="--ring-color:'+cellHex+'">'+
       trackHeadHTML("riff:cell",cellLabel,trackSummary(cell,cell.pattern.length),
-        "detailBodyRiffCell",cellOpen,cell,cellLabel,"","cell"+cell.label)+
+        "detailBodyRiffCell",cellOpen,cell,cellRoleLabel,"","cell"+cell.label)+
       '<div class="detail-body orbit-body" id="detailBodyRiffCell"'+(cellOpen?"":" hidden")+'>'+
       '<div class="orbit-zones zones-riff">'+
         pointsZoneHTML(cellLabel,basePointCount("cell",cell),"Basis-Punkte",0,16,
@@ -7977,12 +8206,13 @@
               'title="'+c.name+'" aria-label="Farbe '+c.name+' für Ending"></button>';
           }).join("")+
         '</div>'+
-        '<div class="detail-heading"><span class="ring-title">Ending</span>'+
+        trackNameButtonHTML(r.ending,"Ending","ending")+
+        '<div class="detail-heading">'+
         '<span class="detail-summary" data-role="cardSummary">'+endingSummary(r.ending)+'</span>'+
-        cardLevelHTML("ending","Ending")+'</div>'+
+        cardLevelHTML("ending",endingShown(r.ending))+'</div>'+
         '<span class="spacer"></span>'+
         '<span class="head-mute-label" data-role="muteState"'+(r.ending.muted?"":" hidden")+'>Stumm</span>'+
-        smButtonsHTML("Ending",r.ending)+
+        smButtonsHTML(endingShown(r.ending),r.ending)+
       '</div>'+
       '<div class="detail-body orbit-body" id="detailBodyRiffEnding">'+
       '<div class="orbit-zones zones-riff zones-riff-ending">'+
@@ -8014,10 +8244,12 @@
     wireGroupToggles(secWrap);
     var cellCard=$("cellCard"), endingCard=$("endingCard");
     wireDetailToggle(cellCard);
+    wireTrackName(cellCard,cell,cellRoleLabel);
+    wireTrackName(endingCard,r.ending,"Ending");
     wireSMButtons(cellCard,cellLabel,cell,function(){
       renderRiffEditor();
     });
-    wireSMButtons(endingCard,"Ending",r.ending,function(){
+    wireSMButtons(endingCard,endingShown(r.ending),r.ending,function(){
       renderRiffEditor();
     });
     function cellFirstDegree(){
@@ -8029,10 +8261,13 @@
       return first?first.degree:0;
     }
     function refreshCell(){
+      cellLabel=cellShown(cell);
+      applyTrackNameDisplay(cellCard,cell,cellRoleLabel);
       refreshTrackCard(cellCard,cellLabel,cell,trackSummary(cell,cell.pattern.length));
     }
     function refreshEnding(){
-      refreshTrackCard(endingCard,"Ending",r.ending,endingSummary(r.ending));
+      applyTrackNameDisplay(endingCard,r.ending,"Ending");
+      refreshTrackCard(endingCard,endingShown(r.ending),r.ending,endingSummary(r.ending));
     }
 
     /* Takt & Punkte */
@@ -8485,6 +8720,8 @@
       var open=detailOpen(key,false);
       var bodyId="detailBodyOrbit"+ring.id;
       var summary=ringSummary(ring);
+      var role="Ring "+(i+1);
+      var shown=trackDisplayLabel(ring,role);
       var own=validTonality(ring.scaleOverride);
       var card=document.createElement("div");
       card.className="ring-card detail-card orbit-card"+(open?" open":"");
@@ -8494,12 +8731,12 @@
       var swatches=PALETTE.map(function(c,ci){
         return '<button type="button" class="swatch" data-color="'+ci+'" '+
           'style="background:'+c.hex+'" aria-pressed="'+(ci===ring.colorIdx)+'" '+
-          'title="'+c.name+'" aria-label="Farbe '+c.name+' für Ring '+(i+1)+'"></button>';
+          'title="'+c.name+'" aria-label="Farbe '+c.name+' für '+escapeHTML(shown)+'"></button>';
       }).join("");
       var shapeBtns=SHAPES.map(function(s){
         return '<button type="button" data-shape="'+s.id+'" '+
           'aria-pressed="'+(s.id===ring.shape)+'" title="Form: '+s.label+'" '+
-          'aria-label="Form '+s.label+' für Ring '+(i+1)+'">'+SHAPE_ICONS[s.id]+'</button>';
+          'aria-label="Form '+s.label+' für '+escapeHTML(shown)+'">'+SHAPE_ICONS[s.id]+'</button>';
       }).join("");
       var voiceOpts=voiceOptions(ring.voice,false);
       var ownTon=own?ring.scaleOverride:{root:state.root,scale:state.scale};
@@ -8514,28 +8751,29 @@
         '<div class="ring-head detail-head orbit-head">'+
           '<button type="button" class="color-dot-btn" data-act="color" '+
             'aria-haspopup="true" aria-expanded="false" '+
-            'aria-label="Farbe von Ring '+(i+1)+' ändern, aktuell '+PALETTE[ring.colorIdx].name+'" '+
+            'aria-label="Farbe von '+escapeHTML(shown)+' ändern, aktuell '+PALETTE[ring.colorIdx].name+'" '+
             'title="Farbe ändern">'+
             '<span class="ring-dot" style="background:'+hex+';color:'+hex+'"></span></button>'+
           '<div class="color-popover" data-role="colorPopover" role="group" '+
-            'aria-label="Farbe für Ring '+(i+1)+' wählen" hidden>'+swatches+'</div>'+
+            'aria-label="Farbe für '+escapeHTML(shown)+' wählen" hidden>'+swatches+'</div>'+
+          trackNameButtonHTML(ring,role,"ring"+ring.id)+
           '<button type="button" class="detail-toggle" data-card-toggle="'+key+'" '+
-            'data-detail-title="Ring '+(i+1)+'" data-detail-summary="'+summary+'" '+
+            'data-detail-title="'+escapeHTML(shown)+'" data-detail-summary="'+summary+'" '+
             'aria-expanded="'+open+'" aria-controls="'+bodyId+'" '+
-            'aria-label="Ring '+(i+1)+': '+summary+(ring.muted?", stumm":"")+
+            'aria-label="'+escapeHTML(shown)+': '+summary+(ring.muted?", stumm":"")+
             '. Details '+(open?"schließen":"öffnen")+'">'+
-            '<span class="detail-heading"><span class="ring-title">Ring '+(i+1)+'</span>'+
+            '<span class="detail-heading">'+
             '<span class="detail-summary" data-role="cardSummary">'+summary+'</span>'+
-            cardLevelHTML("ring"+ring.id,"Ring "+(i+1))+'</span>'+
+            cardLevelHTML("ring"+ring.id,shown)+'</span>'+
             '<span class="spacer"></span>'+
             '<span class="detail-action" data-card-action>'+(open?"Schließen":"Öffnen")+'</span>'+
             '</button>'+
-          '<button type="button" class="icon-btn" data-act="remove" aria-label="Ring '+(i+1)+' löschen" '+
-            'title="Ring '+(i+1)+' löschen" '+
+          '<button type="button" class="icon-btn" data-act="remove" aria-label="'+escapeHTML(shown)+' löschen" '+
+            'title="'+escapeHTML(shown)+' löschen" '+
             (state.rings.length<=1?"disabled":"")+'>'+TRASH_ICON+'</button>'+
           '<span class="head-mute-label" data-role="muteState"'+(ring.muted?"":" hidden")+'>Stumm</span>'+
-          smButtonsHTML("Ring "+(i+1),ring)+
-          detailChevronHTML(key,"Ring "+(i+1),summary+(ring.muted?", stumm":""),bodyId,open)+
+          smButtonsHTML(shown,ring)+
+          detailChevronHTML(key,shown,summary+(ring.muted?", stumm":""),bodyId,open)+
         '</div>'+
         '<div class="detail-body orbit-body" id="'+bodyId+'"'+(open?"":" hidden")+'>'+
         '<div class="orbit-zones">'+
@@ -8628,8 +8866,9 @@
     card.style.setProperty("--ring-color",hex);
     var dot=card.querySelector(".ring-dot");
     dot.style.background=hex; dot.style.color=hex;
+    applyTrackNameDisplay(card,ring,ringRole(ring));
     card.querySelector('[data-act="color"]').setAttribute("aria-label",
-      "Farbe von Ring "+ringLabel(ring)+" ändern, aktuell "+PALETTE[ring.colorIdx].name);
+      "Farbe von "+ringShown(ring)+" ändern, aktuell "+PALETTE[ring.colorIdx].name);
     var count=nodeCount(ring);
     var base=basePointCount("orbit",ring);
     var inactive=ring.nodes.filter(function(n){return !n.active;}).length;
@@ -8649,7 +8888,7 @@
       b.setAttribute("aria-pressed",b.dataset.shape===ring.shape?"true":"false");
     });
     card.querySelector('[data-role="muteState"]').hidden=!ring.muted;
-    updateSMButtons(card,"Ring "+ringLabel(ring),ring);
+    updateSMButtons(card,ringShown(ring),ring);
     updateDetailSummary(card,ringSummary(ring));
     card.querySelector('[data-role="voice"]').value=ring.voice;
     card.querySelectorAll('[data-role="octave"] button').forEach(function(b){
@@ -8699,7 +8938,7 @@
       chip.textContent=name;
       chip.title="Punkt "+(i+1)+" · "+name+(node.active?"":" (stumm)")+
         " — Klick: höher, Alt-/Rechtsklick: tiefer";
-      chip.setAttribute("aria-label","Punkt "+(i+1)+" von Ring "+ringLabel(ring)+
+      chip.setAttribute("aria-label","Punkt "+(i+1)+" von "+ringShown(ring)+
         ", Ton "+name+(node.active?"":", stumm")+". Aktivieren erhöht die Stufe.");
       function adjust(delta){
         var next=Math.max(DEGREE_MIN,Math.min(DEGREE_MAX,node.degree+delta));
@@ -8710,7 +8949,7 @@
         audition(ring,node.degree);
         var fresh=card.querySelector('.chip[data-node-id="'+node.id+'"]');
         if(fresh) fresh.focus({preventScroll:true});
-        showReadout("Ring "+ringLabel(ring)+" · Punkt "+(i+1)+": "+
+        showReadout(ringShown(ring)+" · Punkt "+(i+1)+": "+
           noteName(noteMidi(ring,node.degree)));
       }
       chip.addEventListener("click",function(e){
@@ -8755,6 +8994,7 @@
 
   function wireRingCard(card,ring){
     wireDetailToggle(card);
+    wireTrackName(card,ring,ringRole(ring));
     function firstDegree(){
       var first=sortedNodes(ring).filter(function(n){return n.active;})[0];
       return first?first.degree:0;
@@ -8765,7 +9005,7 @@
       setRatio(ring,Number(e.target.value));
     });
     card.querySelector('[data-act="resetNodes"]').addEventListener("click",function(){
-      resetPoints("orbit",ring,"Ring "+ringLabel(ring));
+      resetPoints("orbit",ring,ringShown(ring));
     });
     /* Punktzeile mit Lauflicht: Klick aktiv/stumm, Umschalt/Alt,
        Rechtsklick oder langes Drücken Akzent — wie in Studie.
@@ -8850,7 +9090,7 @@
       refreshRingCard(ring);
       renderMixer();
       audition(ring,firstDegree());
-      showReadout("Ring "+ringLabel(ring)+": Stimme "+VOICES[ring.voice].label);
+      showReadout(ringShown(ring)+": Stimme "+VOICES[ring.voice].label);
     });
     card.querySelectorAll('[data-role="octave"] button').forEach(function(b){
       b.addEventListener("click",function(){
@@ -8872,29 +9112,29 @@
     card.querySelector('[data-role="scaleSwitch"]').addEventListener("click",function(){
       if(validTonality(ring.scaleOverride)){
         ring.scaleOverride=null;
-        afterTonality("Ring "+ringLabel(ring)+": globale Skala "+
+        afterTonality(ringShown(ring)+": globale Skala "+
           tonalityLabel({root:state.root,scale:state.scale}));
       }else{
         ring.scaleOverride={root:state.root,scale:state.scale};
-        afterTonality("Ring "+ringLabel(ring)+": eigene Skala "+
+        afterTonality(ringShown(ring)+": eigene Skala "+
           tonalityLabel(ring.scaleOverride));
       }
     });
     card.querySelector('[data-role="ownRoot"]').addEventListener("change",function(e){
       if(!validTonality(ring.scaleOverride)) return;
       ring.scaleOverride.root=e.target.value;
-      afterTonality("Ring "+ringLabel(ring)+": eigene Skala "+
+      afterTonality(ringShown(ring)+": eigene Skala "+
         tonalityLabel(ring.scaleOverride));
     });
     card.querySelector('[data-role="ownScale"]').addEventListener("change",function(e){
       if(!validTonality(ring.scaleOverride)) return;
       ring.scaleOverride.scale=e.target.value;
-      afterTonality("Ring "+ringLabel(ring)+": eigene Skala "+
+      afterTonality(ringShown(ring)+": eigene Skala "+
         tonalityLabel(ring.scaleOverride));
     });
     card.querySelector('[data-act="scaleReset"]').addEventListener("click",function(){
       ring.scaleOverride=null;
-      afterTonality("Ring "+ringLabel(ring)+": wieder global "+
+      afterTonality(ringShown(ring)+": wieder global "+
         tonalityLabel({root:state.root,scale:state.scale}));
     });
     card.querySelectorAll('[data-role="direction"] button').forEach(function(b){
@@ -8902,15 +9142,15 @@
         assignDirection(ring,b.dataset.dir);
         refreshRingCard(ring);
         var labels={auf:"Aufwärts",ab:"Abwärts",pendeln:"Pendeln"};
-        showReadout("Ring "+ringLabel(ring)+": Tonfolge "+labels[b.dataset.dir]);
+        showReadout(ringShown(ring)+": Tonfolge "+labels[b.dataset.dir]);
       });
     });
     card.querySelector('[data-act="reverse"]').addEventListener("click",function(){
       reverseSequence(ring);
       refreshRingCard(ring);
-      showReadout("Ring "+ringLabel(ring)+": Tonfolge umgekehrt");
+      showReadout(ringShown(ring)+": Tonfolge umgekehrt");
     });
-    wireSMButtons(card,"Ring "+ringLabel(ring),ring,function(){
+    wireSMButtons(card,ringShown(ring),ring,function(){
       /* Alle Köpfe zeigen den neuen Zustand (durch Solo aus). */
       state.rings.forEach(refreshRingCard);
     });
@@ -8995,7 +9235,7 @@
       return state.rings.map(function(ring,i){
         var cell=ocells?ocells[i]:null;
         return {kind:"orbit",holder:ring,track:ring,index:i,
-          label:"Ring "+(i+1),
+          label:ringShown(ring),
           radius:cell?cell.R:radiusFor(i,count),
           cx:cell?cell.cx:view.cx,cy:cell?cell.cy:view.cy,cell:cell,
           colorIdx:ring.colorIdx,key:"orbit:"+ring.id};
@@ -9007,7 +9247,7 @@
       return state.layers.map(function(layer,i){
         var cell=cells?cells[i]:null;
         return {kind:"layer",holder:layer,track:layer,index:i,
-          label:"Layer "+(i+1),
+          label:layerShown(layer),
           radius:cell?cell.R:radiusFor(i,layerCount),
           cx:cell?cell.cx:view.cx,cy:cell?cell.cy:view.cy,cell:cell,
           colorIdx:layer.colorIdx,key:"layer:"+layer.id};
@@ -9033,20 +9273,20 @@
          auf ihrem eigenen Radius. */
       tracks=state.riff.cells.map(function(cell,ci){
         return {kind:"cell",holder:cell,track:cell,index:ci,
-          label:"Zelle "+cell.label,radius:sharedRadii.cells[ci],
+          label:cellShown(cell),radius:sharedRadii.cells[ci],
           cx:view.cx,cy:view.cy,cell:null,
           colorIdx:cell.colorIdx,key:"cell:"+cell.label};
       });
     }else{
       var cell=state.riff.cells[state.selectedCell];
       tracks=[{kind:"cell",holder:cell,track:cell,index:state.selectedCell,
-        label:"Zelle "+cell.label,radius:sharedRadii.cells[state.selectedCell],
+        label:cellShown(cell),radius:sharedRadii.cells[state.selectedCell],
         cx:view.cx,cy:view.cy,cell:null,
         colorIdx:cell.colorIdx,key:"cell:"+cell.label}];
     }
     if(state.riff.ending.enabled){
       tracks.push({kind:"ending",holder:state.riff.ending,track:state.riff.ending,
-        label:"Ending",radius:sharedRadii.ending,cx:view.cx,cy:view.cy,cell:null,
+        label:endingShown(state.riff.ending),radius:sharedRadii.ending,cx:view.cx,cy:view.cy,cell:null,
         colorIdx:state.riff.ending.colorIdx,key:"ending"});
     }
     return tracks;
@@ -9899,23 +10139,34 @@
     var tracks={},order=[];
     function trackFor(ev){
       if(!tracks[ev.trackKey]){
-        var name=ev.trackKey,program=0,holderVoice=null;
+        var name=ev.trackKey,program=0,holderVoice=null,customMidiName="";
         if(mode==="orbit"){
           var ri=state.rings.findIndex(function(r){return "ring"+r.id===ev.trackKey;});
-          name="Ring "+(ri+1); holderVoice=state.rings[ri].voice;
+          customMidiName=cleanTrackName(state.rings[ri].name);
+          name=customMidiName||("Ring "+(ri+1));
+          holderVoice=state.rings[ri].voice;
         }else if(mode==="studie"){
           var li=state.layers.findIndex(function(l){return "layer"+l.id===ev.trackKey;});
-          name="Layer "+(li+1)+" ("+state.layers[li].pattern.length+" Punkte)";
+          customMidiName=cleanTrackName(state.layers[li].name);
+          name=customMidiName||
+            ("Layer "+(li+1)+" ("+state.layers[li].pattern.length+" Punkte)");
           holderVoice=state.layers[li].voice;
         }else if(ev.trackKey.indexOf("cell")===0){
-          name="Zelle "+ev.trackKey.slice(4);
-          holderVoice=state.riff.cells["ABC".indexOf(ev.trackKey.slice(4))].voice;
-        }else if(ev.trackKey==="ending"){ name="Ending"; holderVoice=state.riff.ending.voice; }
+          var midiCell=state.riff.cells["ABC".indexOf(ev.trackKey.slice(4))];
+          customMidiName=cleanTrackName(midiCell.name);
+          name=customMidiName||("Zelle "+ev.trackKey.slice(4));
+          holderVoice=midiCell.voice;
+        }else if(ev.trackKey==="ending"){
+          customMidiName=cleanTrackName(state.riff.ending.name);
+          name=customMidiName||"Ending";
+          holderVoice=state.riff.ending.voice;
+        }
         else if(ev.trackKey==="meter"){ name="Takt"; holderVoice=state.riff.meterVoice; }
         program=VOICE_PROGRAM[holderVoice]||0;
         /* Schlagzeug-Spuren tragen ihre Stimme im Namen, damit
            sie in der DAW auf Kanal 10 gleich erkennbar sind. */
-        if(isDrumVoice(holderVoice)) name+=" ("+VOICES[holderVoice].label+")";
+        if(!customMidiName&&isDrumVoice(holderVoice))
+          name+=" ("+VOICES[holderVoice].label+")";
         tracks[ev.trackKey]={name:name,program:program,notes:[]};
         order.push(ev.trackKey);
       }
