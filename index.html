@@ -528,11 +528,12 @@
   .ring-title{font-size:15px;font-weight:650;letter-spacing:.03em;white-space:nowrap;
     display:flex;align-items:baseline;min-width:0;max-width:100%}
   .track-name-btn{
-    display:flex;align-items:baseline;min-width:0;max-width:min(46%,220px);
-    flex:0 1 auto;background:none;border:none;padding:2px 0;margin:0;color:inherit;
+    grid-area:name;justify-self:start;
+    display:flex;align-items:baseline;min-width:0;max-width:100%;
+    background:none;border:none;padding:2px 0;margin:0;color:inherit;
     text-align:left;cursor:text;font:inherit;
   }
-  .detail-head .track-name-input{flex:0 1 18ch}
+  .detail-head .track-name-input{grid-area:name;justify-self:start}
   .track-name-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
   .track-custom,.mixer-name .track-custom{
     min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
@@ -554,16 +555,31 @@
      Kopfzeile mit Farbpunkte, Titel, Kurzangaben und Aktion;
      Stumm und Löschen bleiben auch eingeklappt erreichbar. */
   .ring-card.detail-card:not(.open){padding-top:12px;padding-bottom:12px}
-  .detail-head{gap:8px;margin-bottom:0}
+  /* Kartenkopf als festes Raster: Farbpunkte links, Name und
+     Kurzangabe in einer eigenen Spalte, Steuerung rechts.
+     Die Kurzangabe bekommt so immer die volle Spaltenbreite
+     und kann nicht auf Zeichenbreite kollabieren, wenn der
+     Namens-Knopf daneben steht. */
+  .detail-head{
+    display:grid;align-items:center;column-gap:8px;row-gap:1px;margin-bottom:0;
+    grid-template-columns:38px minmax(0,1fr) auto;
+    grid-template-areas:"color name controls" "color summary controls";
+  }
+  .detail-head .color-dot-btn{grid-area:color}
+  .detail-head>.detail-heading{grid-area:summary}
+  .detail-head>.spacer{display:none}
+  .detail-controls{
+    grid-area:controls;display:flex;align-items:center;gap:8px;flex:0 0 auto;
+  }
   .detail-toggle{
-    flex:1;min-width:0;display:flex;align-items:center;gap:10px;
+    grid-area:summary;min-width:0;display:flex;align-items:center;gap:10px;
     background:none;border:none;text-align:left;border-radius:12px;
-    padding:6px 8px;margin:-6px -4px -6px -8px;min-height:44px;
+    padding:2px 6px;margin:0 -6px;min-height:32px;
     transition:background .15s ease;
   }
   .detail-toggle:hover{background:rgba(255,255,255,.035)}
-  .detail-heading{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 auto}
-  .detail-summary{color:var(--faint);font-size:12px;line-height:1.35;white-space:normal;overflow:visible;overflow-wrap:anywhere}
+  .detail-heading{display:flex;flex-direction:column;gap:1px;min-width:0;flex:1 1 0}
+  .detail-summary{color:var(--faint);font-size:12px;line-height:1.35;white-space:normal;overflow:visible;overflow-wrap:break-word}
   /* Dezente Pegelanzeige im Kartenkopf, synchron zum Mixer-Kanal:
      schmaler Balken unter der Kurzangabe, auch eingeklappt sichtbar. */
   .card-level{display:block;height:4px;margin-top:5px;border-radius:999px;
@@ -571,7 +587,9 @@
   .card-level-fill{display:block;height:100%;width:100%;border-radius:999px;
     background:var(--ring-color,var(--accent));transform:scaleX(0);
     transform-origin:left center;opacity:.9}
-  .detail-action{font-size:12.5px;font-weight:600;color:var(--faint);white-space:nowrap}
+  .detail-toggle .spacer{display:none}
+  .detail-head:has(.head-mute-label:not([hidden])) .detail-action{display:none}
+  .detail-action{margin-left:auto;font-size:12.5px;font-weight:600;color:var(--faint);white-space:nowrap}
   .detail-toggle:hover .detail-action{color:var(--muted)}
   .detail-toggle .chevron,
   .detail-chevron .chevron{
@@ -1503,9 +1521,19 @@
     /* Kartenkopf darf umbrechen: Mit Stumm-Etikett wandern
        S/M und Chevron in die zweite Zeile, statt Titel und
        Kurzangabe zu quetschen oder zu überdecken. */
-    .detail-head{gap:5px;flex-wrap:wrap;justify-content:flex-end}
-    .detail-head .color-dot-btn{margin-right:auto}
-    .detail-toggle{gap:6px;padding-inline:4px;flex:1 1 96px}
+    /* Handy: Name oben volle Breite, Kurzangabe und Steuerung
+       darunter nebeneinander; mit Stumm-Etikett bekommt die
+       Kurzangabe eine eigene Zeile. */
+    .detail-head{
+      grid-template-columns:36px minmax(0,1fr);
+      grid-template-areas:"color name" "summary controls";
+      column-gap:6px;row-gap:4px;
+    }
+    .detail-head:has(.head-mute-label:not([hidden])){
+      grid-template-areas:"color name" "summary summary" "controls controls";
+    }
+    .detail-controls{gap:5px;justify-self:end}
+    .detail-toggle{gap:6px;padding-inline:4px;margin-inline:-4px}
     .ring-title{white-space:nowrap;overflow:hidden}
     .track-name-btn{max-width:100%}
     .detail-summary{
@@ -7693,11 +7721,11 @@
         '<span class="spacer"></span>'+
         '<span class="detail-action" data-card-action>'+(open?"Schließen":"Öffnen")+'</span>'+
         '</button>'+
-      (extraHTML||"")+
+      '<span class="detail-controls">'+(extraHTML||"")+
       '<span class="head-mute-label" data-role="muteState"'+(track.muted?"":" hidden")+'>Stumm</span>'+
       smButtonsHTML(shown,track)+
       detailChevronHTML(key,shown,summary+(track.muted?", stumm":""),bodyId,open)+
-    '</div>';
+      '</span></div>';
   }
   function pointsZoneHTML(label,count,caption,min,max,extraHTML){
     return '<section class="orbit-zone orbit-zone-points" aria-label="Punkte von '+label+'">'+
@@ -8751,10 +8779,10 @@
         '<div class="detail-heading">'+
         '<span class="detail-summary" data-role="cardSummary">'+endingSummary(r.ending)+'</span>'+
         cardLevelHTML("ending",endingShown(r.ending))+'</div>'+
-        '<span class="spacer"></span>'+
+        '<span class="detail-controls">'+
         '<span class="head-mute-label" data-role="muteState"'+(r.ending.muted?"":" hidden")+'>Stumm</span>'+
         smButtonsHTML(endingShown(r.ending),r.ending)+
-      '</div>'+
+        '</span></div>'+
       '<div class="detail-body orbit-body" id="detailBodyRiffEnding">'+
       '<div class="orbit-zones zones-riff zones-riff-ending">'+
         pointsZoneHTML("Ending",r.ending.slots,"Basis-Punkte",2,16,
@@ -9309,13 +9337,14 @@
             '<span class="spacer"></span>'+
             '<span class="detail-action" data-card-action>'+(open?"Schließen":"Öffnen")+'</span>'+
             '</button>'+
+          '<span class="detail-controls">'+
           '<button type="button" class="icon-btn" data-act="remove" aria-label="'+escapeHTML(shown)+' löschen" '+
             'title="'+escapeHTML(shown)+' löschen" '+
             (state.rings.length<=1?"disabled":"")+'>'+TRASH_ICON+'</button>'+
           '<span class="head-mute-label" data-role="muteState"'+(ring.muted?"":" hidden")+'>Stumm</span>'+
           smButtonsHTML(shown,ring)+
           detailChevronHTML(key,shown,summary+(ring.muted?", stumm":""),bodyId,open)+
-        '</div>'+
+          '</span></div>'+
         '<div class="detail-body orbit-body" id="'+bodyId+'"'+(open?"":" hidden")+'>'+
         '<div class="orbit-zones">'+
           /* Links: Punkte */
