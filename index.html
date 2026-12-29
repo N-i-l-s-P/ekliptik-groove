@@ -1193,6 +1193,13 @@
   }
   .preset .del-btn svg{width:15px;height:15px}
   .preset .del-btn:hover{color:var(--danger);border-color:rgba(255,138,117,.5)}
+  .preset .exp-btn{
+    flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    background:transparent;color:var(--muted);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .preset .exp-btn svg{width:15px;height:15px}
+  .preset .exp-btn:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
   .lib-empty{color:var(--faint);font-size:13.5px;padding:14px 4px;line-height:1.5}
   .save-row{display:flex;gap:8px;margin-top:14px}
   .save-row input{
@@ -1244,6 +1251,8 @@
   }
   .tool-btn:hover{color:var(--text);border-color:var(--line-strong)}
   .tool-btn[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+  .tool-btn:disabled,.chain-chip:disabled{opacity:.38;cursor:not-allowed}
+  .chain-paused{opacity:.55}
   .euclid-box{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
   .euclid-box .step-btn{width:32px;height:32px;font-size:16px}
   .euclid-box .euclid-val{font-family:var(--mono);font-size:13px;min-width:20px;text-align:center;color:var(--accent)}
@@ -1440,7 +1449,7 @@
     /* Touch-Ziele mobil etwas großzügiger */
     .tool-btn,.cat-chip{min-height:36px}
     .seg-small button{min-height:36px}
-    .preset .fav-btn,.preset .del-btn{width:36px;height:36px}
+    .preset .fav-btn,.preset .del-btn,.preset .exp-btn{width:36px;height:36px}
     .layer-toggle{min-width:36px;height:36px}
     .effect-pills button{min-height:34px}
     .mixer-edit-btn{min-height:38px}
@@ -1656,7 +1665,7 @@
           <button class="btn small" id="jsonImportBtn" type="button">JSON importieren</button>
           <input type="file" id="jsonImportFile" accept=".json,application/json" class="hidden" aria-label="Szenen-JSON-Datei wählen" />
         </div>
-        <p class="hint-line">Eigene Szenen stehen unter „Meine Szenen“ und bleiben in diesem Browser gespeichert. Der Stern merkt ein Preset oder eine Szene als Favorit. Für den Umzug in die DAW oder auf ein anderes Gerät: JSON exportieren. Die farbigen Punkte vor jedem Preset zeigen Anzahl und Farben seiner Ringe, Layer oder Zellen.</p>
+        <p class="hint-line">Eigene Szenen stehen unter „Meine Szenen“ und bleiben in diesem Browser gespeichert. Der Stern merkt ein Preset oder eine Szene als Favorit. Der Download-Knopf an jedem Eintrag exportiert genau diese Szene als JSON; importieren geht auch in einen anderen Modus, die Bahnen werden übersetzt. Die farbigen Punkte vor jedem Preset zeigen Anzahl und Farben seiner Ringe, Layer oder Zellen.</p>
         </div>
       </section>
 
@@ -1800,10 +1809,10 @@
     <p><strong>Orbit.</strong> Jeder Ring ist eine Bahn; ein laufender Punkt umkreist alle Ringe in derselben Zeit und löst beim Passieren jedes aktiven Punkts einen Ton aus. Die Detailkarten sprechen dieselbe Sprache: links Punkte beziehungsweise Pattern und Form (Symbole), daneben Stimme, Oktave und Tonfolge. In der Ringkarte zeigt eine Punktzeile alle Punkte in Phasenreihenfolge, das Lauflicht markiert während der Wiedergabe den gerade passierten Punkt; Antippen schaltet aktiv/stumm, Umschalt-Klick oder langes Drücken den Akzent. Volume, Decay sowie Reverb- und Delay-Sends aller Bahnen stehen im globalen Mixer (vertikale Fader: ziehen oder Pfeiltasten, Doppelklick setzt den Standard). Die Farbe steckt im Punkt im Kartenkopf — ein Klick öffnet die kleine Palette. Mit dem Schalter „Eigene Skala“ bekommt eine Bahn eigenen Grundton und eigene Skala, sonst erbt sie die globale Tonart aus der Tonart-Gruppe, der Master-Out steht als eigener Kanalzug am Ende des Mixers — der Tempo-Slider selbst wohnt in der Playbar.</p>
     <p><strong>Solo und Stumm.</strong> Jede Karte trägt im Kopf zwei Schalter wie am Mischpult: <strong>S</strong> für Solo und <strong>M</strong> für Stumm, auch eingeklappt erreichbar; im Mixer stehen dieselben Schalter an jedem Kanalzug und bleiben mit den Kartenköpfen synchron. Ist mindestens ein Solo aktiv, spielen nur die Solo-Bahnen — mehrere Solos gleichzeitig sind möglich, und Stumm schlägt Solo: Eine stumme Solo-Bahn bleibt still. Alle Solos aus heißt normaler Betrieb. Nicht hörbare Bahnen sind in der Geometrie gedimmt, bleiben aber editierbar; Abschnitte in der Studie und die Zellen-Kette im Riff gelten weiter und filtern zusätzlich. Der MIDI-Export enthält nur hörbare Bahnen, eigene Szenen und JSON speichern den Solo-Zustand mit — Presets, Init und Zufall laden ohne Solo.</p>
     <p><strong>Studie.</strong> Bis zu sechs Layer als Polygone auf einem gemeinsamen Umlauf, jeder mit eigener Bahn und eigenen Punkten; bei überlappenden Bahnen gilt die nächstgelegene, der aktive Layer ist hervorgehoben. In der Layerkarte stehen links Punktzahl, Pattern-Zeile und Werkzeuge (Rotieren, Invertieren, Umkehren, Leeren, Euklidisch verteilen, Zufalls-Pattern), daneben Stimme, Oktave, eigene Skala und Tonfolge; Volume, Decay und Effekt-Sends stehen im Mixer. Pattern-Zeile, Tonfolge-Chips und Werkzeuge arbeiten auf denselben Punkten in Phasenreihenfolge; das Lauflicht in der Pattern-Zeile markiert während der Wiedergabe den gerade gespielten Punkt, pausierende Layer bleiben gedimmt. Die Polygon-Flächen sind dezent in Bahnfarbe gefüllt; Flächen, Puls, Raster, Zahlen und Gemeinsam/Geteilt stehen global in der Ansicht-Gruppe und gelten in allen drei Modi. <strong>Abschnitte</strong> bestimmen, welche Layer in welchem Takt spielen; „Aufbau erzeugen“ baut eine Steigerung über vier Abschnitte. Layer, die im aktuellen Abschnitt pausieren, bleiben gedimmt sichtbar.</p>
-    <p><strong>Riff.</strong> Der innere Riff-Kreis zeigt die im Editor gewählte Zelle und ist direkt bespielbar; jede der drei <strong>Zellen</strong> A, B und C hat ihr eigenes Punktmuster, die <strong>Kette</strong> (z. B. A A B C) bestimmt die Reihenfolge, jede Zelle spielt einen Takt. Der innere Ending-Kreis hat eigene Punkte und spielt im letzten Takt der Kette. Zellen- und Ending-Karte zeigen Pattern mit Lauflicht auf dem gerade gespielten Punkt (nicht aktive Zelle und Ending außerhalb des letzten Takts gedimmt), Stimme, Oktave, eigene Skala und Tonfolge — ohne Mix-Fader: Die stehen im globalen <strong>Mixer</strong>, als Kanalzüge für Zelle A, B und C, das Ending sowie Takt- und Subdivision-Klick, je mit S/M, vertikalen Fadern für Volume und Decay sowie Reverb- und Delay-Sends. Die Akzent-Stimme steht in der Zellenkarte und gilt für alle Zellen, die Meter-Stimme im Takt-Klick-Kanalzug des Mixers färbt beide Klick-Kanäle. Solo auf einer Zelle oder dem Ending macht die Klicks still; Solo auf einem Klick-Kanal lässt nur die Solo-Kanäle spielen. Der äußere Takt-Ring (3/4, 4/4, 5/4, 7/8, 6/8, 2/4, 8tel- oder 16tel-Subdivision) ist die feste Referenz; die Subdivision lässt sich an- und ausschalten und entspricht dem Sub-Klick im Mixer. <strong>Morph</strong> rotiert alle Zellenmuster nach jeder Phrase einen Punktabstand weiter. Die <strong>Tempo-Modulation</strong> macht aus einer Gruppierung (z. B. 3 Sechzehntel) die neue Viertel — Übernehmen wechselt sofort am Taktanfang, Andeuten spielt die Gruppierung vorher als Akzente, Überlappen lässt sie ins neue Tempo hineinlaufen.</p>
+    <p><strong>Riff.</strong> Der innere Riff-Kreis zeigt die im Editor gewählte Zelle und ist direkt bespielbar; jede der drei <strong>Zellen</strong> A, B und C hat ihr eigenes Punktmuster, die <strong>Kette</strong> (z. B. A A B C) bestimmt die Reihenfolge, jede Zelle spielt einen Takt. Der innere Ending-Kreis hat eigene Punkte und spielt im letzten Takt der Kette. Zellen- und Ending-Karte zeigen Pattern mit Lauflicht auf dem gerade gespielten Punkt (nicht aktive Zelle und Ending außerhalb des letzten Takts gedimmt), Stimme, Oktave, eigene Skala und Tonfolge — ohne Mix-Fader: Die stehen im globalen <strong>Mixer</strong>, als Kanalzüge für Zelle A, B und C, das Ending sowie Takt- und Subdivision-Klick, je mit S/M, vertikalen Fadern für Volume und Decay sowie Reverb- und Delay-Sends. Die Akzent-Stimme steht in der Zellenkarte und gilt für alle Zellen, die Meter-Stimme im Takt-Klick-Kanalzug des Mixers färbt beide Klick-Kanäle. Solo auf einer Zelle oder dem Ending macht die Klicks still; Solo auf einem Klick-Kanal lässt nur die Solo-Kanäle spielen. Der äußere Takt-Ring (3/4, 4/4, 5/4, 7/8, 6/8, 2/4, 8tel- oder 16tel-Subdivision) ist die feste Referenz; die Subdivision lässt sich an- und ausschalten und entspricht dem Sub-Klick im Mixer. <strong>Parallel</strong> (Schalter in „Takt &amp; Zellen“) lässt Zellen A, B, C und Ending gleichzeitig jeden Takt spielen wie Ringe oder Layer; Kette, Ending-nur-letzter-Takt und Morph pausieren dann. Die Punkte aller vier Bahnen lassen sich in der Bühne direkt setzen, ziehen und schalten, die angetippte Bahn wird die aktive. <strong>Morph</strong> rotiert alle Zellenmuster nach jeder Phrase einen Punktabstand weiter. Die <strong>Tempo-Modulation</strong> macht aus einer Gruppierung (z. B. 3 Sechzehntel) die neue Viertel — Übernehmen wechselt sofort am Taktanfang, Andeuten spielt die Gruppierung vorher als Akzente, Überlappen lässt sie ins neue Tempo hineinlaufen.</p>
     <ul>
       <li><strong>Klang:</strong> Grundton und Skala gelten global für alle Modi (Dur, Moll, Dorisch, Pentatoniken, „Alle Töne“ für jeden Halbton); jede Bahn kann mit „Eigene Skala“ davon abweichen und zeigt ihre Tonart dann in der Karte; Presets, Init und Zufall laden als Erbe der globalen Tonart — einzige Ausnahme ist der Glas-Ring im Groove-Preset „Leiser Puls“, der eine eigene Skala mitbringt. Je Ring, Layer, Zelle und Ending: Stimme, Oktave und Tonfolge als Chips — Klick höher, Alt-/Rechtsklick tiefer, „Umkehren“ spiegelt die Reihe. Aufwärts, Abwärts und Pendeln ordnen eine eigene Tonfolge nur neu, ohne ihre Töne zu ersetzen; nur die unveränderte Standardleiter wird als Leiter der gewählten Richtung erzeugt. Die Stimmenauswahl hat zwei Gruppen: <strong>Melodisch</strong> (Glas, Holz, Metall, Tief, Pluck Warm, Pluck Bright, Pad, Deep Bass) und <strong>Rhythmisch</strong> (Kick, Snare, Clap, HiHat geschlossen, HiHat offen, Shaker, Rim, Tom) — auch für Akzent- und Meter-Stimme. Die Plucks klingen wie gezupfte Saiten, warm wie Nylon, bright wie Stahl; das Pad legt eine weiche Fläche darunter, der Deep Bass das Fundament. Bei einer Rhythmus-Stimme pausieren Tonfolge, Oktave und eigene Skala sichtbar gedimmt, bleiben aber erhalten; zurück auf eine melodische Stimme stellt alles wieder her. Nur die Tom folgt der Tonhöhe, ihre Tonfolge bleibt aktiv. Akzente schlagen bei Rhythmus-Stimmen lauter und heller, die geschlossene HiHat akzentuiert offener, und der Decay-Fader steuert die Schlaglänge. So wird ein Ring zur Kick, einer zur HiHat, einer spielt melodisch darüber. Der Mixer regelt Volume, Decay und Effekt-Sends aller Kanäle des aktiven Modus, im Riff inklusive der Klicks.</li>
-      <li><strong>Presets:</strong> 51 eigene Presets, 17 je Modus, nach Kategorien filterbar und durchsuchbar. Die Kategorie „Groove“ bringt je Modus drei Presets mit den Rhythmus-Stimmen — vom leisen Puls bis zum treibenden Vier-auf-dem-Boden. Ganz oben steht je Modus „Init – leerer Anfang“: alles auf Null, eine leere Bahn für den kompletten Neuaufbau. Die farbigen Punkte vor jedem Preset zählen seine Ringe beziehungsweise Layer; im Riff-Modus zählen die genutzten Zellen, plus ein Punkt fürs aktive Ending. Eigene Szenen lassen sich speichern (bleiben in diesem Browser) und als JSON exportieren/importieren.</li>
+      <li><strong>Presets:</strong> 51 eigene Presets, 17 je Modus, nach Kategorien filterbar und durchsuchbar. Die Kategorie „Groove“ bringt je Modus drei Presets mit den Rhythmus-Stimmen — vom leisen Puls bis zum treibenden Vier-auf-dem-Boden. Ganz oben steht je Modus „Init – leerer Anfang“: alles auf Null, eine leere Bahn für den kompletten Neuaufbau. Die farbigen Punkte vor jedem Preset zählen seine Ringe beziehungsweise Layer; im Riff-Modus zählen die genutzten Zellen, plus ein Punkt fürs aktive Ending. Eigene Szenen lassen sich speichern (bleiben in diesem Browser). Der Download-Knopf an jedem Eintrag exportiert genau dieses Preset oder diese Szene als JSON, ohne sie vorher laden zu müssen. Importieren geht in jeden Modus: Eine Orbit-Szene wird in Studie zu Layern und im Riff zu Zellen plus Ending übersetzt, Punkte, Tonfolgen, Stimmen, Pegel, Sends, Tonart und Effekte wandern mit. In den Riff schaltet der Import Parallel ein und die Klicks aus, damit alle Bahnen gleichzeitig spielen; das Tempo wird umgerechnet, weil Orbit und Studie Umläufe zählen (Kreis = 4 Viertel) und Riff Viertel — 24 BPM Orbit werden 96 BPM Riff, umgekehrt durch 4. So lässt sich aus einem Groove ein Song in mehreren Modi aufbauen.</li>
       <li><strong>Ansicht:</strong> Die globale Gruppe gilt für Orbit, Studie und Riff zugleich: <strong>Flächen</strong> füllt Layer-Polygone, Riff-Form und Ringflächen dezent in Bahnfarbe, <strong>Puls</strong> lässt gespielte Knoten in allen Modi aufblitzen und pulsieren (in Studie dazu ein expandierender Ring je Umlauf), <strong>Raster</strong> und <strong>Zahlen</strong> sind Lesehilfen mit Hilfslinien und Punktnummern. Eigene Szenen und JSON speichern die Ansicht mit; Presets ohne eigene Ansicht-Werte behalten deine Einstellung. <strong>Gemeinsam/Geteilt</strong> schaltet die Bühne für alle Modi: Geteilt gibt jeder Bahn einen eigenen Bereich im Raster — Ringe in Orbit, Layer in Studie, genutzte Zellen und Ending im Riff mit Takt-Ring als Referenz in jedem Bereich; Punkte lassen sich dort direkt setzen, ziehen und schalten, ein Klick in einen Bereich wählt die Bahn und öffnet ihre Karte, pausierende oder gedimmte Bahnen bleiben mit Tag sichtbar. Der <strong>Zeichenmodus</strong> Spuren/Linien steht ebenfalls hier und wirkt nur in Orbit: Spuren sammeln die Bewegung als Zeichnung, Linien verbinden die laufenden Punkte der Ringe; „Zeichnung löschen“ daneben leert die Spuren.</li>
       <li><strong>Zufall und Zufall+:</strong> Zufall würfelt eine spielbare Geometrie und bleibt melodisch, Zufall+ greift weiter — mehr Schichten, ungerade Verhältnisse, eigene Muster, Stimmen und Skalen, Rhythmus-Stimmen inklusive. Beide tragen dasselbe Symbol in der Playbar, Zufall+ mit kleinem Plus.</li>
       <li><strong>MIDI-Export:</strong> Standard-MIDI-Datei für den aktiven Modus, 2 bis 16 Umläufe oder Takte, eine Spur je Ring, Layer oder Zelle, Tempo und Taktart als Meta-Events, Akzente lauter. Rhythmus-Stimmen landen als GM-Schlagzeugnoten auf Kanal 10 (Kick, Snare, HiHat und Co. gleich richtig belegt), die Tom exportiert ihre Tonfolge-Noten auf einem normalen Kanal. Direkt in die DAW ziehen.</li>
@@ -2466,7 +2475,7 @@
       meterDelaySend:sendFromSpec(spec,"meterDelaySend",DEFAULT_DELAY_SEND),
       subReverbSend:sendFromSpec(spec,"subReverbSend",DEFAULT_REVERB_SEND),
       subDelaySend:sendFromSpec(spec,"subDelaySend",DEFAULT_DELAY_SEND),
-      morph:!!spec.morph, muted:!!spec.muted, scheduledUntil:0,
+      morph:!!spec.morph, parallel:!!spec.parallel, muted:!!spec.muted, scheduledUntil:0,
       modulation:{ grouping:[3,4,5,6,7].indexOf(spec.modGrouping)>=0?spec.modGrouping:3,
                    type:["uebernehmen","andeuten","ueberlappen"].indexOf(spec.modType)>=0?spec.modType:"andeuten" }
     };
@@ -2504,7 +2513,7 @@
       meterDelaySend:Math.round((r.meterDelaySend||0)*1000)/1000,
       subReverbSend:Math.round((r.subReverbSend||0)*1000)/1000,
       subDelaySend:Math.round((r.subDelaySend||0)*1000)/1000,
-      morph:r.morph, muted:!!r.muted,
+      morph:r.morph, parallel:!!r.parallel, muted:!!r.muted,
       modGrouping:r.modulation.grouping, modType:r.modulation.type };
   }
   /* Standardtempo beim ersten Laden und in den Init-Presets.
@@ -2604,6 +2613,177 @@
         view:state.viewOpts.layout==="geteilt"?"geteilt":"gemeinsam"};
     }else{ out.riff=serializeRiff(d.riff); }
     return out;
+  }
+
+
+  /* Export-Daten für einen beliebigen Eintrag (Preset oder eigene
+     Szene), ohne ihn laden zu müssen: über hydrate normalisieren,
+     dann in derselben Form wie serializeMode ausgeben. */
+  function sceneExportData(mode,spec,name,sub){
+    var plain=JSON.parse(JSON.stringify(spec||{}));
+    if(name) plain.sceneName=name;
+    if(sub!=null) plain.sceneSub=sub;
+    var d=hydrateMode(mode,plain);
+    var view=viewOptsFromSpec(plain)||state.viewOpts;
+    var out={ app:"ekliptik-groove", version:1, mode:mode, bpm:d.bpm,
+      root:d.root, scale:d.scale,
+      reverb:Math.round(d.effects.reverb.return*100)/100,
+      effects:serializeEffects(d.effects),
+      master:plain.master!=null?clamp(plain.master,0,1)
+        :Math.round(state.masterVolume*1000)/1000,
+      masterMuted:plain.masterMuted!=null?!!plain.masterMuted:state.masterMuted,
+      drawMode:d.drawMode||plain.drawMode||state.mode,
+      viewOpts:{fills:view.fills,pulse:view.pulse,grid:view.grid,
+        numbers:view.numbers,
+        layout:view.layout==="geteilt"?"geteilt":"gemeinsam"},
+      sceneName:d.sceneName, sceneSub:d.sceneSub };
+    if(mode==="orbit"){ out.rings=d.rings.map(serializeRing); }
+    else if(mode==="studie"){
+      out.layers=d.layers.map(serializeLayer);
+      out.sections=d.sections.map(function(sec){
+        return {bars:sec.bars,active:sec.active.slice()}; });
+      out.opts={grid:view.grid,numbers:view.numbers,pulse:view.pulse,
+        fills:view.fills,view:out.viewOpts.layout};
+    }else{ out.riff=serializeRiff(d.riff); }
+    return out;
+  }
+  function sceneFileName(mode,name){
+    var slug=String(name||"szene").toLowerCase()
+      .replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue")
+      .replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-")
+      .replace(/^-+|-+$/g,"")||"szene";
+    return "ekliptik-groove-"+mode+"-"+slug+".json";
+  }
+  function downloadSceneEntry(mode,spec,name,sub){
+    var data=sceneExportData(mode,spec,name,sub);
+    downloadBlob(new Blob([JSON.stringify(data,null,2)],
+      {type:"application/json"}),sceneFileName(mode,data.sceneName));
+    showReadout("Als JSON exportiert: "+data.sceneName);
+  }
+  /* Bahnen einer Szene modus-neutral lesen, damit ein Import in
+     einen anderen Modus übersetzen kann: Punkte mit Phase, Aktiv,
+     Akzent und Tonstufe plus Stimme, Pegel, Sends und Schaltungen. */
+  function genericTrack(holder,kind){
+    var points=(kind==="orbit"?sortedNodes(holder):sortedPoints(holder.pattern))
+      .map(function(pt){
+        return [pt.phase,
+          (kind==="orbit"?pt.active:pt.on)?1:0, pt.accent?1:0, pt.degree];
+      });
+    var t={ points:points,
+      basePoints:basePointCount(kind==="orbit"?"orbit":kind,holder),
+      color:holder.colorIdx, shape:holder.shape||"dot",
+      vol:Math.round(holder.volume*1000)/1000, voice:holder.voice,
+      octave:holder.octave, decay:holder.decay, dir:holder.direction,
+      muted:!!holder.muted, solo:!!holder.solo,
+      reverbSend:Math.round((holder.reverbSend||0)*1000)/1000,
+      delaySend:Math.round((holder.delaySend||0)*1000)/1000 };
+    if(validTonality(holder.scaleOverride))
+      t.scaleOverride={root:holder.scaleOverride.root,
+        scale:holder.scaleOverride.scale};
+    if(isCustomSequence(holder)) t.eigenSeq=true;
+    return t;
+  }
+  function genericTracks(mode,d){
+    if(mode==="orbit") return d.rings.map(function(r){ return genericTrack(r,"orbit"); });
+    if(mode==="studie") return d.layers.map(function(l){ return genericTrack(l,"layer"); });
+    var tracks=d.riff.cells.map(function(c){ return genericTrack(c,"cell"); });
+    var ending=genericTrack(d.riff.ending,"ending");
+    ending.enabled=d.riff.ending.enabled;
+    tracks.push(ending);
+    return tracks;
+  }
+  function ringSpecFromTrack(t){
+    var out=Object.assign({},t);
+    out.n=t.points.length;
+    out.nodes=t.points.map(function(pt){ return [pt[0],pt[1],pt[3],pt[2]]; });
+    delete out.points; delete out.enabled;
+    return out;
+  }
+  function layerSpecFromTrack(t){
+    var out=Object.assign({},t);
+    out.steps=t.basePoints;
+    delete out.enabled;
+    return out;
+  }
+  function cellSpecFromTrack(t){
+    var out=Object.assign({},t);
+    delete out.enabled;
+    return out;
+  }
+  function emptyTrackSpec(){
+    return {points:[],basePoints:0,color:0,shape:"dot",vol:0.8,
+      voice:"glas",octave:0,decay:50,dir:"auf",muted:false,solo:false,
+      reverbSend:0.35,delaySend:0};
+  }
+  /* Szene in einen anderen Modus übersetzen. Bahnen werden Ringe,
+     Layer oder Zellen plus Ending; Tempo, Tonart, Effekte, Master
+     und Ansicht wandern mit. Modus-Spezifisches ohne Entsprechung
+     (Abschnitte, Kette, Morph, Modulation, Klicks) bekommt
+     sinnvolle Standards. Überzählige Bahnen fallen mit Hinweis weg. */
+  function translateSceneSpec(data,source,target){
+    var plain=JSON.parse(JSON.stringify(data||{}));
+    var d=hydrateMode(source,plain);
+    var tracks=genericTracks(source,d);
+    var view=viewOptsFromSpec(plain);
+    var out={ app:"ekliptik-groove", version:1, mode:target, bpm:d.bpm,
+      root:d.root, scale:d.scale,
+      reverb:Math.round(d.effects.reverb.return*100)/100,
+      effects:serializeEffects(d.effects),
+      sceneName:d.sceneName, sceneSub:d.sceneSub };
+    if(plain.master!=null) out.master=clamp(plain.master,0,1);
+    if(plain.masterMuted!=null) out.masterMuted=!!plain.masterMuted;
+    if(view) out.viewOpts={fills:view.fills,pulse:view.pulse,
+      grid:view.grid,numbers:view.numbers,layout:view.layout};
+    out.drawMode=d.drawMode||plain.drawMode||"trails";
+    /* Leere Schlussbahnen (z. B. ungenutzte Zelle C und Ending
+       nach einem Import) nicht als echte Bahnen weiterreichen. */
+    while(tracks.length>1&&!tracks[tracks.length-1].points.length)
+      tracks.pop();
+    var dropped=0, used=0;
+    if(target==="orbit"){
+      used=Math.min(4,tracks.length); dropped=tracks.length-used;
+      out.rings=tracks.slice(0,4).map(ringSpecFromTrack);
+      if(!out.rings.length) out.rings=[ringSpecFromTrack(emptyTrackSpec())];
+    }else if(target==="studie"){
+      used=Math.min(6,tracks.length); dropped=tracks.length-used;
+      out.layers=tracks.slice(0,6).map(layerSpecFromTrack);
+      if(!out.layers.length) out.layers=[layerSpecFromTrack(emptyTrackSpec())];
+      out.sections=[{bars:4,active:range(out.layers.length)}];
+      if(view) out.opts={grid:view.grid,numbers:view.numbers,
+        pulse:view.pulse,fills:view.fills,view:view.layout};
+    }else{
+      used=Math.min(4,tracks.length); dropped=tracks.length-used;
+      var cells=tracks.slice(0,3).map(cellSpecFromTrack);
+      while(cells.length<3) cells.push(cellSpecFromTrack(emptyTrackSpec()));
+      var endTrack=tracks.length>3?tracks[3]:emptyTrackSpec();
+      var ending=cellSpecFromTrack(endTrack);
+      ending.slots=Math.max(2,endTrack.basePoints||2);
+      ending.enabled=tracks.length>3&&endTrack.enabled!==false;
+      var steps=Math.max(3,Math.min(16,Math.max.apply(null,
+        cells.map(function(c){ return c.basePoints||0; }).concat([3]))));
+      var chain="A";
+      out.riff={ steps:steps, meter:[4,4], sub:16, parallel:true,
+        meterEnabled:false, subEnabled:false,
+        cells:cells, chain:chain, ending:ending,
+        accentVoice:"metall", meterVoice:"klick",
+        meterVol:0, subVol:0, meterDecay:30, subDecay:22,
+        meterMuted:false, meterSolo:false, subMuted:false, subSolo:false,
+        meterReverbSend:0.35, meterDelaySend:0,
+        subReverbSend:0.35, subDelaySend:0,
+        morph:false, muted:false, modGrouping:3, modType:"andeuten" };
+    }
+    /* Tempo umrechnen: Orbit/Studie zählen Umläufe (Kreis =
+       4 Viertel), Riff zählt Viertel. 24 BPM Orbit = 96 BPM Riff,
+       umgekehrt durch 4. Orbit und Studie untereinander gleich. */
+    var bpmFactor=(source!=="riff"&&target==="riff")?4
+      :(source==="riff"&&target!=="riff")?0.25:1;
+    var convertedBpm=Math.round(out.bpm*bpmFactor);
+    var bpmRange={orbit:[10,120],studie:[16,100],riff:[35,200]}[target];
+    var clampedBpm=clamp(convertedBpm,bpmRange[0],bpmRange[1]);
+    var bpmAdjusted=clampedBpm!==convertedBpm;
+    out.bpm=clampedBpm;
+    return {spec:out,used:used,dropped:dropped,bpmAdjusted:bpmAdjusted,
+      bpmConverted:bpmFactor!==1,parallel:target==="riff"};
   }
 
   /* ================= Presetbibliothek =================
@@ -2884,71 +3064,86 @@
      bis die Audio-Engine nach einigen Minuten erstickt. */
   var MAX_VOICES=64, MAX_HITS=256, MAX_FLASHES=128;
 
+  /* Busse und Master fest auf Stereo pinnen: Mono-Stimmen, die
+     sich ständig verbinden und trennen (extremer Decay: sehr
+     kurze oder sehr lange Stimmen, Polyphonie-Stehlen), dürfen
+     die Kanalzahl des Graphen nicht neu aushandeln — sonst
+     kann Safari den Ausgang auf einen Kanal (links) reduzieren,
+     bis ein Effekt-Regler den Graphen wieder anstößt. Analyser
+     hängen deshalb nur noch als Abgriff daneben, nie in Reihe
+     im Signalweg. */
+  function pinStereo(node){
+    try{
+      node.channelCount=2;
+      node.channelCountMode="explicit";
+      node.channelInterpretation="speakers";
+    }catch(e){}
+    return node;
+  }
   function ensureAudio(){
     if(audio) return audio;
     var AC = window.AudioContext || window.webkitAudioContext;
     if(!AC) return null;
     var ac = new AC();
-    var master = ac.createGain();
+    var master = pinStereo(ac.createGain());
     /* Sanfter Limiter vor dem Ausgang: Unterhalb von −3 dB
        unverändert, Spitzen darüber werden hart gedeckelt,
        damit dichte Grooves mit viel Delay nicht kratzen. */
-    var comp = ac.createDynamicsCompressor();
+    var comp = pinStereo(ac.createDynamicsCompressor());
     comp.threshold.value=-3; comp.knee.value=3; comp.ratio.value=20;
     comp.attack.value=0.001; comp.release.value=0.18;
-    /* Stereo-Messung vor dem Limiter: Splitter -> L/R-Analyser
-       (lassen das Signal unverändert durch) -> Merger -> Limiter.
-       So zeigen Pegel- und Clip-Anzeige, was der Master-Fader
-       liefert, bevor der Limiter eingreift. */
+    /* Stereo-Messung vor dem Limiter nur als Abgriff: Master ->
+       Limiter ist der Signalweg, der Splitter zweigt L/R auf
+       die Analyser ab, ohne im Weg zu liegen. So zeigen Pegel-
+       und Clip-Anzeige, was der Master-Fader liefert, bevor
+       der Limiter eingreift — und kein Analyser kann die
+       Kanalzahl des Ausgangs verändern. */
     var masterSplitter = ac.createChannelSplitter(2);
     var masterAnalyserL = ac.createAnalyser(); masterAnalyserL.fftSize = 1024;
     var masterAnalyserR = ac.createAnalyser(); masterAnalyserR.fftSize = 1024;
-    var masterMerger = ac.createChannelMerger(2);
+    master.connect(comp);
     master.connect(masterSplitter);
     masterSplitter.connect(masterAnalyserL,0);
     masterSplitter.connect(masterAnalyserR,1);
-    masterAnalyserL.connect(masterMerger,0,0);
-    masterAnalyserR.connect(masterMerger,0,1);
-    masterMerger.connect(comp);
-    /* Ausgangs-Analyser in Reihe hinter dem Limiter: lässt das
-       Signal unverändert durch und macht messbar, dass wirklich
-       Pegel am Ausgang ankommt, nicht nur im Trocken-/Hallpfad. */
+    /* Ausgangs-Analyser als Abgriff hinter dem Limiter: macht
+       messbar, dass wirklich Pegel am Ausgang ankommt, nicht
+       nur im Trocken-/Hallpfad. */
     var outputAnalyser = ac.createAnalyser(); outputAnalyser.fftSize = 2048;
+    comp.connect(ac.destination);
     comp.connect(outputAnalyser);
-    outputAnalyser.connect(ac.destination);
 
     /* Trocken- und Hallpfad laufen parallel auf den Master. Die
        Analyser sitzen in Reihe (sie lassen das Signal unveraendert
        durch) und machen messbar, wie viel Energie je Pfad ankommt. */
-    var dry = ac.createGain();
+    var dry = pinStereo(ac.createGain());
     var dryAnalyser = ac.createAnalyser(); dryAnalyser.fftSize = 2048;
-    dry.connect(dryAnalyser); dryAnalyser.connect(master);
+    dry.connect(master); dry.connect(dryAnalyser);
     /* Hall-Bus (Send/Return): Kanal-Sends -> convolver ->
        Dämpfung -> Return -> Master. Nur diese Bus-Knoten sind
        dauerhaft; Stimmen disconnecten wie bisher. */
-    var wet = ac.createGain();
-    var convolver = ac.createConvolver();
-    var reverbDamping = ac.createBiquadFilter();
+    var wet = pinStereo(ac.createGain());
+    var convolver = pinStereo(ac.createConvolver());
+    var reverbDamping = pinStereo(ac.createBiquadFilter());
     reverbDamping.type="lowpass"; reverbDamping.Q.value=0.4;
-    var reverbReturn = ac.createGain();
+    var reverbReturn = pinStereo(ac.createGain());
     var wetAnalyser = ac.createAnalyser(); wetAnalyser.fftSize = 2048;
     wet.connect(convolver); convolver.connect(reverbDamping);
     reverbDamping.connect(reverbReturn);
-    reverbReturn.connect(wetAnalyser); wetAnalyser.connect(master);
+    reverbReturn.connect(master); reverbReturn.connect(wetAnalyser);
     /* Delay-Bus: Send -> Delay -> Ton-Filter -> Feedback zurück
        in den Delay-Eingang, Return auf den Master. Feedback ist
        in applyAudioParams hart auf < 0,85 gedeckelt. */
-    var delayIn = ac.createGain();
-    var delayNode = ac.createDelay(8);
-    var delayTone = ac.createBiquadFilter();
+    var delayIn = pinStereo(ac.createGain());
+    var delayNode = pinStereo(ac.createDelay(8));
+    var delayTone = pinStereo(ac.createBiquadFilter());
     delayTone.type="lowpass"; delayTone.Q.value=0.4;
-    var delayFeedback = ac.createGain();
-    var delayReturn = ac.createGain();
+    var delayFeedback = pinStereo(ac.createGain());
+    var delayReturn = pinStereo(ac.createGain());
     var delayAnalyser = ac.createAnalyser(); delayAnalyser.fftSize = 2048;
     delayIn.connect(delayNode); delayNode.connect(delayTone);
     delayTone.connect(delayFeedback); delayFeedback.connect(delayIn);
     delayTone.connect(delayReturn);
-    delayReturn.connect(delayAnalyser); delayAnalyser.connect(master);
+    delayReturn.connect(master); delayReturn.connect(delayAnalyser);
 
     var noiseBuf = ac.createBuffer(1, Math.floor(ac.sampleRate*0.05), ac.sampleRate);
     var data = noiseBuf.getChannelData(0);
@@ -3087,10 +3282,11 @@
   }
   /* ================= Pegelanzeigen =================
      Skala −48 bis 0 dB, 18 Segmente, Peak-Hold ca. 1 s.
-     Messpunkt je Kanal ist ein Analyser in Reihe auf dem
-     Trockenpfad: Stimme -> Analyser -> Dry, Sends zweigen
-     vorher ab, gemessen wird also hinter Lautstärke/Ausklang
-     und vor den Sends. Analyser sind dauerhafte Messknoten
+     Messpunkt je Kanal ist ein Analyser als Abgriff an der
+     Stimme: Stimme -> Dry ist der Signalweg, der Analyser
+     zweigt daneben ab, Sends ebenfalls; gemessen wird hinter
+     Lautstärke/Ausklang und vor den Sends. Analyser sind
+     dauerhafte Messknoten
      je Kanal (max. 6), Stimmen disconnecten wie bisher. */
   var METER_MIN_DB=-48, METER_SEGMENTS=18;
   function levelToDb(peak){
@@ -3161,7 +3357,8 @@
       if(audio.meters[key]) return;
       var an=audio.ctx.createAnalyser();
       an.fftSize=1024;
-      an.connect(audio.dry);
+      /* Nur Abgriff: Stimmen zweigen hierher ab, der Signalweg
+         geht direkt auf Dry — kein Analyser in Reihe. */
       audio.meters[key]={analyser:an,
         buf:new Float32Array(an.fftSize),state:newMeterState()};
     });
@@ -3252,7 +3449,8 @@
   function connectVoiceSends(voiceGain,ring,chain,bus){
     bus=bus||audio;
     var meter=ring&&ring.meterKey&&bus.meters&&bus.meters[ring.meterKey];
-    voiceGain.connect(meter?meter.analyser:bus.dry);
+    voiceGain.connect(bus.dry);
+    if(meter) voiceGain.connect(meter.analyser);
     var rs=clamp(ring&&ring.reverbSend!=null?ring.reverbSend:DEFAULT_REVERB_SEND,0,1);
     var ds=clamp(ring&&ring.delaySend!=null?ring.delaySend:DEFAULT_DELAY_SEND,0,1);
     if(rs>0){
@@ -3680,6 +3878,32 @@
       });
     }else if(state.riff){
       var r=state.riff;
+      if(r.parallel){
+        /* Parallel: Zellen A/B/C und Ending spielen gleichzeitig
+           jeden Takt wie Ringe/Layer. Kette, Ending-nur-letzter-
+           Takt und Morph pausieren. Akzente behalten die Stimme
+           ihrer Bahn, damit ein importierter Orbit-Groove gleich
+           klingt. Klicks folgen ihren eigenen Schaltern. */
+        if(!r.muted){
+          r.cells.forEach(function(cell){
+            if(!trackAudible(cell)) return;
+            sortedPoints(cell.pattern).forEach(function(step){
+              if(!step.on) return;
+              out.push({phase:step.phase,track:cell,degree:step.degree,
+                accent:step.accent,flashId:cell.label,kind:"riff",
+                trackKey:"cell"+cell.label});
+            });
+          });
+          if(r.ending.enabled&&trackAudible(r.ending)){
+            sortedPoints(r.ending.pattern).forEach(function(step){
+              if(!step.on) return;
+              out.push({phase:step.phase,track:r.ending,degree:step.degree,
+                accent:step.accent,flashId:"ending",kind:"ending",
+                trackKey:"ending"});
+            });
+          }
+        }
+      }else{
       var cell=cellForCycle(cycle);
       var accentTrack={voice:r.accentVoice,volume:cell.volume,muted:false,solo:false,
         octave:cell.octave,registerDegree:cell.registerDegree,decay:cell.decay,
@@ -3703,6 +3927,7 @@
               accent:step.accent,flashId:"ending",kind:"ending",trackKey:"ending"});
           });
         }
+      }
       }
       /* Takt- und Subdivision-Klicks sind Mixer-Kanäle mit S/M,
          Lautstärke und Ausklang. Solo auf Zelle/Ending macht sie
@@ -3996,6 +4221,7 @@
     clearTrail(); flashes=[]; hitQueue=[]; prevPoints=null;
     cancelModulation(); pendingResets=[]; resetPlayheadTrackers();
     state.selectedCell=0; state.selectedLayer=0; state.selectedRing=0;
+    state.selectedEnding=false;
     resetDetailCards(mode);
     closeAllGroups();
     if(state.playing&&audio){
@@ -4246,6 +4472,17 @@
     if(count===1) return view.R*0.72;
     var inner=view.R*0.30, outer=view.R*0.96;
     return inner+(outer-inner)*(i/(count-1));
+  }
+  /* Eine Quelle für die Riff-Radien der gemeinsamen Ansicht:
+     Zeichnung und Hit-Testing lesen dieselben Werte. Parallel
+     liegen alle Bahnen konzentrisch, sonst die gewählte Zelle
+     innen und das Ending darunter. */
+  function riffSharedRadii(){
+    if(state.riff&&state.riff.parallel)
+      return {cells:[view.R*0.80,view.R*0.65,view.R*0.50],
+        ending:view.R*0.35};
+    return {cells:[view.R*0.62,view.R*0.62,view.R*0.62],
+      ending:view.R*0.36};
   }
   function pointAt(radius,phase,cx,cy){
     var a=-Math.PI/2+phase*Math.PI*2;
@@ -4541,7 +4778,7 @@
     if(!state.riff) return [];
     var out=[];
     state.riff.cells.forEach(function(cell,i){
-      if(state.riff.chain.indexOf(cell.label)>=0)
+      if(state.riff.parallel||state.riff.chain.indexOf(cell.label)>=0)
         out.push({kind:"cell",holder:cell,index:i,label:"Zelle "+cell.label});
     });
     if(!out.length&&state.riff.cells[0])
@@ -4925,15 +5162,19 @@
       var cell=cells[i];
       var holder=track.holder;
       var hex=PALETTE[holder.colorIdx!=null?holder.colorIdx:(track.kind==="ending"?2:0)].hex;
-      var isPlaying=track.kind==="cell"
+      var isPlaying=r.parallel?!!state.playing
+        :(track.kind==="cell"
         ? !!(playingCell&&playingCell.label===holder.label)
-        : !!(state.playing&&isLastBar);
-      var selected=track.kind==="cell"
-        ? (track.index===state.selectedCell||isPlaying) : isPlaying;
+        : !!(state.playing&&isLastBar));
+      var selected=r.parallel
+        ? (track.kind==="cell"?track.index===state.selectedCell&&!state.selectedEnding
+          : !!state.selectedEnding)
+        : (track.kind==="cell"
+          ? (track.index===state.selectedCell||isPlaying) : isPlaying);
       var dim=1;
       if(r.muted||!trackAudible(holder)) dim=0.4;
-      else if(track.kind==="cell"&&state.playing&&!isPlaying) dim=0.62;
-      else if(track.kind==="ending"&&!(state.playing&&isLastBar)) dim=0.62;
+      else if(!r.parallel&&track.kind==="cell"&&state.playing&&!isPlaying) dim=0.62;
+      else if(!r.parallel&&track.kind==="ending"&&!(state.playing&&isLastBar)) dim=0.62;
       var hovered=hoverHit&&hoverHit.key===(track.kind==="ending"?"ending":"cell:"+holder.label)&&!hoverHit.pointId;
       beginSplitPanel(cell,hex,selected,hovered);
       var rOuter=cell.R*0.94, radius=cell.R*0.62;
@@ -4957,7 +5198,7 @@
       var tags=trackTags(holder);
       if(r.muted) tags.unshift("Riff stumm");
       if(isPlaying) tags.unshift("spielt");
-      else if(track.kind==="ending"&&state.playing) tags.push("letzter Takt");
+      else if(!r.parallel&&track.kind==="ending"&&state.playing) tags.push("letzter Takt");
       var n=holder.pattern.length;
       endSplitPanel(cell,hex,track.label+" · "+n+(n===1?" Punkt":" Punkte"),
         tags,dim>=1);
@@ -4972,7 +5213,9 @@
     var displayCell=r.cells[state.selectedCell];
     var playingCell=state.playing?cellForCycle(cycle):null;
     var hex=PALETTE[displayCell.colorIdx!=null?displayCell.colorIdx:0].hex;
-    var rOuter=view.R*0.94, rInner=view.R*0.62, rEnd=view.R*0.36;
+    var rOuter=view.R*0.94;
+    var sharedRadii=riffSharedRadii();
+    var rInner=sharedRadii.cells[state.selectedCell], rEnd=sharedRadii.ending;
     var isLastBar=chainPosForCycle(cycle)===r.chain.length-1;
     if(state.viewOpts.grid){
       ctx.strokeStyle="rgba(232,238,230,0.045)"; ctx.lineWidth=1;
@@ -4989,16 +5232,37 @@
     }
     drawRiffMeter(view.cx,view.cy,rOuter);
     var cellDim=(r.muted||!trackAudible(displayCell))?0.4:1;
-    drawRiffTrack(displayCell,"cell",view.cx,view.cy,rInner,cellDim,false);
-    if(r.ending.enabled){
-      var eDim=(isLastBar&&state.playing?1:0.62)*((r.muted||!trackAudible(r.ending))?0.55:1);
-      drawRiffTrack(r.ending,"ending",view.cx,view.cy,rEnd,eDim,false);
+    if(r.parallel){
+      /* Alle Bahnen gleichzeitig als konzentrische Kreise,
+         gewählte Zelle hervorgehoben. */
+      r.cells.forEach(function(cell,ci){
+        var dim=(r.muted||!trackAudible(cell))?0.4
+          :(ci===state.selectedCell&&!state.selectedEnding?1:0.78);
+        drawRiffTrack(cell,"cell",view.cx,view.cy,sharedRadii.cells[ci],dim,
+          ci===state.selectedCell&&!state.selectedEnding);
+      });
+      if(r.ending.enabled){
+        var peDim=(r.muted||!trackAudible(r.ending))?0.4
+          :(state.selectedEnding?1:0.9);
+        drawRiffTrack(r.ending,"ending",view.cx,view.cy,sharedRadii.ending,
+          peDim,!!state.selectedEnding);
+      }
+    }else{
+      drawRiffTrack(displayCell,"cell",view.cx,view.cy,rInner,cellDim,false);
+      if(r.ending.enabled){
+        var eDim=(isLastBar&&state.playing?1:0.62)*((r.muted||!trackAudible(r.ending))?0.55:1);
+        drawRiffTrack(r.ending,"ending",view.cx,view.cy,rEnd,eDim,false);
+      }
     }
     ctx.fillStyle=hexToRgba(hex,cellDim<1?0.10:0.20);
     ctx.font='700 '+Math.round(view.R*0.34)+'px "Avenir Next","Segoe UI",system-ui,sans-serif';
     ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.fillText(displayCell.label,view.cx,view.cy-4);
-    if(playingCell){
+    ctx.fillText(r.parallel?"∥":displayCell.label,view.cx,view.cy-4);
+    if(r.parallel&&state.playing){
+      ctx.fillStyle="rgba(238,242,234,0.72)";
+      ctx.font='600 11px "Avenir Next","Segoe UI",system-ui,sans-serif';
+      ctx.fillText("Parallel",view.cx,view.cy+view.R*0.17);
+    }else if(playingCell){
       ctx.fillStyle="rgba(238,242,234,0.72)";
       ctx.font='600 11px "Avenir Next","Segoe UI",system-ui,sans-serif';
       ctx.fillText("spielt "+playingCell.label,view.cx,view.cy+view.R*0.17);
@@ -5032,7 +5296,7 @@
       if(phrase!==lastPhraseSeen){
         var advanced=phrase>lastPhraseSeen;
         lastPhraseSeen=phrase;
-        if(advanced&&state.riff.morph&&cycle>0){
+        if(advanced&&state.riff.morph&&!state.riff.parallel&&cycle>0){
           state.riff.cells.forEach(function(cell){
             if(cell.pattern.length>1){
               var shift=1/cell.pattern.length;
@@ -6037,6 +6301,12 @@
       'aria-label="'+(on?"Favorit entfernen: ":"Als Favorit merken: ")+escapeHTML(name)+'" '+
       'title="'+(on?"Favorit entfernen":"Als Favorit merken")+'">'+(on?STAR_FILL:STAR_LINE)+'</button>';
   }
+  var EXPORT_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>';
+  function exportButtonHTML(name){
+    return '<button type="button" class="exp-btn" '+
+      'aria-label="'+escapeHTML(name)+' als JSON exportieren" '+
+      'title="Als JSON exportieren">'+EXPORT_ICON+'</button>';
+  }
   function wireFavButton(row,mode,kind,id,name){
     var btn=row.querySelector(".fav-btn");
     if(!btn) return;
@@ -6171,12 +6441,16 @@
           '<span class="p-name">'+escapeHTML(p.name)+'</span>'+
           '<span class="p-desc">'+escapeHTML(p.desc)+'</span></span>'+
           '<span class="p-meta">'+presetMeta(mode,p)+'<br>'+presetCountLabel(mode,p)+'<br>'+p.bpm+' BPM</span></button>'+
-          favButtonHTML(mode,"preset",p.name,p.name);
+          favButtonHTML(mode,"preset",p.name,p.name)+
+          exportButtonHTML(p.name);
         row.querySelector(".preset-load").addEventListener("click",function(){
           loadModeData(mode,p,p.name,p.desc);
           showReadout(APP_MODE_LABEL[mode]+"-Preset: "+p.name);
         });
         wireFavButton(row,mode,"preset",p.name,p.name);
+        row.querySelector(".exp-btn").addEventListener("click",function(){
+          downloadSceneEntry(mode,p,p.name,p.desc);
+        });
         presetList.appendChild(row);
       });
     }
@@ -6195,6 +6469,7 @@
           '<span class="p-desc">'+escapeHTML((scene.data&&scene.data.sceneSub)||"Eigene Szene")+'</span></span>'+
           '<span class="p-meta">'+presetCountLabel(mode,scene.data)+'<br>'+((scene.data&&scene.data.bpm)||"")+' BPM</span></button>'+
           favButtonHTML(mode,"scene",scene.id,scene.name)+
+          exportButtonHTML(scene.name)+
           '<button type="button" class="del-btn" aria-label="Szene '+escapeHTML(scene.name)+' löschen" '+
           'title="Szene '+escapeHTML(scene.name)+' löschen">'+TRASH_ICON+'</button>';
         row.querySelector(".preset-load").addEventListener("click",function(){
@@ -6210,6 +6485,10 @@
           showReadout("Szene gelöscht: "+scene.name);
         });
         wireFavButton(row,mode,"scene",scene.id,scene.name);
+        row.querySelector(".exp-btn").addEventListener("click",function(){
+          downloadSceneEntry(mode,scene.data,scene.name,
+            (scene.data&&scene.data.sceneSub)||"Eigene Szene");
+        });
         presetList.appendChild(row);
       });
     }
@@ -6368,7 +6647,7 @@
         paintLauflicht("cell"+cell.label,
           cellCard.querySelector('[data-role="pattern"]'),
           sortedPoints(cell.pattern).map(function(pt){ return pt.phase; }),
-          frac,r.muted||cell.label!==playingLabel||!trackAudible(cell));
+          frac,r.muted||(!r.parallel&&cell.label!==playingLabel)||!trackAudible(cell));
       }
       var endingCard=$("endingCard");
       var isLastBar=chainPosForCycle(cycle)===r.chain.length-1;
@@ -6376,7 +6655,7 @@
         paintLauflicht("ending",
           endingCard.querySelector('[data-role="pattern"]'),
           sortedPoints(r.ending.pattern).map(function(pt){ return pt.phase; }),
-          frac,r.muted||!r.ending.enabled||!isLastBar||
+          frac,r.muted||!r.ending.enabled||(!r.parallel&&!isLastBar)||
             !trackAudible(r.ending));
       }
     }
@@ -7639,8 +7918,10 @@
       '<input type="range" class="ratio-slider" id="riffStepsSlider" min="3" max="16" step="1" value="'+r.steps+'" aria-label="Basis-Punkte je Zelle, 3 bis 16, gleichmäßig verteilt"></div>'+
       '<p class="hint-line">Der Stepper verteilt alle Zellen gleichmäßig neu. Einzelne Zellen können in der Geometrie oder in ihrer Karte mehr oder weniger Punkte haben. Der äußere Takt-Ring ist die feste Referenz.</p>'+
       '<div class="toggle-row" style="margin-top:12px">'+
-      '<button type="button" class="tool-btn" id="morphToggle" aria-pressed="'+r.morph+'" title="Nach jeder Phrase rotieren alle Zellenmuster einen Punktabstand weiter">Morph</button>'+
+      '<button type="button" class="tool-btn" id="parallelToggle" aria-pressed="'+!!r.parallel+'" title="Zellen und Ending spielen gleichzeitig jeden Takt wie Ringe; Kette und Morph pausieren">Parallel</button>'+
+      '<button type="button" class="tool-btn" id="morphToggle" aria-pressed="'+r.morph+'"'+(r.parallel?' disabled title="Morph pausiert im Parallelmodus"':' title="Nach jeder Phrase rotieren alle Zellenmuster einen Punktabstand weiter"')+'>Morph</button>'+
       '<button type="button" class="tool-btn" id="riffMuteToggle" aria-pressed="'+r.muted+'">Riff stumm</button></div>'+
+      (r.parallel?'<p class="hint-line">Parallel an: Zellen A, B, C und Ending spielen gleichzeitig jeden Takt. Zellen-Kette und Morph pausieren.</p>':"")+
       '</div>'+
       '<div class="sub-head">Zellen</div>'+
       '<div class="cell-tabs" id="cellTabs" role="group" aria-label="Zelle bearbeiten">'+
@@ -7672,14 +7953,14 @@
     /* Zusatzgruppen links, Haupt-Editor (Takt & Zellen) rechts */
     secWrap.innerHTML=
       groupHTML("riffChain","Zellen-Kette",
-        '<span class="count-badge" id="riffChainMeta">'+r.chain.join(" ")+'</span>',
-      '<div class="chain-row" id="chainRow"></div>'+
+        '<span class="count-badge" id="riffChainMeta">'+r.chain.join(" ")+(r.parallel?" · pausiert":"")+'</span>',
+      '<div class="chain-row'+(r.parallel?" chain-paused":"")+'" id="chainRow"></div>'+
       '<div class="btn-row"><span style="font-size:12.5px;color:var(--muted)">Anhängen:</span>'+
-      '<button type="button" class="btn small" data-addcell="A">+ A</button>'+
-      '<button type="button" class="btn small" data-addcell="B">+ B</button>'+
-      '<button type="button" class="btn small" data-addcell="C">+ C</button>'+
-      '<button type="button" class="btn small" id="chainReset">A A B C</button></div>'+
-      '<p class="hint-line">Jede Zelle spielt einen Takt. Chip in der Kette antippen entfernt sie. Die aktive Zelle ist markiert.</p>')+
+      '<button type="button" class="btn small" data-addcell="A"'+(r.parallel?" disabled":"")+'>+ A</button>'+
+      '<button type="button" class="btn small" data-addcell="B"'+(r.parallel?" disabled":"")+'>+ B</button>'+
+      '<button type="button" class="btn small" data-addcell="C"'+(r.parallel?" disabled":"")+'>+ C</button>'+
+      '<button type="button" class="btn small" id="chainReset"'+(r.parallel?" disabled":"")+'>A A B C</button></div>'+
+      '<p class="hint-line">'+(r.parallel?"Parallel an: Die Kette pausiert, alle Zellen spielen gleichzeitig.":"Jede Zelle spielt einen Takt. Chip in der Kette antippen entfernt sie. Die aktive Zelle ist markiert.")+'</p>')+
       groupHTML("riffEnding","Ending",
         '<span class="count-badge" id="endingGroupMeta">Ending '+(r.ending.enabled?"an":"aus")+'</span>',
       '<div class="ring-card orbit-card track-card open" id="endingCard" style="--ring-color:'+endingHex+'">'+
@@ -7708,7 +7989,7 @@
         pointsZoneHTML("Ending",r.ending.slots,"Basis-Punkte",2,16,
           '<div class="toggle-row ending-enabled-row"><button type="button" class="tool-btn" id="endingToggle" aria-pressed="'+r.ending.enabled+'">Ending '+(r.ending.enabled?"an":"aus")+'</button></div>'+
           '<div class="pattern-row track-pattern" data-role="pattern">'+patternRowHTML(r.ending,endingHex)+'</div>'+
-          '<div class="seq-hint">'+r.ending.pattern.length+' Punkte · spielt im letzten Takt der Kette über dem Riff · antippen: aktiv/stumm · Umschalt-Klick oder lang drücken: Akzent</div>'+
+          '<div class="seq-hint">'+r.ending.pattern.length+' Punkte · '+(r.parallel?"spielt im Parallelmodus jeden Takt mit":"spielt im letzten Takt der Kette über dem Riff")+' · antippen: aktiv/stumm · Umschalt-Klick oder lang drücken: Akzent</div>'+
           toolsHTML()+formRowHTML("Ending",r.ending,"ending"))+
         soundZoneHTML("Ending",
           voiceOctaveHTML("ending","Ending",r.ending,true)+
@@ -7804,6 +8085,18 @@
     $("riffDec").addEventListener("click",function(){ setRiffSteps(r.steps-1); });
     $("riffInc").addEventListener("click",function(){ setRiffSteps(r.steps+1); });
     $("riffStepsSlider").addEventListener("input",function(e){ setRiffSteps(Number(e.target.value)); });
+    $("parallelToggle").addEventListener("click",function(){
+      r.parallel=!r.parallel;
+      renderRiffEditor(); renderMixer(); afterPatternEdit();
+      drawFrame(performance.now());
+      showReadout(r.parallel
+        ?"Parallel an: Zellen und Ending spielen gleichzeitig, Kette und Morph pausieren"
+        :"Parallel aus: Zellen-Kette spielt wieder nacheinander");
+      var fresh=$("parallelToggle");
+      var sx=window.scrollX, sy=window.scrollY;
+      if(fresh) fresh.focus({preventScroll:true});
+      restorePageScroll(sx,sy);
+    });
     $("morphToggle").addEventListener("click",function(){
       r.morph=!r.morph;
       this.setAttribute("aria-pressed",r.morph?"true":"false");
@@ -7819,6 +8112,7 @@
     $("cellTabs").querySelectorAll("button").forEach(function(b){
       b.addEventListener("click",function(){
         state.selectedCell=Number(b.dataset.cell);
+        state.selectedEnding=false;
         renderRiffEditor(); updateSceneUI(); drawFrame(performance.now());
       });
     });
@@ -7943,12 +8237,14 @@
     var row=$("chainRow");
     if(!row) return;
     var meta=$("riffChainMeta");
-    if(meta&&state.riff) meta.textContent=state.riff.chain.join(" ");
+    if(meta&&state.riff) meta.textContent=state.riff.chain.join(" ")+
+      (state.riff.parallel?" · pausiert":"");
     row.innerHTML="";
     state.riff.chain.forEach(function(label,i){
       var chip=document.createElement("button");
       chip.type="button"; chip.className="chain-chip"; chip.textContent=label;
       chip.dataset.pos=i;
+      chip.disabled=!!state.riff.parallel;
       chip.setAttribute("aria-label","Kettenposition "+(i+1)+": Zelle "+label+". Antippen entfernt sie.");
       chip.addEventListener("click",function(){
         if(state.riff.chain.length<=1) return;
@@ -7964,13 +8260,15 @@
     if(!row||!state.riff) return;
     var pos=state.playing?chainPosForCycle(Math.floor(currentPhase())):-1;
     row.querySelectorAll(".chain-chip").forEach(function(chip,i){
-      chip.classList.toggle("active",i===pos);
+      chip.classList.toggle("active",!state.riff.parallel&&i===pos);
     });
     var tabs=$("cellTabs");
     if(tabs){
       var playingLabel=state.playing?state.riff.chain[pos]:null;
       tabs.querySelectorAll("[data-playing]").forEach(function(dot){
-        dot.hidden=!("ABC".charAt(Number(dot.dataset.playing))===playingLabel);
+        dot.hidden=state.riff.parallel
+          ? !state.playing
+          : !("ABC".charAt(Number(dot.dataset.playing))===playingLabel);
       });
     }
   }
@@ -8728,14 +9026,27 @@
           key:d.kind==="ending"?"ending":"cell:"+d.holder.label};
       });
     }
-    var cell=state.riff.cells[state.selectedCell];
-    var tracks=[{kind:"cell",holder:cell,track:cell,index:state.selectedCell,
-      label:"Zelle "+cell.label,radius:view.R*0.62,
-      cx:view.cx,cy:view.cy,cell:null,
-      colorIdx:cell.colorIdx,key:"cell:"+cell.label}];
+    var sharedRadii=riffSharedRadii();
+    var tracks;
+    if(state.riff.parallel){
+      /* Parallel sind alle gezeichneten Bahnen editierbar, jede
+         auf ihrem eigenen Radius. */
+      tracks=state.riff.cells.map(function(cell,ci){
+        return {kind:"cell",holder:cell,track:cell,index:ci,
+          label:"Zelle "+cell.label,radius:sharedRadii.cells[ci],
+          cx:view.cx,cy:view.cy,cell:null,
+          colorIdx:cell.colorIdx,key:"cell:"+cell.label};
+      });
+    }else{
+      var cell=state.riff.cells[state.selectedCell];
+      tracks=[{kind:"cell",holder:cell,track:cell,index:state.selectedCell,
+        label:"Zelle "+cell.label,radius:sharedRadii.cells[state.selectedCell],
+        cx:view.cx,cy:view.cy,cell:null,
+        colorIdx:cell.colorIdx,key:"cell:"+cell.label}];
+    }
     if(state.riff.ending.enabled){
       tracks.push({kind:"ending",holder:state.riff.ending,track:state.riff.ending,
-        label:"Ending",radius:view.R*0.36,cx:view.cx,cy:view.cy,cell:null,
+        label:"Ending",radius:sharedRadii.ending,cx:view.cx,cy:view.cy,cell:null,
         colorIdx:state.riff.ending.colorIdx,key:"ending"});
     }
     return tracks;
@@ -8756,6 +9067,7 @@
         setDetailCardOpen("studie:"+track.holder.id,true);
       }
     }else if(track.kind==="cell"){
+      state.selectedEnding=false;
       if(track.index!==state.selectedCell){
         state.selectedCell=track.index;
         renderRiffEditor(); updateSceneUI(); renderMixer();
@@ -8764,9 +9076,12 @@
         setGroupOpen("riffCells",true);
         setDetailCardOpen("riff:cell",true);
       }
-    }else if(track.kind==="ending"&&openCard){
-      setGroupOpen("riffEnding",true);
-      setDetailCardOpen("riff:ending",true);
+    }else if(track.kind==="ending"){
+      state.selectedEnding=true;
+      if(openCard){
+        setGroupOpen("riffEnding",true);
+        setDetailCardOpen("riff:ending",true);
+      }
     }
   }
   function selectLayer(index){
@@ -9061,7 +9376,7 @@
     setCanvasTouchLock(true);
     try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
     if(ds.hitKind==="track"&&!ds.point){
-      if(ds.track.kind==="layer") selectLayer(ds.track.index);
+      selectTrack(ds.track,false);
       var created=placePointOnTrack(ds.track,ds.startPhase,false);
       if(!created){
         dragState=null;
@@ -9073,8 +9388,8 @@
       ds.created=true;
       showReadout(ds.track.label+" · Position "+formatPhase(created.phase)+
         " des Umlaufs",true);
-    }else if(ds.track&&ds.track.kind==="layer"){
-      selectLayer(ds.track.index);
+    }else if(ds.track){
+      selectTrack(ds.track,false);
     }
     canvas.style.cursor="grabbing";
     drawFrame(performance.now());
@@ -9106,6 +9421,7 @@
       return;
     }
     if(ds.hitKind==="point"&&ds.point){
+      selectTrack(ds.track,false);
       setPointOn(ds.point,!pointOn(ds.point));
       commitTrackEdit(ds.track);
       if(pointOn(ds.point)) auditionPoint(ds.track,ds.point);
@@ -9757,7 +10073,7 @@
     var savedPending=pendingMod,savedOverlap=overlapMod;
     pendingMod=null; overlapMod=null;
     var savedPhases=null;
-    if(state.appMode==="riff"&&state.riff&&state.riff.morph){
+    if(state.appMode==="riff"&&state.riff&&state.riff.morph&&!state.riff.parallel){
       savedPhases=state.riff.cells.map(function(cell){
         return cell.pattern.map(function(point){
           return {point:point,phase:point.phase};
@@ -9810,38 +10126,38 @@
     var reverb=fx.reverb.return;
     var masterVol=isFinite(state.masterVolume)
       ? clamp(state.masterVolume,0,1) : 0.8;
-    var master=ctx.createGain();
+    var master=pinStereo(ctx.createGain());
     master.gain.value=state.masterMuted?0:masterVol*0.9;
-    var comp=ctx.createDynamicsCompressor();
+    var comp=pinStereo(ctx.createDynamicsCompressor());
     comp.threshold.value=-3; comp.knee.value=3; comp.ratio.value=20;
     comp.attack.value=0.001; comp.release.value=0.18;
     master.connect(comp); comp.connect(ctx.destination);
-    var dry=ctx.createGain();
+    var dry=pinStereo(ctx.createGain());
     dry.gain.value=dryGainFor(reverb);
     dry.connect(master);
-    var wet=ctx.createGain();
-    var convolver=ctx.createConvolver();
+    var wet=pinStereo(ctx.createGain());
+    var convolver=pinStereo(ctx.createConvolver());
     var impulse=reverbImpulseParams(fx);
     convolver.buffer=makeImpulse(ctx,impulse.seconds,impulse.decayRate,
                                  impulse.smooth);
-    var reverbDamping=ctx.createBiquadFilter();
+    var reverbDamping=pinStereo(ctx.createBiquadFilter());
     reverbDamping.type="lowpass"; reverbDamping.Q.value=0.4;
     reverbDamping.frequency.value=
       12000*Math.pow(900/12000,fx.reverb.damping/100);
-    var reverbReturn=ctx.createGain();
+    var reverbReturn=pinStereo(ctx.createGain());
     reverbReturn.gain.value=wetGainFor(reverb)/DEFAULT_REVERB_SEND;
     wet.connect(convolver); convolver.connect(reverbDamping);
     reverbDamping.connect(reverbReturn); reverbReturn.connect(master);
-    var delayIn=ctx.createGain();
-    var delayNode=ctx.createDelay(8);
+    var delayIn=pinStereo(ctx.createGain());
+    var delayNode=pinStereo(ctx.createDelay(8));
     delayNode.delayTime.value=
       delaySecondsFor(state.appMode,state.bpm,fx.delay.division);
-    var delayTone=ctx.createBiquadFilter();
+    var delayTone=pinStereo(ctx.createBiquadFilter());
     delayTone.type="lowpass"; delayTone.Q.value=0.4;
     delayTone.frequency.value=14000*Math.pow(700/14000,fx.delay.tone/100);
-    var delayFeedback=ctx.createGain();
+    var delayFeedback=pinStereo(ctx.createGain());
     delayFeedback.gain.value=Math.min(0.84,fx.delay.feedback/100);
-    var delayReturn=ctx.createGain();
+    var delayReturn=pinStereo(ctx.createGain());
     delayReturn.gain.value=fx.delay.return*0.9;
     delayIn.connect(delayNode); delayNode.connect(delayTone);
     delayTone.connect(delayFeedback); delayFeedback.connect(delayIn);
@@ -10031,11 +10347,29 @@
     reader.onload=function(){
       try{
         var data=JSON.parse(String(reader.result));
-        var mode=["orbit","studie","riff"].indexOf(data.mode)>=0?data.mode:state.appMode;
-        if(mode!==state.appMode) switchAppMode(mode);
-        loadModeData(mode,data,data.sceneName||"Importierte Szene",
-          data.sceneSub||"Aus JSON importiert");
-        showReadout("Szene importiert: "+state.sceneName);
+        var source=["orbit","studie","riff"].indexOf(data.mode)>=0?data.mode:state.appMode;
+        var target=state.appMode;
+        if(source===target){
+          loadModeData(target,data,data.sceneName||"Importierte Szene",
+            data.sceneSub||"Aus JSON importiert");
+          showReadout("Szene importiert: "+state.sceneName);
+        }else{
+          var translated=translateSceneSpec(data,source,target);
+          loadModeData(target,translated.spec,
+            data.sceneName||"Importierte Szene",
+            data.sceneSub||"Aus JSON importiert");
+          showReadout("Szene importiert und von "+APP_MODE_LABEL[source]+
+            " nach "+APP_MODE_LABEL[target]+" übersetzt: "+
+            translated.used+(translated.used===1?" Bahn":" Bahnen")+
+            (translated.dropped>0
+              ? ", "+translated.dropped+" überzählige weggelassen":"")+
+            (translated.parallel
+              ? ", Parallel an und Klicks aus":"")+
+            (translated.bpmConverted
+              ? ", Tempo umgerechnet auf "+translated.spec.bpm+" BPM":"")+
+            (translated.bpmAdjusted
+              ? " (an den Zielbereich angepasst)":""));
+        }
       }catch(e){
         showReadout("Import fehlgeschlagen: keine gültige Szenen-Datei");
       }
@@ -10065,6 +10399,9 @@
     triggerModulation:triggerModulation,
     pendingMod:function(){ return pendingMod; },
     loadMyScenes:loadMyScenes,
+    sceneExportData:sceneExportData,
+    translateSceneSpec:translateSceneSpec,
+    hydrateMode:hydrateMode,
     storeMyScenes:storeMyScenes,
     saveCurrentScene:saveCurrentScene,
     secPerCycle:secPerCycle,
@@ -10099,6 +10436,7 @@
     sortedNodes:sortedNodes,
     sortedPoints:sortedPoints,
     editableTracks:editableTracks,
+    riffSharedRadii:riffSharedRadii,
     hitTest:hitTest,
     view:function(){ return view; },
     resetPoints:resetPoints,
