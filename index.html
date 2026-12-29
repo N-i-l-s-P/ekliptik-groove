@@ -141,7 +141,8 @@
      nichts verdeckt. */
   .wrap{max-width:1460px;margin:0 auto;padding:16px clamp(14px,3vw,36px) 118px}
 
-  /* ---------- Kopf: Titel, Modus-Tabs und Info in einer Zeile ---------- */
+  /* ---------- Kopf: Titel, Free Suno Tools und Info in einer Zeile;
+     der Moduswechsel wohnt in der Playbar ---------- */
   header.top{
     display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;
     padding:2px 2px 14px;
@@ -159,7 +160,7 @@
   .tools-link{border-color:color-mix(in srgb,var(--accent) 38%,transparent);color:var(--accent)}
   .tools-link:hover{background:color-mix(in srgb,var(--accent) 9%,transparent);
     border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
-  header.top .app-tabs{margin-left:auto}
+  header.top .tools-link{margin-left:auto}
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
     min-height:40px;padding:9px 16px;border-radius:999px;
@@ -350,6 +351,7 @@
   .tempo-number::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
   .tempo-unit{font-size:11px;font-weight:650;letter-spacing:.06em;color:var(--faint)}
   @media (max-width:1240px){
+    .app-tabs button{padding:8px 13px}
     .transport .btn{padding-inline:11px}
     .transport .btn.primary{padding-inline:16px}
     .transport .label-long,.transport .label-short{display:none}
@@ -1197,12 +1199,14 @@
 
   /* ---------- Moduswechsel & Bibliothek ---------- */
   .hidden{display:none !important}
+  /* Moduswechsel als Segmentauswahl in der Playbar: immer
+     erreichbar, ohne an den Seitenanfang zu scrollen. */
   .app-tabs{
     display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;
-    background:rgba(255,255,255,.02);width:max-content;max-width:100%;
+    background:rgba(255,255,255,.02);width:max-content;max-width:100%;flex:0 0 auto;
   }
   .app-tabs button{
-    min-height:38px;padding:8px 22px;border:none;border-radius:999px;background:transparent;
+    min-height:38px;padding:8px 18px;border:none;border-radius:999px;background:transparent;
     font-size:14.5px;font-weight:650;letter-spacing:.06em;color:var(--muted);
     transition:background .15s ease,color .15s ease;
     display:inline-flex;align-items:center;gap:8px;
@@ -1219,7 +1223,7 @@
   .app-tabs button[aria-pressed="true"]::before{
     opacity:1;box-shadow:0 0 9px var(--tab-dot);
   }
-  .app-tabs button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+  .app-tabs button[aria-pressed="true"]{background:color-mix(in srgb,var(--tab-dot) 18%,transparent);color:var(--tab-dot)}
   .lib-tools{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
   .lib-search{
     width:100%;min-height:40px;border-radius:10px;border:1px solid var(--line-strong);
@@ -1451,11 +1455,9 @@
     .editors{gap:14px}
   }
   @media (max-width:680px){
-    /* Luft unten für die zweizeilige Playbar. */
-    .wrap{padding:14px 14px 172px}
+    /* Luft unten für die dreizeilige Playbar. */
+    .wrap{padding:14px 14px 230px}
     header.top{align-items:center;gap:10px 12px;padding-bottom:12px}
-    header.top .app-tabs{margin-left:0}
-    .app-tabs button{padding:8px 16px}
     .brand p{display:none}
     .brand-mark{width:34px;height:34px}
     /* Etwas niedriger, damit Editor-Köpfe nicht unter der
@@ -1465,9 +1467,9 @@
     .stage-wrap.split-view:not(:fullscreen):not(.pseudo-fs){
       height:min(138vw,600px);min-height:480px;
     }
-    /* Playbar zweizeilig: Play, Neustart, Zufall, Zufall+ und
-       Bühne mit Luft in der ersten Zeile, Tempo volle Breite
-       in der zweiten. */
+    /* Playbar dreizeilig statt gequetscht: Modusauswahl volle
+       Breite, Play, Neustart, Zufall, Zufall+ und Bühne mit
+       Luft in der zweiten Zeile, Tempo volle Breite darunter. */
     .transport-row{left:8px;right:8px;padding:9px 10px;border-radius:22px}
     .transport{flex-wrap:wrap;gap:8px 6px}
     .transport .btn{gap:6px;padding-inline:12px;font-size:14px;min-height:46px;flex:0 0 auto}
@@ -1477,13 +1479,15 @@
     .transport .spacer{display:none}
     .transport .label-long{display:none}
     .transport .label-short{display:inline}
-    #playBtn{order:1}
-    #restartBtn{order:2}
-    #randomBtn{order:3}
-    #randomPlusBtn{order:4}
-    #toStageBtn{order:5;margin-left:auto;padding-inline:13px}
+    .app-tabs{order:1;flex:1 1 100%;width:auto}
+    .app-tabs button{flex:1 1 0;min-height:44px;padding:8px 10px;justify-content:center}
+    #playBtn{order:2}
+    #restartBtn{order:3}
+    #randomBtn{order:4}
+    #randomPlusBtn{order:5}
+    #toStageBtn{order:6;margin-left:auto;padding-inline:13px}
     .tempo-block{
-      order:6;flex:1 1 100%;max-width:none;min-width:0;min-height:46px;
+      order:7;flex:1 1 100%;max-width:none;min-width:0;min-height:46px;
       gap:7px;padding:3px 12px 3px 15px;
     }
     .tempo-block-label{display:inline}
@@ -1583,7 +1587,6 @@
     .tempo-block .tempo-step{width:30px;height:30px}
     .tempo-block input[type="range"]{min-width:56px}
     .tempo-number{width:34px;font-size:14px}
-    .app-tabs button{padding:8px 13px}
     .brand h1{font-size:19px}
   }
   @media (prefers-reduced-motion:reduce){
@@ -1611,11 +1614,6 @@
         <p>Rhythmus als Geometrie · Orbit, Studie, Riff</p>
       </div>
     </div>
-    <nav class="app-tabs" id="appTabs" aria-label="Modus wählen">
-      <button type="button" data-appmode="orbit" aria-pressed="true">Orbit</button>
-      <button type="button" data-appmode="studie" aria-pressed="false">Studie</button>
-      <button type="button" data-appmode="riff" aria-pressed="false">Riff</button>
-    </nav>
     <a class="btn tools-link" href="https://dein-song-beginnt-hier.netlify.app" target="_blank" rel="noopener noreferrer">
       Free Suno Tools
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
@@ -1671,6 +1669,11 @@
   <div class="transport-row">
     <div class="transport" aria-label="Transport">
       <button class="btn primary" id="playBtn" type="button" title="Play / Pause (Leertaste)"></button>
+      <nav class="app-tabs" id="appTabs" aria-label="Modus wählen">
+        <button type="button" data-appmode="orbit" aria-pressed="true" title="Orbit: Ringe auf einem gemeinsamen Umlauf">Orbit</button>
+        <button type="button" data-appmode="studie" aria-pressed="false" title="Studie: Polyrhythmus-Layer als Polygone">Studie</button>
+        <button type="button" data-appmode="riff" aria-pressed="false" title="Riff: Muster gegen den Takt">Riff</button>
+      </nav>
       <button class="btn" id="restartBtn" type="button" aria-label="Neustart" title="Neustart">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
         <span class="label-long">Neustart</span>
@@ -1909,7 +1912,7 @@
 <dialog class="info" id="infoDialog" aria-labelledby="infoTitle">
   <div class="info-body">
     <h2 id="infoTitle">So funktioniert Ekliptik Groove</h2>
-    <p>Drei Modi, ein Kern: <strong>Orbit</strong> zeigt Rhythmus als Bewegung, <strong>Studie</strong> als Schichten, <strong>Riff</strong> als Muster gegen den Takt. Oben zwischen den Modi wechseln — jeder behält seinen eigenen Zustand. Unter der Geometrie stehen die Editierfelder in einklappbaren Gruppen: standardmäßig zuerst der <strong>Mixer</strong> mit den Kanälen des aktiven Modus sowie Hall-, Delay- und Master-Out-Karte, darunter die globale <strong>Ansicht</strong>-Gruppe, danach Presets, Editoren des aktiven Modus, Tonart und Export. Alle Gruppen starten geschlossen, auch der Mixer — in allen drei Modi. Was der Nutzer öffnet, bleibt offen, bis er es selbst schließt, auch nach Preset- oder Szenenwahl und nach Moduswechsel. Ring-, Layer-, Zellen- und Ending-Karten lassen sich einzeln auf- und zuklappen. Presets und eigene Szenen lassen sich mit einem Stern als Favorit merken. Mixer, Ansicht, Tonart und Editoren haben einen Anfasser zum Umsortieren: ziehen zeigt die Zielposition und legt beim Loslassen ab, antippen zeigt Knöpfe „Nach oben“ und „Nach unten“; die Reihenfolge bleibt in diesem Browser gespeichert. Die Playbar mit Play, Neustart, Zufall, Zufall+, „Bühne“ und Tempo-Slider (BPM-Wert direkt editierbar, Stepper daneben, Doppelklick auf den Slider setzt den Standard 35 BPM) bleibt beim Scrollen am unteren Rand sichtbar; der Vollbild-Knopf sitzt dezent in der Bühnenecke, und im Vollbild lassen sich die Presets des aktiven Modus mit Vor und Zurück durchsteppen, zurück geht es über das X oben rechts oder „Vollbild beenden“; die Leertaste spielt und pausiert ebenfalls; Presets bringen ihr eigenes Tempo mit, auch das Start-Preset jedes Modus. „Bühne“ bringt dich zurück ans Hauptfenster.</p>
+    <p>Drei Modi, ein Kern: <strong>Orbit</strong> zeigt Rhythmus als Bewegung, <strong>Studie</strong> als Schichten, <strong>Riff</strong> als Muster gegen den Takt. Zwischen den Modi wechselst du in der Playbar am unteren Rand — jeder behält seinen eigenen Zustand. Unter der Geometrie stehen die Editierfelder in einklappbaren Gruppen: standardmäßig zuerst der <strong>Mixer</strong> mit den Kanälen des aktiven Modus sowie Hall-, Delay- und Master-Out-Karte, darunter die globale <strong>Ansicht</strong>-Gruppe, danach Presets, Editoren des aktiven Modus, Tonart und Export. Alle Gruppen starten geschlossen, auch der Mixer — in allen drei Modi. Was der Nutzer öffnet, bleibt offen, bis er es selbst schließt, auch nach Preset- oder Szenenwahl und nach Moduswechsel. Ring-, Layer-, Zellen- und Ending-Karten lassen sich einzeln auf- und zuklappen. Presets und eigene Szenen lassen sich mit einem Stern als Favorit merken. Mixer, Ansicht, Tonart und Editoren haben einen Anfasser zum Umsortieren: ziehen zeigt die Zielposition und legt beim Loslassen ab, antippen zeigt Knöpfe „Nach oben“ und „Nach unten“; die Reihenfolge bleibt in diesem Browser gespeichert. Die Playbar mit Play, Modusauswahl Orbit/Studie/Riff, Neustart, Zufall, Zufall+, „Bühne“ und Tempo-Slider (BPM-Wert direkt editierbar, Stepper daneben, Doppelklick auf den Slider setzt den Standard 35 BPM) bleibt beim Scrollen am unteren Rand sichtbar; der Vollbild-Knopf sitzt dezent in der Bühnenecke, und im Vollbild lassen sich die Presets des aktiven Modus mit Vor und Zurück durchsteppen, zurück geht es über das X oben rechts oder „Vollbild beenden“; die Leertaste spielt und pausiert ebenfalls; Presets bringen ihr eigenes Tempo mit, auch das Start-Preset jedes Modus. „Bühne“ bringt dich zurück ans Hauptfenster.</p>
     <p><strong>Bahn-Namen.</strong> Jede Bahn lässt sich im Kartenkopf benennen, zum Beispiel Kick, Bass oder Fläche. Der Name ist nur Anzeige; Ring 1, Layer 2, Zelle A und Ending bleiben die feste Rolle. Der Name steht in jeder JSON — am Listeneintrag und beim Szenenexport — wandert beim Modus-Import mit und steht auch in der MIDI-Spur.</p>
     <p><strong>Entwürfe.</strong> Änderungen an einer Szene oder einem Preset merkt sich die App als Entwurf, auch über Szenenwechsel, Moduswechsel und Neuladen. Die pulsierende Diskette speichert. Bei einem Factory-Preset legt sie die Änderung als eigene Szene ab und stellt das Original wieder her. Verwerfen stellt den gespeicherten Stand wieder her.</p>
     <p><strong>Punkte in allen Modi.</strong> Jede Bahn — Ring, Layer, Zelle und Ending — trägt eigene Punkte mit Position, Aktiv-Flag, Akzent und Tonstufe. Auf eine freie Stelle der Bahn klicken setzt einen Punkt, Ziehen verschiebt ihn im 48er-Raster mit Positionsanzeige als Bruch, Antippen schaltet aktiv/stumm, Umschalt-Klick setzt oder entfernt den Akzent, Alt-Klick oder langes Drücken löscht ihn — bis zur leeren Bahn. Die Zahl in der Karte ist die eingestellte Basis-Punktzahl; Punkte in der Geometrie zu setzen oder zu löschen ändert sie nicht. „Punkte zurücksetzen“ (runder Pfeil) stellt genau diese Basis-Punkte gleichmäßig verteilt wieder her — Tonfolge, Schaltungen und Akzente bleiben erhalten, während der Wiedergabe greift es sauber ab dem nächsten Umlauf beziehungsweise Takt.</p>
@@ -6420,7 +6423,7 @@
       document.documentElement.dataset.mode=state.appMode;
       setModePalette(state.appMode);
     }
-    /* Modus-Tabs und Sichtbarkeit der Editoren */
+    /* Modusauswahl in der Playbar und Sichtbarkeit der Editoren */
     document.querySelectorAll("#appTabs button").forEach(function(b){
       b.setAttribute("aria-pressed",b.dataset.appmode===state.appMode?"true":"false");
     });
