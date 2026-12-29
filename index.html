@@ -441,16 +441,18 @@
 
   .preset-list{display:flex;flex-direction:column}
   .preset{
-    display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;width:100%;text-align:left;
     padding:4px 6px 4px 4px;border:none;border-bottom:1px solid var(--line);
     background:transparent;border-radius:10px;min-height:56px;
     transition:background .15s ease;
   }
   .preset-load{
-    display:flex;align-items:center;gap:14px;flex:1;min-width:0;
+    grid-column:1;grid-row:1;
+    display:flex;align-items:center;gap:14px;min-width:0;
     padding:8px 6px;border:none;background:transparent;text-align:left;
     color:inherit;border-radius:10px;min-height:48px;cursor:pointer;
   }
+  .preset-actions{grid-column:2;grid-row:1 / span 2;align-self:center;display:flex;align-items:center;justify-content:flex-end;gap:6px}
   .preset:last-child{border-bottom:none}
   .preset:hover{background:rgba(255,255,255,.04)}
   /* Punkte vor dem Preset = Anzahl der Ringe/Layer/Zellen (+ Ending),
@@ -461,6 +463,19 @@
   .preset .p-main{flex:1;min-width:0}
   .preset .p-name{display:block;font-size:15px;font-weight:650;letter-spacing:.02em}
   .preset .p-desc{display:block;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.35}
+  .preset .scene-desc{
+    grid-column:1;grid-row:2;display:block;width:auto;margin:-2px 0 6px 88px;padding:0;border:none;background:transparent;
+    color:var(--muted);font:inherit;font-size:12.5px;line-height:1.35;text-align:left;
+    cursor:text;
+  }
+  .preset .scene-desc:empty{display:none}
+  .preset .scene-desc-input{grid-column:1;grid-row:2;margin:-2px 8px 6px 88px}
+  .preset .scene-desc:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+  .preset .scene-desc-input{
+    display:block;width:100%;margin-top:2px;min-height:32px;border-radius:8px;
+    border:1px solid var(--line-strong);background:var(--field-bg);color:var(--text);
+    padding:4px 8px;font:inherit;font-size:12.5px;
+  }
   .preset .p-meta{font-family:var(--mono);font-size:11.5px;color:var(--faint);text-align:right;flex:0 0 auto;line-height:1.5}
   .preset[aria-current="true"]{background:color-mix(in srgb,var(--accent) 8%,transparent)}
   .preset[aria-current="true"] .p-name{color:var(--accent)}
@@ -1209,7 +1224,7 @@
   .preset .fav-btn:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
   .preset .fav-btn[aria-pressed="true"]{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
   .preset{flex:0 0 auto}
-  .preset .p-cat{display:block;font-size:10.5px;margin-bottom:2px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .preset .p-cat{display:block;font-size:10.5px;margin-bottom:2px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);white-space:nowrap}
   .preset .del-btn{
     flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
     background:transparent;color:var(--muted);font-size:16px;line-height:1;
@@ -1224,8 +1239,32 @@
   }
   .preset .exp-btn svg{width:15px;height:15px}
   .preset .exp-btn:hover{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+  .draft-actions{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+  .draft-actions[hidden]{display:none}
+  .draft-save,.draft-discard,.draft-reset{
+    flex:0 0 auto;min-width:40px;min-height:40px;border-radius:50%;border:1px solid var(--line);
+    background:transparent;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;
+    padding:0;
+  }
+  .draft-save{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent);
+    background:color-mix(in srgb,var(--accent) 12%,transparent)}
+  .draft-save svg,.draft-discard svg{width:16px;height:16px}
+  .draft-save.is-dirty{animation:draft-pulse 1.6s ease-in-out infinite}
+  .draft-discard:hover,.draft-reset:hover{color:var(--text);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+  .draft-reset{
+    width:auto;border-radius:999px;padding:0 10px;font-size:11.5px;font-weight:650;white-space:nowrap;
+  }
+  .p-changed{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--accent)}
+  .scene-draft{display:inline-flex;align-items:center;gap:6px;margin-top:8px;pointer-events:auto}
+  .scene-draft[hidden]{display:none}
+  @keyframes draft-pulse{
+    0%,100%{transform:scale(1);opacity:.72}
+    50%{transform:scale(1.08);opacity:1}
+  }
   .lib-empty{color:var(--faint);font-size:13.5px;padding:14px 4px;line-height:1.5}
   .save-row{display:flex;gap:8px;margin-top:14px}
+  #sceneNameHint{margin-top:6px;color:var(--danger)}
   .save-row input{
     flex:1;min-width:0;min-height:40px;border-radius:10px;border:1px solid var(--line-strong);
     background:var(--field-bg);padding:8px 12px;font-size:14px;color:var(--text);
@@ -1451,7 +1490,13 @@
     .preset .dots{min-width:56px;gap:3px}
     .preset .dots i{width:8px;height:8px}
     .preset{gap:10px;min-width:0}
-    .preset .p-name,.preset .p-desc{overflow-wrap:anywhere}
+    .preset .p-name,.preset .p-desc,.preset .scene-desc{overflow-wrap:break-word}
+    .preset{grid-template-columns:minmax(0,1fr)}
+    .preset-load{
+      display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px;
+    }
+    .preset .p-meta{grid-column:2;text-align:left;margin-top:2px}
+    .preset-actions{grid-column:1;grid-row:3;justify-content:flex-end;padding:0 6px 6px}
     .group{max-width:100%}
     .preset-list,.lib-tools{min-width:0}
     .detail-action{display:none}
@@ -1474,7 +1519,8 @@
     /* Touch-Ziele mobil etwas großzügiger */
     .tool-btn,.cat-chip{min-height:36px}
     .seg-small button{min-height:36px}
-    .preset .fav-btn,.preset .del-btn,.preset .exp-btn{width:36px;height:36px}
+    .preset .fav-btn,.preset .del-btn,.preset .exp-btn,.draft-save,.draft-discard{width:40px;height:40px}
+    .preset .scene-desc,.preset .scene-desc-input{margin-left:70px}
     .layer-toggle{min-width:36px;height:36px}
     .effect-pills button{min-height:34px}
     .mixer-edit-btn{min-height:38px}
@@ -1514,6 +1560,7 @@
   }
   @media (prefers-reduced-motion:reduce){
     *{transition:none !important}
+    .draft-save.is-dirty{animation:none}
   }
 </style>
 </head>
@@ -1559,6 +1606,10 @@
           <div>
             <div class="scene-name" id="sceneName">Morgenlicht</div>
             <div class="scene-sub" id="sceneSub">Vier Ringe, ein gemeinsamer Umlauf</div>
+            <div class="scene-draft" id="sceneDraft" hidden>
+              <button type="button" class="draft-save is-dirty" id="sceneDraftSave" aria-label="Änderungen speichern" title="Änderungen speichern"></button>
+              <button type="button" class="draft-discard" id="sceneDraftDiscard" aria-label="Änderungen verwerfen" title="Änderungen verwerfen"></button>
+            </div>
           </div>
           <div class="overlay-right">
             <span class="badge" id="statusBadge"><span class="dot"></span><span id="statusText">Bereit</span></span>
@@ -1685,12 +1736,13 @@
           <input id="sceneNameInput" type="text" maxlength="60" placeholder="Name für eigene Szene" aria-label="Name für eigene Szene" />
           <button class="btn small" id="saveSceneBtn" type="button">Szene speichern</button>
         </div>
+        <p class="hint-line" id="sceneNameHint" aria-live="polite" hidden></p>
         <div class="btn-row">
           <button class="btn small" id="jsonExportBtn" type="button">Szene als JSON exportieren</button>
           <button class="btn small" id="jsonImportBtn" type="button">JSON importieren</button>
           <input type="file" id="jsonImportFile" accept=".json,application/json" class="hidden" aria-label="Szenen-JSON-Datei wählen" />
         </div>
-        <p class="hint-line">Eigene Szenen stehen unter „Meine Szenen“ und bleiben in diesem Browser gespeichert. Der Stern merkt ein Preset oder eine Szene als Favorit. Der Download-Knopf an jedem Eintrag exportiert genau diese Szene als JSON; importieren geht auch in einen anderen Modus, die Bahnen werden übersetzt. Die farbigen Punkte vor jedem Preset zeigen Anzahl und Farben seiner Ringe, Layer oder Zellen.</p>
+        <p class="hint-line">Eigene Szenen stehen unter „Meine Szenen“ und bleiben in diesem Browser gespeichert. Änderungen merkt sich die App als Entwurf; die pulsierende Diskette speichert. Bei einem Preset legt sie die Änderung als eigene Szene ab und stellt das Original wieder her. Verwerfen stellt den gespeicherten Stand wieder her. Der Stern merkt ein Preset oder eine Szene als Favorit. Der Download-Knopf an jedem Eintrag exportiert den aktuellen Stand als JSON; importieren geht auch in einen anderen Modus, die Bahnen werden übersetzt. Die farbigen Punkte vor jedem Preset zeigen Anzahl und Farben seiner Ringe, Layer oder Zellen.</p>
         </div>
       </section>
 
@@ -1829,8 +1881,9 @@
 <dialog class="info" id="infoDialog" aria-labelledby="infoTitle">
   <div class="info-body">
     <h2 id="infoTitle">So funktioniert Ekliptik Groove</h2>
-    <p>Drei Modi, ein Kern: <strong>Orbit</strong> zeigt Rhythmus als Bewegung, <strong>Studie</strong> als Schichten, <strong>Riff</strong> als Muster gegen den Takt. Oben zwischen den Modi wechseln — jeder behält seinen eigenen Zustand. Unter der Geometrie stehen die Editierfelder in einklappbaren Gruppen: standardmäßig zuerst der <strong>Mixer</strong> mit den Kanälen des aktiven Modus sowie Hall-, Delay- und Master-Out-Karte, darunter die globale <strong>Ansicht</strong>-Gruppe, danach Presets, Editoren des aktiven Modus, Tonart und Export. Alle Gruppen starten geschlossen, auch der Mixer — in allen drei Modi, ebenso nach Moduswechsel und Preset- oder Szenen-Laden. Ring-, Layer-, Zellen- und Ending-Karten lassen sich einzeln auf- und zuklappen. Presets und eigene Szenen lassen sich mit einem Stern als Favorit merken. Mixer, Ansicht, Tonart und Editoren haben einen Anfasser zum Umsortieren: ziehen zeigt die Zielposition und legt beim Loslassen ab, antippen zeigt Knöpfe „Nach oben“ und „Nach unten“; die Reihenfolge bleibt in diesem Browser gespeichert. Die Playbar mit Play, Neustart, Zufall, Zufall+, „Bühne“ und Tempo-Slider (BPM-Wert direkt editierbar, Stepper daneben, Doppelklick auf den Slider setzt den Standard 35 BPM) bleibt beim Scrollen am unteren Rand sichtbar; der Vollbild-Knopf sitzt dezent in der Bühnenecke, und im Vollbild lassen sich die Presets des aktiven Modus mit Vor und Zurück durchsteppen, zurück geht es über das X oben rechts oder „Vollbild beenden“; die Leertaste spielt und pausiert ebenfalls; Presets bringen ihr eigenes Tempo mit, auch das Start-Preset jedes Modus. „Bühne“ bringt dich zurück ans Hauptfenster.</p>
+    <p>Drei Modi, ein Kern: <strong>Orbit</strong> zeigt Rhythmus als Bewegung, <strong>Studie</strong> als Schichten, <strong>Riff</strong> als Muster gegen den Takt. Oben zwischen den Modi wechseln — jeder behält seinen eigenen Zustand. Unter der Geometrie stehen die Editierfelder in einklappbaren Gruppen: standardmäßig zuerst der <strong>Mixer</strong> mit den Kanälen des aktiven Modus sowie Hall-, Delay- und Master-Out-Karte, darunter die globale <strong>Ansicht</strong>-Gruppe, danach Presets, Editoren des aktiven Modus, Tonart und Export. Alle Gruppen starten geschlossen, auch der Mixer — in allen drei Modi. Was der Nutzer öffnet, bleibt offen, bis er es selbst schließt, auch nach Preset- oder Szenenwahl und nach Moduswechsel. Ring-, Layer-, Zellen- und Ending-Karten lassen sich einzeln auf- und zuklappen. Presets und eigene Szenen lassen sich mit einem Stern als Favorit merken. Mixer, Ansicht, Tonart und Editoren haben einen Anfasser zum Umsortieren: ziehen zeigt die Zielposition und legt beim Loslassen ab, antippen zeigt Knöpfe „Nach oben“ und „Nach unten“; die Reihenfolge bleibt in diesem Browser gespeichert. Die Playbar mit Play, Neustart, Zufall, Zufall+, „Bühne“ und Tempo-Slider (BPM-Wert direkt editierbar, Stepper daneben, Doppelklick auf den Slider setzt den Standard 35 BPM) bleibt beim Scrollen am unteren Rand sichtbar; der Vollbild-Knopf sitzt dezent in der Bühnenecke, und im Vollbild lassen sich die Presets des aktiven Modus mit Vor und Zurück durchsteppen, zurück geht es über das X oben rechts oder „Vollbild beenden“; die Leertaste spielt und pausiert ebenfalls; Presets bringen ihr eigenes Tempo mit, auch das Start-Preset jedes Modus. „Bühne“ bringt dich zurück ans Hauptfenster.</p>
     <p><strong>Bahn-Namen.</strong> Jede Bahn lässt sich im Kartenkopf benennen, zum Beispiel Kick, Bass oder Fläche. Der Name ist nur Anzeige; Ring 1, Layer 2, Zelle A und Ending bleiben die feste Rolle. Der Name steht in jeder JSON — am Listeneintrag und beim Szenenexport — wandert beim Modus-Import mit und steht auch in der MIDI-Spur.</p>
+    <p><strong>Entwürfe.</strong> Änderungen an einer Szene oder einem Preset merkt sich die App als Entwurf, auch über Szenenwechsel, Moduswechsel und Neuladen. Die pulsierende Diskette speichert. Bei einem Factory-Preset legt sie die Änderung als eigene Szene ab und stellt das Original wieder her. Verwerfen stellt den gespeicherten Stand wieder her.</p>
     <p><strong>Punkte in allen Modi.</strong> Jede Bahn — Ring, Layer, Zelle und Ending — trägt eigene Punkte mit Position, Aktiv-Flag, Akzent und Tonstufe. Auf eine freie Stelle der Bahn klicken setzt einen Punkt, Ziehen verschiebt ihn im 48er-Raster mit Positionsanzeige als Bruch, Antippen schaltet aktiv/stumm, Umschalt-Klick setzt oder entfernt den Akzent, Alt-Klick oder langes Drücken löscht ihn — bis zur leeren Bahn. Die Zahl in der Karte ist die eingestellte Basis-Punktzahl; Punkte in der Geometrie zu setzen oder zu löschen ändert sie nicht. „Punkte zurücksetzen“ (runder Pfeil) stellt genau diese Basis-Punkte gleichmäßig verteilt wieder her — Tonfolge, Schaltungen und Akzente bleiben erhalten, während der Wiedergabe greift es sauber ab dem nächsten Umlauf beziehungsweise Takt.</p>
     <p><strong>Orbit.</strong> Jeder Ring ist eine Bahn; ein laufender Punkt umkreist alle Ringe in derselben Zeit und löst beim Passieren jedes aktiven Punkts einen Ton aus. Die Detailkarten sprechen dieselbe Sprache: links Punkte beziehungsweise Pattern und Form (Symbole), daneben Stimme, Oktave und Tonfolge. In der Ringkarte zeigt eine Punktzeile alle Punkte in Phasenreihenfolge, das Lauflicht markiert während der Wiedergabe den gerade passierten Punkt; Antippen schaltet aktiv/stumm, Umschalt-Klick oder langes Drücken den Akzent. Volume, Decay sowie Reverb- und Delay-Sends aller Bahnen stehen im globalen Mixer (vertikale Fader: ziehen oder Pfeiltasten, Doppelklick setzt den Standard). Die Farbe steckt im Punkt im Kartenkopf — ein Klick öffnet die kleine Palette. Mit dem Schalter „Eigene Skala“ bekommt eine Bahn eigenen Grundton und eigene Skala, sonst erbt sie die globale Tonart aus der Tonart-Gruppe, der Master-Out steht als eigener Kanalzug am Ende des Mixers — der Tempo-Slider selbst wohnt in der Playbar.</p>
     <p><strong>Solo und Stumm.</strong> Jede Karte trägt im Kopf zwei Schalter wie am Mischpult: <strong>S</strong> für Solo und <strong>M</strong> für Stumm, auch eingeklappt erreichbar; im Mixer stehen dieselben Schalter an jedem Kanalzug und bleiben mit den Kartenköpfen synchron. Ist mindestens ein Solo aktiv, spielen nur die Solo-Bahnen — mehrere Solos gleichzeitig sind möglich, und Stumm schlägt Solo: Eine stumme Solo-Bahn bleibt still. Alle Solos aus heißt normaler Betrieb. Nicht hörbare Bahnen sind in der Geometrie gedimmt, bleiben aber editierbar; Abschnitte in der Studie und die Zellen-Kette im Riff gelten weiter und filtern zusätzlich. Der MIDI-Export enthält nur hörbare Bahnen, eigene Szenen und JSON speichern den Solo-Zustand mit — Presets, Init und Zufall laden ohne Solo.</p>
@@ -2602,7 +2655,7 @@
       reverb:clamp(spec.reverb==null?0.34:spec.reverb,0,1),
       effects:hydrateEffects(spec.effects,spec.reverb),
       sceneName:String(spec.sceneName||spec.name||"Eigene Szene").slice(0,60),
-      sceneSub:String(spec.sceneSub||spec.desc||"").slice(0,140)
+      sceneSub:String(spec.sceneSub!=null?spec.sceneSub:(spec.desc||"")).slice(0,140)
     };
     if(mode==="orbit"){
       data.drawMode=spec.drawMode==="lines"||spec.mode==="lines"?"lines":"trails";
@@ -2720,8 +2773,8 @@
     }
     return sceneExportData(mode,spec,name,sub);
   }
-  function downloadSceneEntry(mode,spec,name,sub){
-    var data=sceneDownloadData(mode,spec,name,sub);
+  function downloadSceneEntry(mode,spec,name,sub,bind){
+    var data=bind?exportDataForEntry(mode,bind,spec,name,sub):sceneDownloadData(mode,spec,name,sub);
     downloadBlob(new Blob([JSON.stringify(data,null,2)],
       {type:"application/json"}),sceneFileName(mode,data.sceneName));
     showReadout("Als JSON exportiert: "+data.sceneName);
@@ -4299,7 +4352,6 @@
     state.selectedCell=0; state.selectedLayer=0; state.selectedRing=0;
     state.selectedEnding=false;
     resetDetailCards(mode);
-    closeAllGroups();
     if(state.playing&&audio){
       stopFutureSources(audio.ctx.currentTime);
       anchor={time:audio.ctx.currentTime+0.08,phase:0};
@@ -4328,8 +4380,7 @@
     var next=presetStepIndex(presets.length,current,delta);
     if(next<0) return;
     var p=presets[next];
-    loadModeData(mode,p,p.name,p.desc);
-    showReadout(APP_MODE_LABEL[mode]+"-Preset: "+p.name);
+    openPresetEntry(mode,p);
   }
   var APP_MODE_LABEL={orbit:"Orbit",studie:"Studie",riff:"Riff"};
   var EDIT_HINTS={
@@ -4339,11 +4390,11 @@
   };
   function switchAppMode(mode){
     if(mode===state.appMode) return;
+    flushDraft(state.appMode);
     syncSharedToModeData();
     state.appMode=mode;
     applyModeData();
     resetDetailCards(mode);
-    closeAllGroups();
     applyAudioParams(1);   /* Hall-Anteil des Modus uebernehmen */
     dragState=null; hoverHit=null;
     clearTrail(); flashes=[]; hitQueue=[]; prevPoints=null;
@@ -4357,6 +4408,7 @@
       state.phase=0;
     }
     syncAllControls();
+    updateDraftUI();
     drawFrame(performance.now());
   }
 
@@ -4382,6 +4434,9 @@
     return PALETTE.map(function(_,i){return i;}).sort(function(){return Math.random()-0.5;});
   }
   function randomScene(plus){
+    flushDraft(state.appMode);
+    sceneBinds[state.appMode]={kind:"none"};
+    draftBaselines[state.appMode]="";
     var mode=state.appMode;
     var colors=shuffledColors();
     var name=plus?"Zufall+":"Zufallsgeometrie";
@@ -4463,6 +4518,7 @@
           meterVol:0.45,subVol:0.18,morph:plus&&Math.random()<0.4}},
         name,steps+" Punkte gegen "+meter[0]+"/"+meter[1]+" · Kette "+chain.split("").join(" "));
     }
+    updateDraftUI();
   }
 
   /* ================= Canvas ================= */
@@ -5662,9 +5718,10 @@
      Alle Editierfelder stehen unter der Bühne in Gruppen. Standard:
      alle Gruppen zu, nur die Geometrie bleibt sichtbar — auch der
      Mixer, in allen Modi. Der Zustand lebt in groupOpen, übersteht
-     Wiedergabe und das Neu-Rendern der Modus-Editoren und wird bei
-     Moduswechsel sowie Preset-/Szenen-Laden geschlossen
-     zurückgesetzt; Klappen berührt weder Scheduler noch Geometrie. */
+     Wiedergabe, Moduswechsel, Preset-/Szenen-Laden und das
+     Neu-Rendern der Modus-Editoren. Was der Nutzer öffnet, bleibt
+     offen, bis er es selbst schließt. Klappen berührt weder
+     Scheduler noch Geometrie. */
   var GROUP_TITLES={
     presets:"Presets", tempo:"Tonart", export:"Export",
     orbitRings:"Ringe", studieLayer:"Layer", studieSections:"Abschnitte",
@@ -5712,9 +5769,7 @@
     btn.querySelector("[data-group-action]").textContent=open?"Schließen":"Öffnen";
     sec.querySelector(".group-body").hidden=!open;
   }
-  /* Standard in allen Modi: alle Gruppen geschlossen. Gerufen bei
-     Moduswechsel und Preset-/Szenen-Laden; was der Nutzer danach
-     selbst öffnet, bleibt offen, bis er es schließt. */
+  /* Standard beim Start: alle Gruppen geschlossen. */
   function closeAllGroups(){
     Object.keys(groupOpen).forEach(function(id){ setGroupOpen(id,false); });
   }
@@ -6241,8 +6296,10 @@
       ratioBadge.textContent=state.riff.cells[state.selectedCell].pattern.length+
         " gegen "+state.riff.meter[0]+"/"+state.riff.meter[1];
     Array.prototype.forEach.call(presetList.children,function(el){
-      if(el.dataset&&el.dataset.name)
-        el.setAttribute("aria-current",el.dataset.name===state.sceneName?"true":"false");
+      if(el.dataset&&el.dataset.draftId){
+        var activeBind=sceneBinds[state.appMode];
+        el.setAttribute("aria-current",activeBind&&bindId(state.appMode,activeBind)===el.dataset.draftId?"true":"false");
+      }
     });
   }
   function updateModeUI(){
@@ -6573,6 +6630,450 @@
     try{ localStorage.setItem(MY_SCENES_KEY,JSON.stringify(list)); return true; }
     catch(e){ return false; }
   }
+  /* Entwürfe: ungespeicherte Änderungen je Szene und Preset.
+     Der gespeicherte Stand bleibt die Vergleichsbasis. */
+  var DRAFT_KEY="kreisbahn-entwuerfe-v1";
+  var DRAFT_SAVE_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v6h8V4"/><path d="M8 20v-6h8v6"/></svg>';
+  var DRAFT_DISCARD_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  var sceneBinds={orbit:null,studie:null,riff:null};
+  var draftBaselines={orbit:"",studie:"",riff:""};
+  var draftQuiet=false;
+  var draftCheckTimer=null;
+  var draftWriteTimer=null;
+  function readDraftStore(){
+    try{
+      var raw=localStorage.getItem(DRAFT_KEY);
+      var data=raw?JSON.parse(raw):null;
+      if(!data||typeof data!=="object") return {drafts:{},variants:{}};
+      return {drafts:data.drafts&&typeof data.drafts==="object"?data.drafts:{},
+        variants:data.variants&&typeof data.variants==="object"?data.variants:{}};
+    }catch(e){ return {drafts:{},variants:{}}; }
+  }
+  function writeDraftStore(data){
+    try{ localStorage.setItem(DRAFT_KEY,JSON.stringify(data)); return true; }
+    catch(e){ return false; }
+  }
+  function presetBind(preset){
+    return {kind:"preset",name:preset.name,sub:preset.desc};
+  }
+  function sceneDescOf(scene){
+    if(!scene||!scene.data||scene.data.sceneSub==null) return "";
+    return String(scene.data.sceneSub);
+  }
+  function cleanSceneDesc(value){
+    return String(value==null?"":value).replace(/\s+/g," ").trim().slice(0,120);
+  }
+  function sceneBindOf(scene){
+    return {kind:"scene",id:scene.id,name:scene.name,sub:sceneDescOf(scene)};
+  }
+  function bindId(mode,bind){
+    if(!bind||bind.kind==="none") return "";
+    if(bind.kind==="scene") return mode+":scene:"+bind.id;
+    if(bind.kind==="preset") return mode+":preset:"+bind.name;
+    return mode+":loose:"+(bind.name||"import");
+  }
+  function findPreset(mode,name){
+    var list=LIBRARY[mode]||[];
+    for(var i=0;i<list.length;i++) if(list[i].name===name) return list[i];
+    return null;
+  }
+  function findScene(mode,id,name){
+    var list=loadMyScenes();
+    for(var i=0;i<list.length;i++){
+      if(list[i].mode!==mode) continue;
+      if(id&&list[i].id===id) return list[i];
+      if(!id&&name&&list[i].name===name) return list[i];
+    }
+    return null;
+  }
+  function variantOf(mode,name){
+    return readDraftStore().variants[mode+":"+name]||null;
+  }
+  function freeSceneName(mode,base){
+    var used={};
+    (LIBRARY[mode]||[]).forEach(function(preset){ used[preset.name]=true; });
+    loadMyScenes().forEach(function(scene){
+      if(scene.mode===mode) used[scene.name]=true;
+    });
+    var n=2;
+    while(used[base+" "+n]) n++;
+    return base+" "+n;
+  }
+  function draftOf(mode,bind){
+    var id=bindId(mode,bind);
+    return id?readDraftStore().drafts[id]||null:null;
+  }
+  function savedSpecForBind(mode,bind){
+    if(!bind||bind.kind==="none") return null;
+    if(bind.kind==="scene"){
+      var scene=findScene(mode,bind.id,bind.name);
+      return scene?{spec:scene.data,name:scene.name,sub:sceneDescOf(scene)}:null;
+    }
+    if(bind.kind==="preset"){
+      var preset=findPreset(mode,bind.name);
+      if(!preset) return null;
+      return {spec:preset,name:preset.name,sub:preset.desc,factory:true};
+    }
+    return null;
+  }
+  function liveSnapshot(mode){
+    return JSON.stringify(serializeMode(mode));
+  }
+  function baselineFromSpec(mode,spec,name,sub){
+    var prevMode=state.appMode;
+    var prevData=modeData[mode];
+    var prevActive=modeData[prevMode];
+    var prev={master:state.masterVolume,muted:state.masterMuted,
+      view:{fills:state.viewOpts.fills,pulse:state.viewOpts.pulse,grid:state.viewOpts.grid,
+        numbers:state.viewOpts.numbers,layout:state.viewOpts.layout},
+      draw:state.mode,bpm:state.bpm,root:state.root,scale:state.scale,
+      effects:state.effects,sceneName:state.sceneName,sceneSub:state.sceneSub,
+      rings:state.rings,layers:state.layers,sections:state.sections,riff:state.riff};
+    var plain=JSON.parse(JSON.stringify(spec||{}));
+    if(name) plain.sceneName=name;
+    if(sub!=null) plain.sceneSub=sub;
+    modeData[mode]=hydrateMode(mode,plain);
+    state.appMode=mode;
+    applyModeData();
+    if(plain.master!=null) state.masterVolume=clamp(plain.master,0,1);
+    if(plain.masterMuted!=null) state.masterMuted=!!plain.masterMuted;
+    var view=viewOptsFromSpec(plain);
+    if(view) state.viewOpts={fills:view.fills,pulse:view.pulse,grid:view.grid,
+      numbers:view.numbers,layout:view.layout};
+    var json=JSON.stringify(serializeMode(mode));
+    modeData[mode]=prevData;
+    modeData[prevMode]=prevActive;
+    state.appMode=prevMode;
+    state.masterVolume=prev.master; state.masterMuted=prev.muted;
+    state.viewOpts=prev.view; state.mode=prev.draw;
+    state.bpm=prev.bpm; state.root=prev.root; state.scale=prev.scale;
+    state.effects=prev.effects; state.sceneName=prev.sceneName; state.sceneSub=prev.sceneSub;
+    state.rings=prev.rings; state.layers=prev.layers; state.sections=prev.sections;
+    state.riff=prev.riff;
+    return json;
+  }
+  function setBaselineFromSaved(mode){
+    var saved=savedSpecForBind(mode,sceneBinds[mode]);
+    if(!saved){ draftBaselines[mode]=""; return; }
+    if(mode===state.appMode&&!draftOf(mode,sceneBinds[mode]))
+      draftBaselines[mode]=liveSnapshot(mode);
+    else
+      draftBaselines[mode]=baselineFromSpec(mode,saved.spec,saved.name,saved.sub);
+  }
+  function currentBindDirty(){
+    var mode=state.appMode;
+    var bind=sceneBinds[mode];
+    if(!bind||bind.kind==="none"||!draftBaselines[mode]) return false;
+    return liveSnapshot(mode)!==draftBaselines[mode];
+  }
+  function flushDraft(mode){
+    if(draftQuiet) return;
+    mode=mode||state.appMode;
+    var bind=sceneBinds[mode];
+    if(!bind||bind.kind==="none"||!draftBaselines[mode]) return;
+    var snap=mode===state.appMode?serializeMode(mode):null;
+    if(!snap){
+      /* Inaktiver Modus: den zuletzt geschriebenen Entwurf behalten. */
+      return;
+    }
+    var store=readDraftStore();
+    var id=bindId(mode,bind);
+    if(JSON.stringify(snap)===draftBaselines[mode]) delete store.drafts[id];
+    else store.drafts[id]=snap;
+    writeDraftStore(store);
+  }
+  function clearDraft(mode,bind){
+    var store=readDraftStore();
+    var id=bindId(mode,bind||sceneBinds[mode]);
+    if(id&&store.drafts[id]){ delete store.drafts[id]; writeDraftStore(store); }
+  }
+  function scheduleDraftCheck(){
+    if(draftQuiet) return;
+    clearTimeout(draftCheckTimer);
+    draftCheckTimer=setTimeout(function(){
+      if(draftQuiet) return;
+      var bind=sceneBinds[state.appMode];
+      if(bind&&bind.kind!=="none"){
+        if(!currentBindDirty()) clearDraft(state.appMode,bind);
+        updateDraftUI();
+        clearTimeout(draftWriteTimer);
+        draftWriteTimer=setTimeout(function(){ flushDraft(state.appMode); updateDraftUI(); },420);
+      }
+    },140);
+  }
+  function draftButtonsHTML(mode,bind){
+    var dirty=!!draftOf(mode,bind)||(mode===state.appMode&&sceneBinds[mode]&&
+      bindId(mode,sceneBinds[mode])===bindId(mode,bind)&&currentBindDirty());
+    return '<span class="draft-actions" data-draft-id="'+escapeHTML(bindId(mode,bind))+'"'+
+      (dirty?"":" hidden")+'>'+
+      '<button type="button" class="draft-save is-dirty" aria-label="Änderungen speichern" title="Änderungen speichern">'+DRAFT_SAVE_ICON+'</button>'+
+      '<button type="button" class="draft-discard" aria-label="Änderungen verwerfen" title="Änderungen verwerfen">'+DRAFT_DISCARD_ICON+'</button>'+
+      '</span>';
+  }
+  function updateDraftUI(){
+    var box=$("sceneDraft");
+    if(box){
+      var show=currentBindDirty();
+      box.hidden=!show;
+    }
+    Array.prototype.forEach.call(document.querySelectorAll("[data-draft-id]"),function(el){
+      var id=el.getAttribute("data-draft-id");
+      var mode=state.appMode;
+      var bind=sceneBinds[mode];
+      var active=bind&&bindId(mode,bind)===id&&currentBindDirty();
+      var stored=!!readDraftStore().drafts[id];
+      el.hidden=!(active||stored);
+    });
+  }
+  function applyLoadedSpec(mode,spec,name,sub){
+    draftQuiet=true;
+    loadModeData(mode,spec,name,sub);
+    draftQuiet=false;
+  }
+  function openBoundEntry(mode,bind,saved){
+    flushDraft(state.appMode);
+    sceneBinds[mode]=bind;
+    applyLoadedSpec(mode,saved.spec,saved.name,saved.sub);
+    setBaselineFromSaved(mode);
+    var draft=draftOf(mode,bind);
+    if(draft){
+      applyLoadedSpec(mode,draft,saved.name,saved.sub);
+      showReadout("Entwurf geladen");
+    }
+    updateDraftUI();
+    return !!draft;
+  }
+  function openPresetEntry(mode,preset){
+    var bind=presetBind(preset);
+    var saved=savedSpecForBind(mode,bind);
+    var had=openBoundEntry(mode,bind,saved);
+    if(!had) showReadout(APP_MODE_LABEL[mode]+"-Preset: "+preset.name);
+  }
+  function wireSceneDesc(row,mode,scene){
+    var btn=row.querySelector(".scene-desc");
+    if(!btn) return;
+    btn.addEventListener("click",function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      if(row.querySelector(".scene-desc-input")) return;
+      var input=document.createElement("input");
+      input.type="text";
+      input.className="scene-desc-input";
+      input.maxLength=120;
+      input.value=sceneDescOf(scene);
+      input.setAttribute("aria-label","Beschreibung von "+scene.name);
+      btn.hidden=true;
+      btn.insertAdjacentElement("afterend",input);
+      input.focus();
+      input.select();
+      var closed=false;
+      function close(save){
+        if(closed) return;
+        closed=true;
+        if(save) saveSceneDesc(mode,scene.id,input.value);
+        else renderLibrary();
+      }
+      input.addEventListener("keydown",function(ev){
+        if(ev.key==="Enter"){ ev.preventDefault(); close(true); }
+        else if(ev.key==="Escape"){ ev.preventDefault(); close(false); }
+      });
+      input.addEventListener("blur",function(){ close(true); });
+      input.addEventListener("click",function(ev){ ev.stopPropagation(); });
+      input.addEventListener("pointerdown",function(ev){ ev.stopPropagation(); });
+    });
+  }
+  function saveSceneDesc(mode,id,value){
+    var text=cleanSceneDesc(value);
+    var list=loadMyScenes();
+    var hit=null;
+    list=list.map(function(scene){
+      if(scene.mode===mode&&scene.id===id){
+        hit=scene;
+        var data=scene.data?JSON.parse(JSON.stringify(scene.data)):{};
+        data.sceneSub=text;
+        return {id:scene.id,name:scene.name,mode:scene.mode,data:data};
+      }
+      return scene;
+    });
+    if(!hit||!storeMyScenes(list)){
+      showReadout("Beschreibung nicht gespeichert");
+      renderLibrary();
+      return;
+    }
+    var bind=sceneBinds[mode];
+    if(bind&&bind.kind==="scene"&&bind.id===id){
+      bind.sub=text;
+      if(mode===state.appMode){
+        state.sceneSub=text;
+        syncSharedToModeData();
+        updateSceneUI();
+      }
+      var store=readDraftStore();
+      var draftId=bindId(mode,bind);
+      if(store.drafts[draftId]){
+        store.drafts[draftId].sceneSub=text;
+        writeDraftStore(store);
+      }
+      if(mode===state.appMode) setBaselineFromSaved(mode);
+    }
+    renderLibrary();
+    showReadout(text?"Beschreibung gespeichert":"Beschreibung geleert");
+  }
+  function openSceneEntry(mode,scene){
+    var bind=sceneBindOf(scene);
+    var saved=savedSpecForBind(mode,bind);
+    if(!saved) return;
+    var had=openBoundEntry(mode,bind,saved);
+    if(!had) showReadout("Szene geladen: "+scene.name);
+  }
+  function saveActiveDraft(){
+    var mode=state.appMode;
+    var bind=sceneBinds[mode];
+    if(!bind||bind.kind==="none"||!currentBindDirty()) return;
+    var data=serializeMode(mode);
+    if(bind.kind==="scene"){
+      var list=loadMyScenes();
+      var found=false;
+      list=list.map(function(scene){
+        if(scene.mode===mode&&scene.id===bind.id){
+          found=true;
+          data.sceneName=scene.name;
+          return {id:scene.id,name:scene.name,mode:mode,data:data};
+        }
+        return scene;
+      });
+      if(!found||!storeMyScenes(list)){
+        showReadout("Speichern nicht möglich — bitte JSON exportieren");
+        return;
+      }
+    }else if(bind.kind==="preset"){
+      var sceneName=freeSceneName(mode,bind.name);
+      data.sceneName=sceneName;
+      data.sceneSub="";
+      var presetScenes=loadMyScenes();
+      var presetSceneId="s"+Date.now();
+      presetScenes.unshift({id:presetSceneId,name:sceneName,mode:mode,data:data});
+      if(!storeMyScenes(presetScenes)){
+        showReadout("Speichern nicht möglich — bitte JSON exportieren");
+        return;
+      }
+      var presetStore=readDraftStore();
+      delete presetStore.variants[mode+":"+bind.name];
+      writeDraftStore(presetStore);
+      clearDraft(mode,bind);
+      var savedScene=findScene(mode,presetSceneId,sceneName);
+      draftQuiet=true;
+      if(savedScene) openSceneEntry(mode,savedScene);
+      draftQuiet=false;
+      clearDraft(mode,bind);
+      renderLibrary();
+      updateDraftUI();
+      showReadout("Als eigene Szene gespeichert: "+sceneName);
+      return;
+    }else{
+      var looseName=state.sceneName||"Eigene Szene";
+      data.sceneName=looseName;
+      var scenes=loadMyScenes().filter(function(s){ return !(s.mode===mode&&s.name===looseName); });
+      var id="s"+Date.now();
+      scenes.unshift({id:id,name:looseName,mode:mode,data:data});
+      if(!storeMyScenes(scenes)){
+        showReadout("Speichern nicht möglich — bitte JSON exportieren");
+        return;
+      }
+      sceneBinds[mode]={kind:"scene",id:id,name:looseName,sub:data.sceneSub||"Eigene Szene"};
+    }
+    clearDraft(mode,bind);
+    setBaselineFromSaved(mode);
+    renderLibrary();
+    updateDraftUI();
+    showReadout("Gespeichert");
+  }
+  function discardDraft(mode,bind){
+    bind=bind||sceneBinds[mode];
+    if(!bind||bind.kind==="none") return;
+    if(!window.confirm("Änderungen verwerfen? Der gespeicherte Stand wird wiederhergestellt.")) return;
+    clearDraft(mode,bind);
+    if(mode===state.appMode&&sceneBinds[mode]&&bindId(mode,sceneBinds[mode])===bindId(mode,bind)){
+      var saved=savedSpecForBind(mode,bind);
+      if(saved){
+        applyLoadedSpec(mode,saved.spec,saved.name,saved.sub);
+        setBaselineFromSaved(mode);
+      }
+    }
+    renderLibrary();
+    updateDraftUI();
+    showReadout("Änderungen verworfen");
+  }
+  function resetPresetVariant(mode,name){
+    if(!window.confirm("Auf Original zurücksetzen? Die gespeicherte Variante wird gelöscht.")) return;
+    var store=readDraftStore();
+    delete store.variants[mode+":"+name];
+    delete store.drafts[mode+":preset:"+name];
+    writeDraftStore(store);
+    var preset=findPreset(mode,name);
+    if(preset&&mode===state.appMode){
+      sceneBinds[mode]=presetBind(preset);
+      applyLoadedSpec(mode,preset,preset.name,preset.desc);
+      setBaselineFromSaved(mode);
+    }
+    renderLibrary();
+    updateDraftUI();
+    showReadout("Original geladen: "+name);
+  }
+  function wireDraftButtons(row,mode,bind){
+    var save=row.querySelector(".draft-save");
+    var discard=row.querySelector(".draft-discard");
+    var reset=row.querySelector(".draft-reset");
+    if(save) save.addEventListener("click",function(e){
+      e.stopPropagation();
+      if(!(sceneBinds[mode]&&bindId(mode,sceneBinds[mode])===bindId(mode,bind))){
+        var draft=draftOf(mode,bind);
+        var saved=savedSpecForBind(mode,bind);
+        if(draft&&saved) openBoundEntry(mode,bind,saved);
+      }
+      saveActiveDraft();
+    });
+    if(discard) discard.addEventListener("click",function(e){
+      e.stopPropagation();
+      discardDraft(mode,bind);
+    });
+    if(reset) reset.addEventListener("click",function(e){
+      e.stopPropagation();
+      resetPresetVariant(mode,bind.name);
+    });
+  }
+  function exportDataForEntry(mode,bind,spec,name,sub){
+    var draft=draftOf(mode,bind);
+    if(mode===state.appMode&&sceneBinds[mode]&&bindId(mode,sceneBinds[mode])===bindId(mode,bind)){
+      flushDraft(mode);
+      draft=draftOf(mode,bind)||draft;
+      if(currentBindDirty()) return serializeMode(mode);
+    }
+    if(draft) return draft;
+    return sceneExportData(mode,spec,name,sub);
+  }
+  function restoreDraftsOnBoot(){
+    ["orbit","studie","riff"].forEach(function(mode){
+      var preset=startPreset(mode);
+      sceneBinds[mode]=presetBind(preset);
+      setBaselineFromSaved(mode);
+      var draft=draftOf(mode,sceneBinds[mode]);
+      if(draft) modeData[mode]=hydrateMode(mode,draft);
+    });
+    applyModeData();
+    var activeDraft=draftOf(state.appMode,sceneBinds[state.appMode]);
+    if(activeDraft){
+      var view=viewOptsFromSpec(activeDraft);
+      if(view) state.viewOpts={fills:view.fills,pulse:view.pulse,grid:view.grid,
+        numbers:view.numbers,layout:view.layout};
+      if(activeDraft.master!=null) state.masterVolume=clamp(activeDraft.master,0,1);
+      if(activeDraft.masterMuted!=null) state.masterMuted=!!activeDraft.masterMuted;
+      showReadout("Entwurf geladen");
+    }
+    if($("sceneDraftSave")) $("sceneDraftSave").innerHTML=DRAFT_SAVE_ICON;
+    if($("sceneDraftDiscard")) $("sceneDraftDiscard").innerHTML=DRAFT_DISCARD_ICON;
+    updateDraftUI();
+  }
   function specPointCount(spec){
     if(!spec) return 0;
     if(Array.isArray(spec.points)) return spec.points.length;
@@ -6676,22 +7177,27 @@
         var row=document.createElement("div");
         row.className="preset";
         row.dataset.name=p.name;
-        row.setAttribute("aria-current",p.name===state.sceneName?"true":"false");
+        var presetBindNow=presetBind(p);
+        row.dataset.draftId=bindId(mode,presetBindNow);
+        row.setAttribute("aria-current",sceneBinds[mode]&&bindId(mode,sceneBinds[mode])===row.dataset.draftId?"true":"false");
         row.innerHTML='<button type="button" class="preset-load" aria-label="Preset '+escapeHTML(p.name)+' laden, '+presetCountLabel(mode,p)+': '+escapeHTML(p.desc)+'">'+
           '<span class="dots" aria-hidden="true" title="'+presetCountLabel(mode,p)+'">'+presetDots(mode,p)+'</span>'+
           '<span class="p-main"><span class="p-cat">'+escapeHTML(p.cat)+'</span>'+
           '<span class="p-name">'+escapeHTML(p.name)+'</span>'+
           '<span class="p-desc">'+escapeHTML(p.desc)+'</span></span>'+
           '<span class="p-meta">'+presetMeta(mode,p)+'<br>'+presetCountLabel(mode,p)+'<br>'+p.bpm+' BPM</span></button>'+
+          '<span class="preset-actions">'+
+          draftButtonsHTML(mode,presetBindNow)+
           favButtonHTML(mode,"preset",p.name,p.name)+
-          exportButtonHTML(p.name);
+          exportButtonHTML(p.name)+
+          '</span>';
         row.querySelector(".preset-load").addEventListener("click",function(){
-          loadModeData(mode,p,p.name,p.desc);
-          showReadout(APP_MODE_LABEL[mode]+"-Preset: "+p.name);
+          openPresetEntry(mode,p);
         });
         wireFavButton(row,mode,"preset",p.name,p.name);
+        wireDraftButtons(row,mode,presetBindNow);
         row.querySelector(".exp-btn").addEventListener("click",function(){
-          downloadSceneEntry(mode,p,p.name,p.desc);
+          downloadSceneEntry(mode,p,p.name,p.desc,presetBindNow);
         });
         presetList.appendChild(row);
       });
@@ -6703,33 +7209,43 @@
         shown++;
         var row=document.createElement("div");
         row.className="preset";
-        row.setAttribute("aria-current",scene.name===state.sceneName?"true":"false");
+        row.dataset.name=scene.name;
+        var sceneBindNow=sceneBindOf(scene);
+        row.dataset.draftId=bindId(mode,sceneBindNow);
+        row.setAttribute("aria-current",sceneBinds[mode]&&bindId(mode,sceneBinds[mode])===row.dataset.draftId?"true":"false");
+        var sceneDesc=sceneDescOf(scene);
         row.innerHTML='<button type="button" class="preset-load" aria-label="Eigene Szene '+escapeHTML(scene.name)+' laden, '+presetCountLabel(mode,scene.data)+'">'+
           '<span class="dots" aria-hidden="true" title="'+presetCountLabel(mode,scene.data)+'">'+presetDots(mode,scene.data)+'</span>'+
           '<span class="p-main"><span class="p-cat">Meine Szenen</span>'+
-          '<span class="p-name">'+escapeHTML(scene.name)+'</span>'+
-          '<span class="p-desc">'+escapeHTML((scene.data&&scene.data.sceneSub)||"Eigene Szene")+'</span></span>'+
+          '<span class="p-name">'+escapeHTML(scene.name)+'</span></span>'+
           '<span class="p-meta">'+presetCountLabel(mode,scene.data)+'<br>'+((scene.data&&scene.data.bpm)||"")+' BPM</span></button>'+
+          '<button type="button" class="scene-desc" aria-label="Beschreibung von '+escapeHTML(scene.name)+' bearbeiten">'+
+            (sceneDesc?escapeHTML(sceneDesc):"")+'</button>'+
+          '<span class="preset-actions">'+
+          draftButtonsHTML(mode,sceneBindNow)+
           favButtonHTML(mode,"scene",scene.id,scene.name)+
           exportButtonHTML(scene.name)+
           '<button type="button" class="del-btn" aria-label="Szene '+escapeHTML(scene.name)+' löschen" '+
-          'title="Szene '+escapeHTML(scene.name)+' löschen">'+TRASH_ICON+'</button>';
-        row.querySelector(".preset-load").addEventListener("click",function(){
-          loadModeData(mode,scene.data,scene.name,(scene.data&&scene.data.sceneSub)||"Eigene Szene");
-          showReadout("Szene geladen: "+scene.name);
+          'title="Szene '+escapeHTML(scene.name)+' löschen">'+TRASH_ICON+'</button>'+
+          '</span>';
+        row.querySelector(".preset-load").addEventListener("click",function(e){
+          if(e.target.closest(".scene-desc,.scene-desc-input")) return;
+          openSceneEntry(mode,scene);
         });
+        wireSceneDesc(row,mode,scene);
         row.querySelector(".del-btn").addEventListener("click",function(){
           var favs=loadFavorites();
           delete favs[favId(mode,"scene",scene.id)];
           storeFavorites(favs);
           storeMyScenes(loadMyScenes().filter(function(s){return s.id!==scene.id;}));
+          clearDraft(mode,sceneBindNow);
           renderLibrary();
           showReadout("Szene gelöscht: "+scene.name);
         });
         wireFavButton(row,mode,"scene",scene.id,scene.name);
+        wireDraftButtons(row,mode,sceneBindNow);
         row.querySelector(".exp-btn").addEventListener("click",function(){
-          downloadSceneEntry(mode,scene.data,scene.name,
-            (scene.data&&scene.data.sceneSub)||"Eigene Szene");
+          downloadSceneEntry(mode,scene.data,scene.name,sceneDescOf(scene),sceneBindNow);
         });
         presetList.appendChild(row);
       });
@@ -9967,6 +10483,7 @@
   $("sceneNameInput").addEventListener("keydown",function(e){
     if(e.key==="Enter") saveCurrentScene();
   });
+  $("sceneNameInput").addEventListener("input",function(){ showSceneNameHint(""); });
   $("jsonExportBtn").addEventListener("click",exportSceneJson);
   $("jsonImportBtn").addEventListener("click",function(){ $("jsonImportFile").click(); });
   $("jsonImportFile").addEventListener("change",function(e){
@@ -10591,20 +11108,69 @@
     }
   }
   /* Eigene Szene speichern / JSON rundlaufen lassen */
+  function sceneNameTaken(mode,name,exceptId){
+    return loadMyScenes().some(function(scene){
+      return scene.mode===mode&&scene.name===name&&scene.id!==exceptId;
+    });
+  }
+  function showSceneNameHint(text){
+    var hint=$("sceneNameHint");
+    if(!hint) return;
+    hint.textContent=text||"";
+    hint.hidden=!text;
+  }
   function saveCurrentScene(){
     var input=$("sceneNameInput");
-    var name=(input.value||"").trim()||state.sceneName;
+    var bind=sceneBinds[state.appMode];
+    var current=bind&&bind.kind==="scene"?findScene(state.appMode,bind.id,bind.name):null;
+    var typed=(input.value||"").trim();
+    var name=typed||(current?current.name:state.sceneName);
     var data=serializeMode(state.appMode);
     data.sceneName=name;
-    var list=loadMyScenes().filter(function(s){
-      return !(s.mode===state.appMode&&s.name===name);
-    });
-    list.unshift({id:"s"+Date.now(),name:name,mode:state.appMode,data:data});
-    if(storeMyScenes(list)){
-      state.sceneName=name; syncSharedToModeData();
+    showSceneNameHint("");
+    if(sceneNameTaken(state.appMode,name,current&&current.id)){
+      showSceneNameHint("Name schon vorhanden");
+      showReadout("Name schon vorhanden");
+      return;
+    }
+    if(current){
+      data.sceneSub=cleanSceneDesc(state.sceneSub);
+      var updated=false;
+      var renamed=loadMyScenes().map(function(scene){
+        if(scene.mode===state.appMode&&scene.id===current.id){
+          updated=true;
+          return {id:scene.id,name:name,mode:scene.mode,data:data};
+        }
+        return scene;
+      });
+      if(!updated||!storeMyScenes(renamed)){
+        showReadout("Speichern nicht möglich — bitte JSON exportieren");
+        return;
+      }
+      clearDraft(state.appMode,bind);
+      sceneBinds[state.appMode]={kind:"scene",id:current.id,name:name,sub:data.sceneSub};
+      state.sceneName=name; state.sceneSub=data.sceneSub; syncSharedToModeData();
+      setBaselineFromSaved(state.appMode);
       input.value="";
+      showSceneNameHint("");
       libCategory="Meine Szenen";
-      renderLibrary(); updateSceneUI();
+      renderLibrary(); updateSceneUI(); updateDraftUI();
+      showReadout(name===current.name?"Szene gespeichert: "+name:"Szene umbenannt: "+name);
+      return;
+    }
+    data.sceneSub="";
+    var list=loadMyScenes();
+    var savedId="s"+Date.now();
+    list.unshift({id:savedId,name:name,mode:state.appMode,data:data});
+    if(storeMyScenes(list)){
+      clearDraft(state.appMode,sceneBinds[state.appMode]);
+      sceneBinds[state.appMode]={kind:"scene",id:savedId,name:name,sub:data.sceneSub};
+      state.sceneName=name; state.sceneSub=data.sceneSub; syncSharedToModeData();
+      setBaselineFromSaved(state.appMode);
+      input.value="";
+      showSceneNameHint("");
+      libCategory="Meine Szenen";
+      renderLibrary(); updateSceneUI(); updateDraftUI();
       showReadout("Szene gespeichert: "+name);
     }else{
       showReadout("Speichern nicht möglich — bitte JSON exportieren");
@@ -10625,15 +11191,22 @@
         var data=JSON.parse(String(reader.result));
         var source=["orbit","studie","riff"].indexOf(data.mode)>=0?data.mode:state.appMode;
         var target=state.appMode;
+        flushDraft(target);
         if(source===target){
           loadModeData(target,data,data.sceneName||"Importierte Szene",
-            data.sceneSub||"Aus JSON importiert");
+            data.sceneSub!=null?String(data.sceneSub):"");
+          sceneBinds[target]={kind:"loose",name:state.sceneName,sub:state.sceneSub||""};
+          draftBaselines[target]=liveSnapshot(target);
+          updateDraftUI();
           showReadout("Szene importiert: "+state.sceneName);
         }else{
           var translated=translateSceneSpec(data,source,target);
           loadModeData(target,translated.spec,
             data.sceneName||"Importierte Szene",
-            data.sceneSub||"Aus JSON importiert");
+            translated.spec.sceneSub!=null?String(translated.spec.sceneSub):(data.sceneSub!=null?String(data.sceneSub):""));
+          sceneBinds[target]={kind:"loose",name:state.sceneName,sub:state.sceneSub||""};
+          draftBaselines[target]=liveSnapshot(target);
+          updateDraftUI();
           showReadout("Szene importiert und von "+APP_MODE_LABEL[source]+
             " nach "+APP_MODE_LABEL[target]+" übersetzt: "+
             translated.used+(translated.used===1?" Bahn":" Bahnen")+
@@ -10753,7 +11326,17 @@
   });
   wireGroupToggles(document);
   applyGroupOrder();
+  restoreDraftsOnBoot();
   syncAllControls();
+  if($("sceneDraftSave")) $("sceneDraftSave").addEventListener("click",saveActiveDraft);
+  if($("sceneDraftDiscard")) $("sceneDraftDiscard").addEventListener("click",function(){
+    discardDraft(state.appMode,sceneBinds[state.appMode]);
+  });
+  document.addEventListener("pointerup",scheduleDraftCheck,true);
+  document.addEventListener("keyup",scheduleDraftCheck,true);
+  document.addEventListener("change",scheduleDraftCheck,true);
+  document.addEventListener("input",scheduleDraftCheck,true);
+  window.addEventListener("pagehide",function(){ flushDraft(state.appMode); });
   resizeCanvas();
   requestAnimationFrame(loop);
 })();
