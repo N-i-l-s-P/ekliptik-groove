@@ -1830,7 +1830,7 @@
   <div class="info-body">
     <h2 id="infoTitle">So funktioniert Ekliptik Groove</h2>
     <p>Drei Modi, ein Kern: <strong>Orbit</strong> zeigt Rhythmus als Bewegung, <strong>Studie</strong> als Schichten, <strong>Riff</strong> als Muster gegen den Takt. Oben zwischen den Modi wechseln — jeder behält seinen eigenen Zustand. Unter der Geometrie stehen die Editierfelder in einklappbaren Gruppen: standardmäßig zuerst der <strong>Mixer</strong> mit den Kanälen des aktiven Modus sowie Hall-, Delay- und Master-Out-Karte, darunter die globale <strong>Ansicht</strong>-Gruppe, danach Presets, Editoren des aktiven Modus, Tonart und Export. Alle Gruppen starten geschlossen, auch der Mixer — in allen drei Modi, ebenso nach Moduswechsel und Preset- oder Szenen-Laden. Ring-, Layer-, Zellen- und Ending-Karten lassen sich einzeln auf- und zuklappen. Presets und eigene Szenen lassen sich mit einem Stern als Favorit merken. Mixer, Ansicht, Tonart und Editoren haben einen Anfasser zum Umsortieren: ziehen zeigt die Zielposition und legt beim Loslassen ab, antippen zeigt Knöpfe „Nach oben“ und „Nach unten“; die Reihenfolge bleibt in diesem Browser gespeichert. Die Playbar mit Play, Neustart, Zufall, Zufall+, „Bühne“ und Tempo-Slider (BPM-Wert direkt editierbar, Stepper daneben, Doppelklick auf den Slider setzt den Standard 35 BPM) bleibt beim Scrollen am unteren Rand sichtbar; der Vollbild-Knopf sitzt dezent in der Bühnenecke, und im Vollbild lassen sich die Presets des aktiven Modus mit Vor und Zurück durchsteppen, zurück geht es über das X oben rechts oder „Vollbild beenden“; die Leertaste spielt und pausiert ebenfalls; Presets bringen ihr eigenes Tempo mit, auch das Start-Preset jedes Modus. „Bühne“ bringt dich zurück ans Hauptfenster.</p>
-    <p><strong>Bahn-Namen.</strong> Jede Bahn lässt sich im Kartenkopf benennen, zum Beispiel Kick, Bass oder Fläche. Der Name ist nur Anzeige; Ring 1, Layer 2, Zelle A und Ending bleiben die feste Rolle. Der Name wandert beim Modus-Import mit und steht auch in der MIDI-Spur.</p>
+    <p><strong>Bahn-Namen.</strong> Jede Bahn lässt sich im Kartenkopf benennen, zum Beispiel Kick, Bass oder Fläche. Der Name ist nur Anzeige; Ring 1, Layer 2, Zelle A und Ending bleiben die feste Rolle. Der Name steht in jeder JSON — am Listeneintrag und beim Szenenexport — wandert beim Modus-Import mit und steht auch in der MIDI-Spur.</p>
     <p><strong>Punkte in allen Modi.</strong> Jede Bahn — Ring, Layer, Zelle und Ending — trägt eigene Punkte mit Position, Aktiv-Flag, Akzent und Tonstufe. Auf eine freie Stelle der Bahn klicken setzt einen Punkt, Ziehen verschiebt ihn im 48er-Raster mit Positionsanzeige als Bruch, Antippen schaltet aktiv/stumm, Umschalt-Klick setzt oder entfernt den Akzent, Alt-Klick oder langes Drücken löscht ihn — bis zur leeren Bahn. Die Zahl in der Karte ist die eingestellte Basis-Punktzahl; Punkte in der Geometrie zu setzen oder zu löschen ändert sie nicht. „Punkte zurücksetzen“ (runder Pfeil) stellt genau diese Basis-Punkte gleichmäßig verteilt wieder her — Tonfolge, Schaltungen und Akzente bleiben erhalten, während der Wiedergabe greift es sauber ab dem nächsten Umlauf beziehungsweise Takt.</p>
     <p><strong>Orbit.</strong> Jeder Ring ist eine Bahn; ein laufender Punkt umkreist alle Ringe in derselben Zeit und löst beim Passieren jedes aktiven Punkts einen Ton aus. Die Detailkarten sprechen dieselbe Sprache: links Punkte beziehungsweise Pattern und Form (Symbole), daneben Stimme, Oktave und Tonfolge. In der Ringkarte zeigt eine Punktzeile alle Punkte in Phasenreihenfolge, das Lauflicht markiert während der Wiedergabe den gerade passierten Punkt; Antippen schaltet aktiv/stumm, Umschalt-Klick oder langes Drücken den Akzent. Volume, Decay sowie Reverb- und Delay-Sends aller Bahnen stehen im globalen Mixer (vertikale Fader: ziehen oder Pfeiltasten, Doppelklick setzt den Standard). Die Farbe steckt im Punkt im Kartenkopf — ein Klick öffnet die kleine Palette. Mit dem Schalter „Eigene Skala“ bekommt eine Bahn eigenen Grundton und eigene Skala, sonst erbt sie die globale Tonart aus der Tonart-Gruppe, der Master-Out steht als eigener Kanalzug am Ende des Mixers — der Tempo-Slider selbst wohnt in der Playbar.</p>
     <p><strong>Solo und Stumm.</strong> Jede Karte trägt im Kopf zwei Schalter wie am Mischpult: <strong>S</strong> für Solo und <strong>M</strong> für Stumm, auch eingeklappt erreichbar; im Mixer stehen dieselben Schalter an jedem Kanalzug und bleiben mit den Kartenköpfen synchron. Ist mindestens ein Solo aktiv, spielen nur die Solo-Bahnen — mehrere Solos gleichzeitig sind möglich, und Stumm schlägt Solo: Eine stumme Solo-Bahn bleibt still. Alle Solos aus heißt normaler Betrieb. Nicht hörbare Bahnen sind in der Geometrie gedimmt, bleiben aber editierbar; Abschnitte in der Studie und die Zellen-Kette im Riff gelten weiter und filtern zusätzlich. Der MIDI-Export enthält nur hörbare Bahnen, eigene Szenen und JSON speichern den Solo-Zustand mit — Presets, Init und Zufall laden ohne Solo.</p>
@@ -2703,8 +2703,25 @@
       .replace(/^-+|-+$/g,"")||"szene";
     return "ekliptik-groove-"+mode+"-"+slug+".json";
   }
+  /* Geladener Listeneintrag: den aktuellen Stand exportieren,
+     inklusive Bahnnamen und ungespeicherter Änderungen. Ein
+     anderer Eintrag bleibt bei seinem gespeicherten Stand. */
+  function isLiveLibraryEntry(mode,name,sub){
+    if(mode!==state.appMode||name!==state.sceneName) return false;
+    if(sub==null||!state.sceneSub) return true;
+    return String(sub)===String(state.sceneSub);
+  }
+  function sceneDownloadData(mode,spec,name,sub){
+    if(isLiveLibraryEntry(mode,name,sub)){
+      var live=serializeMode(mode);
+      if(name) live.sceneName=name;
+      if(sub!=null) live.sceneSub=String(sub).slice(0,140);
+      return live;
+    }
+    return sceneExportData(mode,spec,name,sub);
+  }
   function downloadSceneEntry(mode,spec,name,sub){
-    var data=sceneExportData(mode,spec,name,sub);
+    var data=sceneDownloadData(mode,spec,name,sub);
     downloadBlob(new Blob([JSON.stringify(data,null,2)],
       {type:"application/json"}),sceneFileName(mode,data.sceneName));
     showReadout("Als JSON exportiert: "+data.sceneName);
@@ -3069,8 +3086,16 @@
     d.effects=state.effects; d.reverb=state.effects.reverb.return;
     state.reverb=d.reverb;
     d.sceneName=state.sceneName; d.sceneSub=state.sceneSub;
-    if(state.appMode==="orbit") d.drawMode=state.mode;
-    if(state.appMode==="studie") d.opts=state.studieOpts;
+    if(state.appMode==="orbit"){
+      d.drawMode=state.mode;
+      if(state.rings) d.rings=state.rings;
+    }else if(state.appMode==="studie"){
+      d.opts=state.studieOpts;
+      if(state.layers) d.layers=state.layers;
+      if(state.sections) d.sections=state.sections;
+    }else if(state.riff){
+      d.riff=state.riff;
+    }
   }
   function applyModeData(){
     var d=modeData[state.appMode];
@@ -10651,6 +10676,7 @@
     pendingMod:function(){ return pendingMod; },
     loadMyScenes:loadMyScenes,
     sceneExportData:sceneExportData,
+    sceneDownloadData:sceneDownloadData,
     translateSceneSpec:translateSceneSpec,
     hydrateMode:hydrateMode,
     storeMyScenes:storeMyScenes,
