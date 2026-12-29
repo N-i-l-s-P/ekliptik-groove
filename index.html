@@ -1128,6 +1128,15 @@
     .mixer-channel .send-fader .vfader-track{width:34px}
     .mixer-name{font-size:12.5px}
   }
+  /* Nur Safari: Kanalzug-Labels laufen dort ineinander, Chrome bleibt unverändert. */
+  @supports (hanging-punctuation: first) {
+    @media (min-width:681px) {
+      .mixer-channel:not(.effect-channel):not(.master-channel){flex-basis:272px}
+      .mixer-channel:not(.effect-channel) .vfader{width:62px}
+      .mixer-channel:not(.effect-channel) .vfader.send-fader{width:52px}
+      .mixer-channel:not(.effect-channel) .vfader-label{letter-spacing:0}
+    }
+  }
 
   /* ---------- Moduswechsel & Bibliothek ---------- */
   .hidden{display:none !important}
