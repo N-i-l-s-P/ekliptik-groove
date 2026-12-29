@@ -203,7 +203,7 @@
   }
   .stage-wrap canvas{
     position:absolute;inset:0;width:100%;height:100%;display:block;
-    touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
+    touch-action:pan-y;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;
     user-select:none;-webkit-user-select:none;
   }
   .edit-readout{
@@ -1280,7 +1280,7 @@
           <button class="btn" id="fsExitBtn" type="button">Beenden</button>
         </div>
       </div>
-      <p class="edit-hint" id="editHint">Auf eine Bahn klicken: Punkt setzen · Punkt ziehen: verschieben · Punkt antippen: aktiv/stumm · Umschalt-Klick: Akzent · Alt-Klick oder lang drücken: löschen</p>
+      <p class="edit-hint" id="editHint">Antippen setzt, entlang der Bahn ziehen verschiebt, wischen scrollt</p>
   </div>
 
   <!-- Sticky Playbar: direktes Kind von .wrap, damit sie beim
@@ -3191,9 +3191,9 @@
   }
   var APP_MODE_LABEL={orbit:"Orbit",studie:"Studie",riff:"Riff"};
   var EDIT_HINTS={
-    orbit:"Auf eine Bahn klicken: Punkt setzen · Punkt ziehen: verschieben · Punkt antippen: aktiv/stumm · Umschalt-Klick: Akzent · Alt-Klick oder lang drücken: löschen",
-    studie:"Auf eine Layer-Bahn klicken: Punkt setzen · Punkt ziehen: verschieben · Punkt antippen: aktiv/stumm · Umschalt-Klick: Akzent · Alt-Klick oder lang drücken: löschen · aktive Bahn ist hervorgehoben",
-    riff:"Im Riff- und Ending-Kreis: Punkt setzen, ziehen, antippen (aktiv/stumm), Umschalt-Klick = Akzent, Alt-Klick/lang drücken = löschen · der äußere Takt-Ring ist die feste Referenz"
+    orbit:"Antippen setzt, entlang der Bahn ziehen verschiebt, wischen scrollt",
+    studie:"Antippen setzt, entlang der Bahn ziehen verschiebt, wischen scrollt · aktive Bahn ist hervorgehoben",
+    riff:"Im Riff- und Ending-Kreis: Antippen setzt, entlang der Bahn ziehen verschiebt, wischen scrollt · der äußere Takt-Ring ist die feste Referenz"
   };
   function switchAppMode(mode){
     if(mode===state.appMode) return;
@@ -3336,7 +3336,7 @@
   var TRAIL_MAX_SEGS=9000;
   /* Direkte Punkt-Bearbeitung aller Modi: Hover-Ziel und Zieh-Geste. */
   var hoverHit=null;    /* {key, pointId|null} */
-  var dragState=null;   /* {pointerId, track, point, startX, startY, moved, created, shiftAccent, consumed, pressWarn, timers} */
+  var dragState=null;   /* {pointerId, track, point, startX, startY, moved, created, shiftAccent, consumed, pressWarn, pending, holdArmed, timers} */
 
   function resizeCanvas(){
     var rect=stageWrap.getBoundingClientRect();
@@ -3672,7 +3672,7 @@
     }
     ordered.forEach(function(point,k){
       var pos=nodePoint(radius,point.phase,cx,cy);
-      var isDragged=dragState&&dragState.point===point&&!dragState.consumed;
+      var isDragged=dragState&&dragState.point===point&&!dragState.consumed&&!dragState.pending;
       var isHovered=hoverHit&&hoverHit.pointId===point.id;
       drawTrackPoint(pos,hex,point,dim,isDragged,isHovered,
         isDragged&&dragState.pressWarn,layer.shape);
@@ -3864,7 +3864,7 @@
     }
     orderedCell.forEach(function(point){
       var pos=nodePoint(rInner,point.phase);
-      var isDragged=dragState&&dragState.point===point&&!dragState.consumed;
+      var isDragged=dragState&&dragState.point===point&&!dragState.consumed&&!dragState.pending;
       var isHovered=hoverHit&&hoverHit.pointId===point.id;
       drawTrackPoint(pos,hex,point,cellDim,isDragged,isHovered,
         isDragged&&dragState.pressWarn,displayCell.shape);
@@ -3889,7 +3889,7 @@
       }
       orderedEnding.forEach(function(point){
         var pos=nodePoint(rEnd,point.phase);
-        var isDragged=dragState&&dragState.point===point&&!dragState.consumed;
+        var isDragged=dragState&&dragState.point===point&&!dragState.consumed&&!dragState.pending;
         var isHovered=hoverHit&&hoverHit.pointId===point.id;
         drawTrackPoint(pos,eHex,point,eDim,isDragged,isHovered,
           isDragged&&dragState.pressWarn,r.ending.shape);
@@ -4099,7 +4099,7 @@
       ordered.forEach(function(node){
         var pos=nodePoint(radius,node.phase);
         var isAccent=isAccentNode(node);
-        var isDragged=dragState && dragState.point===node && !dragState.consumed;
+        var isDragged=dragState && dragState.point===node && !dragState.consumed && !dragState.pending;
         var isHovered=hoverHit && hoverHit.pointId===node.id;
         if(isDragged || isHovered){
           var warn=isDragged && dragState.pressWarn;
@@ -4482,7 +4482,7 @@
     $("clearBtn").classList.toggle("hidden",state.appMode!=="orbit");
     stageWrap.classList.toggle("split-view",studieSplitView());
     $("editHint").textContent=studieSplitView()
-      ? "Jeder Layer im eigenen Bereich: Bereich antippen wählt den Layer · auf die Bahn klicken setzt einen Punkt · Punkt ziehen verschiebt · antippen schaltet aktiv/stumm · Umschalt-Klick: Akzent · Alt-Klick oder lang drücken: löschen"
+      ? "Jeder Layer im eigenen Bereich: Bereich antippen wählt den Layer · Antippen setzt, entlang der Bahn ziehen verschiebt, wischen scrollt"
       : EDIT_HINTS[state.appMode];
     canvas.setAttribute("aria-label",
       state.appMode==="orbit"
@@ -5260,7 +5260,7 @@
     var meta=$("studieViewMeta");
     if(meta) meta.textContent=value==="geteilt"?"Geteilt":"Gemeinsam";
     $("editHint").textContent=studieSplitView()
-      ? "Jeder Layer im eigenen Bereich: Bereich antippen wählt den Layer · auf die Bahn klicken setzt einen Punkt · Punkt ziehen verschiebt · antippen schaltet aktiv/stumm · Umschalt-Klick: Akzent · Alt-Klick oder lang drücken: löschen"
+      ? "Jeder Layer im eigenen Bereich: Bereich antippen wählt den Layer · Antippen setzt, entlang der Bahn ziehen verschiebt, wischen scrollt"
       : EDIT_HINTS.studie;
     hoverHit=null; dragState=null;
     drawFrame(performance.now());
@@ -6788,6 +6788,136 @@
     if(!ds) return;
     clearTimeout(ds.warnTimer);
     clearTimeout(ds.pressTimer);
+    clearTimeout(ds.holdTimer);
+  }
+  var touchEndBound=null;
+  function unbindTouchEnd(){
+    if(!touchEndBound) return;
+    window.removeEventListener("pointerup",touchEndBound,true);
+    window.removeEventListener("pointercancel",touchEndBound,true);
+    touchEndBound=null;
+  }
+  function bindTouchEnd(pointerId){
+    unbindTouchEnd();
+    touchEndBound=function(ev){
+      if(ev.pointerId!==pointerId) return;
+      endDrag(ev,ev.type==="pointercancel");
+    };
+    window.addEventListener("pointerup",touchEndBound,true);
+    window.addEventListener("pointercancel",touchEndBound,true);
+  }
+  function setCanvasTouchLock(locked){
+    canvas.style.touchAction=locked?"none":"";
+  }
+  function placePointOnTrack(track,phase,shiftKey){
+    var points=trackPoints(track);
+    if(points.length>=MAX_NODES){
+      showReadout(track.label+": maximal "+MAX_NODES+" Punkte");
+      return null;
+    }
+    var newPhase=freePhaseNear(points,snapPhase(phase));
+    var degree=neighborDegree(track,newPhase);
+    var point;
+    if(track.kind==="orbit"){
+      point=makeNode(newPhase,degree);
+      point.accent=!!shiftKey;
+    }else{
+      point=makePoint(newPhase,true,!!shiftKey,degree);
+    }
+    points.push(point);
+    setTrackPoints(track,sortedPoints(points));
+    return point;
+  }
+  function armPointLongPress(ds){
+    ds.warnTimer=setTimeout(function(){
+      if(dragState===ds&&!ds.moved&&!ds.consumed){
+        ds.pressWarn=true;
+        showReadout("Weiter halten löscht den Punkt · loslassen behält ihn",true);
+        drawFrame(performance.now());
+      }
+    },320);
+    ds.pressTimer=setTimeout(function(){
+      if(dragState!==ds||ds.moved||ds.consumed) return;
+      ds.consumed=true;
+      ds.pressWarn=false;
+      ds.pending=false;
+      if(deletePoint(ds.track,ds.point)&&navigator.vibrate) navigator.vibrate(12);
+      canvas.style.cursor="default";
+    },620);
+  }
+  function abortTouchScroll(){
+    if(!dragState||!dragState.pending) return;
+    var ds=dragState;
+    dragState=null;
+    clearDragTimers(ds);
+    unbindTouchEnd();
+    setCanvasTouchLock(false);
+    canvas.style.cursor="default";
+    hideReadout();
+    drawFrame(performance.now());
+  }
+  function beginTouchDrag(ds,e){
+    ds.pending=false;
+    ds.moved=true;
+    ds.pressWarn=false;
+    clearDragTimers(ds);
+    setCanvasTouchLock(true);
+    try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+    if(ds.hitKind==="track"&&!ds.point){
+      if(ds.track.kind==="layer") selectLayer(ds.track.index);
+      var created=placePointOnTrack(ds.track,ds.startPhase,false);
+      if(!created){
+        dragState=null;
+        unbindTouchEnd();
+        setCanvasTouchLock(false);
+        return false;
+      }
+      ds.point=created;
+      ds.created=true;
+      showReadout(ds.track.label+" · Position "+formatPhase(created.phase)+
+        " des Umlaufs",true);
+    }else if(ds.track&&ds.track.kind==="layer"){
+      selectLayer(ds.track.index);
+    }
+    canvas.style.cursor="grabbing";
+    drawFrame(performance.now());
+    return true;
+  }
+  function finishTouchTap(ds,cancelled){
+    canvas.style.cursor="default";
+    if(cancelled){
+      hideReadout();
+      drawFrame(performance.now());
+      return;
+    }
+    if(ds.hitKind==="cell"){
+      selectLayer(ds.track.index);
+      setGroupOpen("studieLayer",true);
+      setDetailCardOpen("studie:"+ds.track.holder.id,true);
+      showReadout(ds.track.label+" ausgewählt · Karte geöffnet · auf die Bahn klicken setzt einen Punkt");
+      drawFrame(performance.now());
+      return;
+    }
+    if(ds.hitKind==="track"){
+      if(ds.track.kind==="layer") selectLayer(ds.track.index);
+      var point=placePointOnTrack(ds.track,ds.startPhase,false);
+      if(!point) return;
+      commitTrackEdit(ds.track);
+      auditionPoint(ds.track,point);
+      showReadout(ds.track.label+": Punkt gesetzt · "+
+        formatPhase(point.phase)+" · "+
+        trackPoints(ds.track).length+" Punkte");
+      drawFrame(performance.now());
+      return;
+    }
+    if(ds.hitKind==="point"&&ds.point){
+      setPointOn(ds.point,!pointOn(ds.point));
+      commitTrackEdit(ds.track);
+      if(pointOn(ds.point)) auditionPoint(ds.track,ds.point);
+      showReadout(ds.track.label+": Punkt "+
+        (pointOn(ds.point)?"aktiv":"stumm")+" · "+formatPhase(ds.point.phase));
+      drawFrame(performance.now());
+    }
   }
   function updateHover(e){
     var pos=pointerPos(e);
@@ -6817,6 +6947,28 @@
     if(!hit) return;
     if(hit.kind==="meter"){
       showReadout("Äußerer Takt-Ring ist die feste Referenz — Punkte setzt du im Riff- und Ending-Kreis");
+      return;
+    }
+    if(e.pointerType==="touch"){
+      /* Touch: erst nach Antippen, Ziehen oder Halten editieren.
+         Vertikales Wischen bricht ab, damit die Seite scrollt. */
+      dragState={pointerId:e.pointerId,pointerType:"touch",
+        track:hit.track,point:hit.kind==="point"?hit.point:null,
+        startX:pos.x,startY:pos.y,startPhase:hit.phase,
+        moved:false,created:false,shiftAccent:false,consumed:false,
+        pressWarn:false,pending:true,holdArmed:false,hitKind:hit.kind};
+      bindTouchEnd(e.pointerId);
+      if(hit.kind==="point"){
+        dragState.holdTimer=setTimeout(function(){
+          if(!dragState||dragState.pointerId!==e.pointerId||
+             !dragState.pending||dragState.moved||dragState.consumed) return;
+          dragState.holdArmed=true;
+          setCanvasTouchLock(true);
+          try{ canvas.setPointerCapture(e.pointerId); }catch(err){}
+          canvas.style.cursor="grabbing";
+        },180);
+        armPointLongPress(dragState);
+      }
       return;
     }
     if(hit.kind==="cell"){
@@ -6890,6 +7042,25 @@
     drawFrame(performance.now());
   });
 
+  function moveDraggedPoint(pos){
+    if(dragState.track.kind==="layer"&&studieSplitView()){
+      var fresh=editableTracks()[dragState.track.index];
+      if(fresh&&fresh.key===dragState.track.key){
+        dragState.track.cx=fresh.cx; dragState.track.cy=fresh.cy;
+        dragState.track.radius=fresh.radius; dragState.track.cell=fresh.cell;
+      }
+    }
+    var phase=(Math.atan2(pos.y-dragState.track.cy,
+      pos.x-dragState.track.cx)+Math.PI/2)/(Math.PI*2)%1;
+    if(phase<0) phase+=1;
+    var snapped=snapPhase(phase);
+    if(!phaseTaken(trackPoints(dragState.track),snapped,dragState.point))
+      dragState.point.phase=snapped;
+    showReadout(dragState.track.label+" · Position "+
+      formatPhase(dragState.point.phase)+" des Umlaufs",true);
+    drawFrame(performance.now());
+  }
+
   canvas.addEventListener("pointermove",function(e){
     if(!dragState){
       if(e.pointerType==="mouse"||e.pointerType==="pen") updateHover(e);
@@ -6897,30 +7068,39 @@
     }
     if(e.pointerId!==dragState.pointerId||dragState.consumed) return;
     var pos=pointerPos(e);
+    if(dragState.pointerType==="touch"&&dragState.pending){
+      var dx=pos.x-dragState.startX, dy=pos.y-dragState.startY;
+      var absDx=Math.abs(dx), absDy=Math.abs(dy);
+      var dist=Math.hypot(dx,dy);
+      if(dist>7){
+        dragState.pressWarn=false;
+        clearTimeout(dragState.warnTimer);
+        clearTimeout(dragState.pressTimer);
+      }
+      if(!dragState.holdArmed&&absDy>10&&absDy>absDx){
+        abortTouchScroll();
+        return;
+      }
+      var startDrag=false;
+      if(dragState.holdArmed&&dist>7) startDrag=true;
+      else if(dragState.hitKind!=="cell"&&dist>8&&absDx>=absDy) startDrag=true;
+      if(startDrag){
+        if(e.cancelable) e.preventDefault();
+        if(!beginTouchDrag(dragState,e)) return;
+        moveDraggedPoint(pos);
+      }
+      return;
+    }
+    if(dragState.pointerType==="touch"){
+      if(e.cancelable) e.preventDefault();
+    }
     if(!dragState.moved&&
        Math.hypot(pos.x-dragState.startX,pos.y-dragState.startY)>7){
       dragState.moved=true;
       dragState.pressWarn=false;
       clearDragTimers(dragState);
     }
-    if(dragState.moved){
-      if(dragState.track.kind==="layer"&&studieSplitView()){
-        var fresh=editableTracks()[dragState.track.index];
-        if(fresh&&fresh.key===dragState.track.key){
-          dragState.track.cx=fresh.cx; dragState.track.cy=fresh.cy;
-          dragState.track.radius=fresh.radius; dragState.track.cell=fresh.cell;
-        }
-      }
-      var phase=(Math.atan2(pos.y-dragState.track.cy,
-        pos.x-dragState.track.cx)+Math.PI/2)/(Math.PI*2)%1;
-      if(phase<0) phase+=1;
-      var snapped=snapPhase(phase);
-      if(!phaseTaken(trackPoints(dragState.track),snapped,dragState.point))
-        dragState.point.phase=snapped;
-      showReadout(dragState.track.label+" · Position "+
-        formatPhase(dragState.point.phase)+" des Umlaufs",true);
-      drawFrame(performance.now());
-    }
+    if(dragState.moved) moveDraggedPoint(pos);
   });
 
   function endDrag(e,cancelled){
@@ -6928,9 +7108,14 @@
     var ds=dragState;
     dragState=null;
     clearDragTimers(ds);
+    unbindTouchEnd();
+    setCanvasTouchLock(false);
     canvas.style.cursor="default";
     if(ds.consumed){
       /* Langdruck hat den Punkt bereits gelöscht. */
+    }else if(ds.pointerType==="touch"&&ds.pending){
+      finishTouchTap(ds,cancelled);
+      return;
     }else if(ds.created){
       commitTrackEdit(ds.track);
       auditionPoint(ds.track,ds.point);
@@ -6962,6 +7147,12 @@
   }
   canvas.addEventListener("pointerup",function(e){ endDrag(e,false); });
   canvas.addEventListener("pointercancel",function(e){ endDrag(e,true); });
+  canvas.addEventListener("touchmove",function(e){
+    if(dragState&&dragState.pointerType==="touch"&&
+       (dragState.holdArmed||!dragState.pending)){
+      e.preventDefault();
+    }
+  },{passive:false});
   canvas.addEventListener("pointerleave",function(){
     if(dragState) return;
     hoverHit=null;
