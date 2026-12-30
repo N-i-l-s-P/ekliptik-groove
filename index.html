@@ -1346,6 +1346,15 @@
     50%{transform:scale(1.08);opacity:1}
   }
   .lib-empty{color:var(--faint);font-size:13.5px;padding:14px 4px;line-height:1.5}
+  .pack-group-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+    padding:12px 4px 6px;border-top:1px solid var(--line);margin-top:6px}
+  .pack-group-head:first-child{border-top:0;margin-top:0}
+  .pack-group-title{font-weight:700;font-size:13.5px;min-width:0}
+  .pack-group-meta{color:var(--faint);font-size:12px}
+  .pack-delete{margin-left:auto;min-height:36px;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);background:transparent;color:var(--muted);
+    font-size:12px;font-weight:650}
+  .pack-delete:hover{color:var(--danger);border-color:rgba(255,138,117,.5)}
   .save-row{display:flex;gap:8px;margin-top:14px}
   #sceneNameHint{margin-top:6px;color:var(--danger)}
   .save-row input{
@@ -2001,7 +2010,7 @@
           </div>
           <p class="pack-drop" id="packDropHint">Pack-Datei hierher ziehen oder importieren. Vor dem Import siehst du eine Vorschau und wählst aus, was übernommen wird.</p>
         </div>
-        <p class="hint-line">Eigene Szenen stehen unter „Meine Szenen“ und bleiben in diesem Browser gespeichert. Änderungen merkt sich die App als Entwurf; die pulsierende Diskette speichert. Bei einem Preset legt sie die Änderung als eigene Szene ab und stellt das Original wieder her. Verwerfen stellt den gespeicherten Stand wieder her. Lernpresets der Kategorie „Tutorial“ sind schreibgeschützt und starten immer sauber; einen Übungsstand speicherst du als eigene Szene. Der Stern merkt ein Preset oder eine Szene als Favorit. Der Download-Knopf an jedem Eintrag exportiert den aktuellen Stand als JSON; importieren geht auch in einen anderen Modus, die Bahnen werden übersetzt. Die farbigen Punkte vor jedem Preset zeigen Anzahl und Farben seiner Ringe, Layer oder Zellen. Als Presetpack lässt sich eine ganze Sammlung — eigene Szenen, Favoriten oder Presets — als eine Datei exportieren und bei anderen wieder importieren; die Vorschau zeigt vorher, was drin ist.</p>
+        <p class="hint-line">Eigene Szenen stehen unter „Meine Szenen“ und bleiben in diesem Browser gespeichert. Änderungen merkt sich die App als Entwurf; die pulsierende Diskette speichert. Bei einem Preset legt sie die Änderung als eigene Szene ab und stellt das Original wieder her. Verwerfen stellt den gespeicherten Stand wieder her. Lernpresets der Kategorie „Tutorial“ sind schreibgeschützt und starten immer sauber; einen Übungsstand speicherst du als eigene Szene. Der Stern merkt ein Preset oder eine Szene als Favorit. Der Download-Knopf an jedem Eintrag exportiert den aktuellen Stand als JSON; importieren geht auch in einen anderen Modus, die Bahnen werden übersetzt. Die farbigen Punkte vor jedem Preset zeigen Anzahl und Farben seiner Ringe, Layer oder Zellen. Als Presetpack lässt sich eine ganze Sammlung — eigene Szenen, Favoriten oder Presets — als eine Datei exportieren und bei anderen wieder importieren; die Vorschau zeigt vorher, was drin ist. Importierte Pack-Szenen stehen unter der Pill „Packs“, je Pack mit eigener Pill; „Meine Szenen“ zeigt nur selbst gespeicherte Szenen.</p>
         </div>
       </section>
 
@@ -2182,7 +2191,7 @@
     <p><strong>Riff.</strong> Alle drei <strong>Zellen</strong> A, B und C liegen als konzentrische Kreise in der Bühne — A außen, C innen —, das <strong>Ending</strong> als innerster Kreis, wenn es an ist, und außen der Takt-Ring als feste Referenz. Jede Zelle hat ihr eigenes Punktmuster und spielt einen Takt, die <strong>Kette</strong> (z. B. A A B C) bestimmt die Reihenfolge. Die spielende Zelle ist hell hervorgehoben und steht als Buchstabe in der Mitte, die anderen Zellen bleiben dezent sichtbar; die ausgewählte Bahn trägt einen hellen Rand — auch wenn gerade eine andere spielt. In Pause steht die ausgewählte Zelle in der Mitte. Das Ending hat eigene Punkte, spielt im letzten Takt der Kette über dem Riff und ist nur dann hell. In der Gruppe <strong>Zellen-Kette</strong> steht es als eigener Chip hinter den Ketten-Chips, zum Beispiel A A B C + Ending: Er leuchtet im letzten Takt, im Parallelmodus durchgehend, Antippen schaltet das Ending an oder aus und Edit daneben springt zu seiner Karte in der Gruppe Zellen, wo Stimme, Tonfolge und Muster bearbeitet werden. Antippen einer Bahn wählt sie, Punkte aller vier Bahnen lassen sich direkt setzen, ziehen und schalten; ein Klick in einen Bereich der geteilten Ansicht öffnet zusätzlich ihre Karte. Die Gruppe <strong>Takt</strong> bündelt Taktart, Subdivision (an/aus, 8tel oder 16tel), Takt-Klick, Basis-Punkte für alle Zellen, Parallel, Morph, Riff stumm und die Akzent-Stimme, die für Akzente aller Zellen gilt. In der Gruppe <strong>Zellen</strong> haben Zelle A, B, C und das Ending je eine eigene Karte wie Ringe und Layer: Name und Rolle, Kurzangabe, S/M und Pegel im Kopf, einzeln auf- und zuklappbar, darin Punktzahl, Pattern mit Lauflicht auf dem gerade gespielten Punkt (nicht spielende Zellen und Ending außerhalb des letzten Takts gedimmt), Werkzeuge, Form und Farbe, Stimme, Oktave, eigene Skala und Tonfolge; Ending an/aus steht in seiner Karte und am Ending-Chip in der Zellen-Kette, beide bleiben synchron. Karten-Klick wählt die Bahn. Mix-Fader stehen im globalen <strong>Mixer</strong>, als Kanalzüge für Zelle A, B und C, das Ending sowie Takt- und Subdivision-Klick, je mit S/M, vertikalen Fadern für Volume und Decay sowie Reverb- und Delay-Send-Knobs darunter; die Meter-Stimme im Takt-Klick-Kanalzug färbt beide Klick-Kanäle, der Edit-Knopf des Sub-Klicks springt zur Gruppe „Takt“. Solo auf einer Zelle oder dem Ending macht die Klicks still; Solo auf einem Klick-Kanal lässt nur die Solo-Kanäle spielen. Der äußere Takt-Ring (3/4, 4/4, 5/4, 7/8, 6/8, 2/4, 8tel- oder 16tel-Subdivision) ist die feste Referenz; die Subdivision lässt sich an- und ausschalten und entspricht dem Sub-Klick im Mixer. <strong>Parallel</strong> (Schalter in „Takt“) lässt Zellen A, B, C und Ending gleichzeitig jeden Takt spielen wie Ringe oder Layer, alle hell, in der Mitte steht ∥; Kette, Ending-nur-letzter-Takt und Morph pausieren dann. <strong>Morph</strong> rotiert alle Zellenmuster nach jeder Phrase einen Punktabstand weiter. Die <strong>Tempo-Modulation</strong> macht aus einer Gruppierung (z. B. 3 Sechzehntel) die neue Viertel — Übernehmen wechselt sofort am Taktanfang, Andeuten spielt die Gruppierung vorher als Akzente, Überlappen lässt sie ins neue Tempo hineinlaufen.</p>
     <ul>
       <li><strong>Klang:</strong> Grundton und Skala gelten global für alle Modi (Dur, Moll, Dorisch, Pentatoniken, „Alle Töne“ für jeden Halbton); jede Bahn kann mit „Eigene Skala“ davon abweichen und zeigt ihre Tonart dann in der Karte; Presets, Init und Zufall laden als Erbe der globalen Tonart — einzige Ausnahme ist der Glas-Ring im Groove-Preset „Leiser Puls“, der eine eigene Skala mitbringt. Je Ring, Layer, Zelle und Ending: Stimme, Oktave und Tonfolge als Chips — Klick höher, Alt-/Rechtsklick tiefer, „Umkehren“ spiegelt die Reihe. Aufwärts, Abwärts und Pendeln ordnen eine eigene Tonfolge nur neu, ohne ihre Töne zu ersetzen; nur die unveränderte Standardleiter wird als Leiter der gewählten Richtung erzeugt. Die Stimmenauswahl hat zwei Gruppen: <strong>Melodisch</strong> (Glas, Holz, Metall, Tief, Marimba, E-Piano, Pizzicato, Pluck Warm, Pluck Bright, Pad, Deep Bass) und <strong>Rhythmisch</strong> (Kick, Snare, Clap, HiHat geschlossen, HiHat offen, Shaker, Rim, Tom, Conga) — auch für Akzent- und Meter-Stimme. Die Plucks klingen wie gezupfte Saiten, warm wie Nylon, bright wie Stahl; die Marimba ist warm und perkussiv zwischen Holz und Glas, das E-Piano trägt weich wie eine Harmonie-Fläche ohne Klicks, das Pizzicato federt kurz wie gezupfte Streicher. Das Pad legt eine weiche Fläche darunter, der Deep Bass das Fundament. Bei einer Rhythmus-Stimme pausieren Tonfolge, Oktave und eigene Skala sichtbar gedimmt, bleiben aber erhalten; zurück auf eine melodische Stimme stellt alles wieder her. Nur Tom und Conga folgen der Tonhöhe, ihre Tonfolge bleibt aktiv — die Conga weicher und runder als die Tom. Akzente schlagen bei Rhythmus-Stimmen lauter und heller, die geschlossene HiHat akzentuiert offener, und der Decay-Fader steuert die Schlaglänge. So wird ein Ring zur Kick, einer zur HiHat, einer spielt melodisch darüber. Der Mixer regelt Volume, Decay und Effekt-Sends aller Kanäle des aktiven Modus, im Riff inklusive der Klicks.</li>
-      <li><strong>Presets:</strong> 59 Presets inklusive acht Lernpresets der Kategorie „Tutorial“, nach Kategorien filterbar und durchsuchbar. Die Lernpresets stehen in der Kategorie „Tutorial“, gehören zu den acht Lektionen im Tutorial-Knopf oben und starten immer sauber, ohne Entwurf oder Diskette. Die Kategorie „Groove“ bringt je Modus drei Presets mit den Rhythmus-Stimmen — vom leisen Puls bis zum treibenden Vier-auf-dem-Boden. Ganz oben steht je Modus „Init – leerer Anfang“: alles auf Null, eine leere Bahn für den kompletten Neuaufbau. Die farbigen Punkte vor jedem Preset zählen seine Ringe beziehungsweise Layer; im Riff-Modus zählen die genutzten Zellen, plus ein Punkt fürs aktive Ending. Eigene Szenen lassen sich speichern (bleiben in diesem Browser). Der Download-Knopf an jedem Eintrag exportiert genau dieses Preset oder diese Szene als JSON, ohne sie vorher laden zu müssen. Importieren geht in jeden Modus: Eine Orbit-Szene wird in Studie zu Layern und im Riff zu Zellen plus Ending übersetzt, Punkte, Tonfolgen, Stimmen, Pegel, Sends, Tonart und Effekte wandern mit. In den Riff schaltet der Import Parallel ein und die Klicks aus, damit alle Bahnen gleichzeitig spielen; das Tempo wird umgerechnet, weil Orbit und Studie Umläufe zählen (Kreis = 4 Viertel) und Riff Viertel — 24 BPM Orbit werden 96 BPM Riff, umgekehrt durch 4. So lässt sich aus einem Groove ein Song in mehreren Modi aufbauen. Ein <strong>Presetpack</strong> bündelt viele Szenen in einer JSON-Datei zum Tauschen: eigene Szenen, Favoriten oder alle Presets eines Modus beziehungsweise aller Modi, mit Packname, Autor und Beschreibung. Beim Import zeigt eine Vorschau alle Szenen mit Modus zur Auswahl; Übernommenes landet unter „Meine Szenen“, Namenskonflikte bekommen einen Zusatz statt etwas zu überschreiben.</li>
+      <li><strong>Presets:</strong> 59 Presets inklusive acht Lernpresets der Kategorie „Tutorial“, nach Kategorien filterbar und durchsuchbar. Die Lernpresets stehen in der Kategorie „Tutorial“, gehören zu den acht Lektionen im Tutorial-Knopf oben und starten immer sauber, ohne Entwurf oder Diskette. Die Kategorie „Groove“ bringt je Modus drei Presets mit den Rhythmus-Stimmen — vom leisen Puls bis zum treibenden Vier-auf-dem-Boden. Ganz oben steht je Modus „Init – leerer Anfang“: alles auf Null, eine leere Bahn für den kompletten Neuaufbau. Die farbigen Punkte vor jedem Preset zählen seine Ringe beziehungsweise Layer; im Riff-Modus zählen die genutzten Zellen, plus ein Punkt fürs aktive Ending. Eigene Szenen lassen sich speichern (bleiben in diesem Browser). Der Download-Knopf an jedem Eintrag exportiert genau dieses Preset oder diese Szene als JSON, ohne sie vorher laden zu müssen. Importieren geht in jeden Modus: Eine Orbit-Szene wird in Studie zu Layern und im Riff zu Zellen plus Ending übersetzt, Punkte, Tonfolgen, Stimmen, Pegel, Sends, Tonart und Effekte wandern mit. In den Riff schaltet der Import Parallel ein und die Klicks aus, damit alle Bahnen gleichzeitig spielen; das Tempo wird umgerechnet, weil Orbit und Studie Umläufe zählen (Kreis = 4 Viertel) und Riff Viertel — 24 BPM Orbit werden 96 BPM Riff, umgekehrt durch 4. So lässt sich aus einem Groove ein Song in mehreren Modi aufbauen. Ein <strong>Presetpack</strong> bündelt viele Szenen in einer JSON-Datei zum Tauschen: eigene Szenen, Favoriten oder alle Presets eines Modus beziehungsweise aller Modi, mit Packname, Autor und Beschreibung. Beim Import zeigt eine Vorschau alle Szenen mit Modus zur Auswahl; Übernommenes landet unter der Pill „Packs“ in der Presetauswahl — je Pack zusätzlich eine eigene Pill mit dem Packnamen, Suche findet Packname und Autor; unter „Meine Szenen“ stehen nur selbst gespeicherte Szenen, damit nichts doppelt auftaucht. In der Pack-Ansicht lässt sich ein ganzes Pack wieder löschen. Namenskonflikte bekommen einen Zusatz statt etwas zu überschreiben.</li>
       <li><strong>Ansicht:</strong> Die globale Gruppe gilt für Orbit, Studie und Riff zugleich: <strong>Flächen</strong> füllt Layer-Polygone, Riff-Form und Ringflächen dezent in Bahnfarbe, <strong>Puls</strong> lässt gespielte Knoten in allen Modi aufblitzen und pulsieren (in Studie dazu ein expandierender Ring je Umlauf), <strong>Raster</strong> und <strong>Zahlen</strong> sind Lesehilfen mit Hilfslinien und Punktnummern. Eigene Szenen und JSON speichern die Ansicht mit; Presets ohne eigene Ansicht-Werte behalten deine Einstellung. <strong>Gemeinsam/Geteilt</strong> schaltet die Bühne für alle Modi: Geteilt gibt jeder Bahn einen eigenen Bereich im Raster — Ringe in Orbit, Layer in Studie, genutzte Zellen und Ending im Riff mit Takt-Ring als Referenz in jedem Bereich; Punkte lassen sich dort direkt setzen, ziehen und schalten, ein Klick in einen Bereich wählt die Bahn und öffnet ihre Karte; die ausgewählte Bahn trägt einen hellen Rahmen, die spielende ist hell hervorgehoben, pausierende oder gedimmte Bahnen bleiben mit Tag sichtbar. Der <strong>Zeichenmodus</strong> Spuren/Linien steht ebenfalls hier und wirkt nur in Orbit: Spuren sammeln die Bewegung als Zeichnung, Linien verbinden die laufenden Punkte der Ringe; „Zeichnung löschen“ daneben leert die Spuren.</li>
       <li><strong>Zufall und Zufall+:</strong> Zufall würfelt eine spielbare Geometrie und bleibt melodisch, Zufall+ greift weiter — mehr Schichten, ungerade Verhältnisse, eigene Muster, Stimmen und Skalen, Rhythmus-Stimmen inklusive. Beide tragen dasselbe Symbol in der Playbar, Zufall+ mit kleinem Plus.</li>
       <li><strong>MIDI-Export:</strong> Standard-MIDI-Datei für den aktiven Modus, 2 bis 16 Umläufe oder Takte, eine Spur je Ring, Layer oder Zelle. Der Spurname ist der Bahnname, sonst die Rolle. Tempo und Taktart als Meta-Events, Akzente lauter. Rhythmus-Stimmen landen als GM-Schlagzeugnoten auf Kanal 10 (Kick, Snare, HiHat und Co. gleich richtig belegt), die Tom exportiert ihre Tonfolge-Noten auf einem normalen Kanal. Direkt in die DAW ziehen.</li>
@@ -6838,7 +6847,7 @@
   }
 
   /* ================= Bibliothek & eigene Szenen ================= */
-  var libCategory="Alle", libQuery="";
+  var libCategory="Alle", libQuery="", libPackKey="";
   var MY_SCENES_KEY="kreisbahn-szenen-v1";
   var FAV_KEY="kreisbahn-favoriten-v1";
   var STAR_LINE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m12 3.4 2.5 5.1 5.6.8-4.05 3.95.96 5.6L12 16.2 7 18.85l.96-5.6L3.9 9.3l5.6-.8z"/></svg>';
@@ -7021,6 +7030,47 @@
   function storeMyScenes(list){
     try{ localStorage.setItem(MY_SCENES_KEY,JSON.stringify(list)); return true; }
     catch(e){ return false; }
+  }
+  /* Herkunft importierter Pack-Szenen: nur Anzeige und Filter,
+     wandert nicht in Szenen-Exporte. Alte Szenen ohne pack-Feld
+     sind normale eigene Szenen. */
+  function cleanPackOrigin(pack){
+    if(!pack||typeof pack!=="object") return null;
+    var name=String(pack.name||"").replace(/\s+/g," ").trim().slice(0,60);
+    if(!name) return null;
+    return {name:name,
+      author:String(pack.author||"").replace(/\s+/g," ").trim().slice(0,60),
+      description:String(pack.description||"").replace(/\s+/g," ").trim().slice(0,160)};
+  }
+  function packOriginOf(scene){ return scene?cleanPackOrigin(scene.pack):null; }
+  function packKeyOf(pack){
+    var origin=cleanPackOrigin(pack);
+    return origin?origin.name+"\n"+origin.author:"";
+  }
+  function packLabelOf(pack){
+    var origin=cleanPackOrigin(pack);
+    if(!origin) return "";
+    return origin.name+(origin.author?" · "+origin.author:"");
+  }
+  function importedPacks(mode){
+    var seen={},packs=[];
+    loadMyScenes().forEach(function(scene){
+      if(mode&&scene.mode!==mode) return;
+      var origin=packOriginOf(scene);
+      if(!origin) return;
+      var key=packKeyOf(origin);
+      if(seen[key]){ seen[key].count++; return; }
+      var entry={key:key,name:origin.name,author:origin.author,
+        description:origin.description,count:1};
+      seen[key]=entry; packs.push(entry);
+    });
+    packs.sort(function(a,b){ return a.name.localeCompare(b.name,"de"); });
+    return packs;
+  }
+  function withPackOrigin(scene,next){
+    var origin=packOriginOf(scene);
+    if(origin) next.pack=origin;
+    return next;
   }
   /* Entwürfe: ungespeicherte Änderungen je Szene und Preset.
      Der gespeicherte Stand bleibt die Vergleichsbasis. */
@@ -7318,7 +7368,7 @@
         hit=scene;
         var data=scene.data?JSON.parse(JSON.stringify(scene.data)):{};
         data.sceneSub=text;
-        return {id:scene.id,name:scene.name,mode:scene.mode,data:data};
+        return withPackOrigin(scene,{id:scene.id,name:scene.name,mode:scene.mode,data:data});
       }
       return scene;
     });
@@ -7365,7 +7415,7 @@
         if(scene.mode===mode&&scene.id===bind.id){
           found=true;
           data.sceneName=scene.name;
-          return {id:scene.id,name:scene.name,mode:mode,data:data};
+          return withPackOrigin(scene,{id:scene.id,name:scene.name,mode:mode,data:data});
         }
         return scene;
       });
@@ -7519,7 +7569,13 @@
   }
   function packEntriesForScope(scope){
     var entries=[];
-    if(scope==="own"){
+    if(scope&&scope.indexOf("pack:")===0){
+      var wanted=scope.slice(5);
+      loadMyScenes().forEach(function(scene){
+        if(PACK_MODES.indexOf(scene.mode)>=0&&packKeyOf(scene.pack)===wanted)
+          entries.push(packOwnEntry(scene));
+      });
+    }else if(scope==="own"){
       loadMyScenes().forEach(function(scene){
         if(PACK_MODES.indexOf(scene.mode)>=0) entries.push(packOwnEntry(scene));
       });
@@ -7547,6 +7603,12 @@
     return entries;
   }
   function packScopeCount(scope){
+    if(scope&&scope.indexOf("pack:")===0){
+      var wanted=scope.slice(5);
+      return loadMyScenes().filter(function(sc){
+        return PACK_MODES.indexOf(sc.mode)>=0&&packKeyOf(sc.pack)===wanted;
+      }).length;
+    }
     if(scope==="own")
       return loadMyScenes().filter(function(sc){return PACK_MODES.indexOf(sc.mode)>=0;}).length;
     if(scope==="favorites"){
@@ -7587,8 +7649,18 @@
   }
   function exportPresetPack(){
     var scope=$("packScopeSelect").value;
-    var pack=buildPresetPack(scope,$("packNameInput").value,
-      $("packAuthorInput").value,$("packDescInput").value);
+    var name=$("packNameInput").value,author=$("packAuthorInput").value,
+      desc=$("packDescInput").value;
+    if(scope.indexOf("pack:")===0){
+      var origin=importedPacks().filter(function(pk){
+        return pk.key===scope.slice(5); })[0];
+      if(origin){
+        if(!name.trim()) name=origin.name;
+        if(!author.trim()) author=origin.author;
+        if(!desc.trim()) desc=origin.description;
+      }
+    }
+    var pack=buildPresetPack(scope,name,author,desc);
     if(!pack){
       showReadout(scope==="own"
         ? "Noch keine eigenen Szenen für ein Presetpack — erst eine Szene speichern"
@@ -7670,12 +7742,14 @@
       data.sceneSub=entry.description||"";
       data.mode=entry.mode;
       fresh.push({id:"s"+Date.now()+"-"+i+"-"+Math.floor(Math.random()*1e6),
-        name:name,mode:entry.mode,data:data});
+        name:name,mode:entry.mode,data:data,
+        pack:cleanPackOrigin(pack)});
     });
     if(!fresh.length) return {imported:0,names:[]};
     if(!storeMyScenes(fresh.concat(loadMyScenes())))
       throw new Error("Speichern nicht möglich — Browser-Speicher voll");
-    libCategory="Meine Szenen";
+    libCategory="Packs";
+    libPackKey=packKeyOf(pack);
     renderLibrary();
     return {imported:fresh.length,
       names:fresh.map(function(sc){return sc.name;})};
@@ -7719,7 +7793,7 @@
       list.appendChild(label);
     });
     $("packDialogHint").textContent=
-      "Übernommenes landet unter „Meine Szenen“ im jeweiligen Modus. "+
+      "Übernommenes landet unter „Packs“ im jeweiligen Modus. "+
       "Gleiche Namen bekommen einen Zusatz, nichts wird überschrieben."+
       (pack.skipped?" "+pack.skipped+" ungültige "+
         (pack.skipped===1?"Szene wurde":"Szenen wurden")+" übersprungen.":"");
@@ -7750,10 +7824,53 @@
     reader.onerror=function(){ showReadout("Import fehlgeschlagen: Datei nicht lesbar"); };
     reader.readAsText(file);
   }
+  function deleteImportedPack(key){
+    var pack=importedPacks().filter(function(pk){ return pk.key===key; })[0];
+    if(!pack) return;
+    var total=packScopeCount("pack:"+key);
+    if(!window.confirm("Pack „"+pack.name+"“ mit "+total+
+      (total===1?" Szene":" Szenen")+" in allen Modi löschen?")) return;
+    var favs=loadFavorites();
+    var kept=[];
+    loadMyScenes().forEach(function(scene){
+      if(packKeyOf(scene.pack)===key){
+        delete favs[favId(scene.mode,"scene",scene.id)];
+        clearDraft(scene.mode,sceneBindOf(scene));
+      }else kept.push(scene);
+    });
+    storeFavorites(favs);
+    if(!storeMyScenes(kept)){
+      showReadout("Pack nicht gelöscht — Browser-Speicher nicht beschreibbar");
+      return;
+    }
+    if(libPackKey===key) libPackKey="";
+    renderLibrary();
+    showReadout("Pack gelöscht: "+pack.name);
+  }
   function updatePackUI(){
     var hint=$("packDropHint");
     var select=$("packScopeSelect");
     if(!hint||!select) return;
+    var current=select.value;
+    var base=[["own","Eigene Szenen (alle Modi)"],
+      ["favorites","Favoriten (alle Modi)"],
+      ["mode","Alle Presets dieses Modus"],
+      ["all","Alle Presets aller Modi"]];
+    importedPacks().forEach(function(pk){
+      base.push(["pack:"+pk.key,"Pack: "+pk.name]);
+    });
+    var signature=base.map(function(o){ return o[0]; }).join("|");
+    if(select.dataset.signature!==signature){
+      select.dataset.signature=signature;
+      select.innerHTML="";
+      base.forEach(function(o){
+        var opt=document.createElement("option");
+        opt.value=o[0]; opt.textContent=o[1];
+        select.appendChild(opt);
+      });
+      select.value=base.some(function(o){ return o[0]===current; })
+        ? current : "own";
+    }
     var n=packScopeCount(select.value);
     hint.textContent="Pack-Datei hierher ziehen oder importieren. "+
       "Auswahl enthält gerade "+n+(n===1?" Szene":" Szenen")+". "+
@@ -7861,23 +7978,44 @@
     presets.forEach(function(p){ if(cats.indexOf(p.cat)<0) cats.push(p.cat); });
     cats.splice(1,0,"Favoriten");
     cats.push("Meine Szenen");
+    var packsHere=importedPacks(mode);
+    if(packsHere.length) cats.push("Packs");
     if(cats.indexOf(libCategory)<0) libCategory="Alle";
+    if(libCategory!=="Packs") libPackKey="";
+    else if(libPackKey&&!packsHere.some(function(pk){ return pk.key===libPackKey; }))
+      libPackKey="";
     var catRow=$("libCats");
     catRow.innerHTML="";
     cats.forEach(function(cat){
       var b=document.createElement("button");
       b.type="button"; b.className="cat-chip"; b.textContent=cat;
-      b.setAttribute("aria-pressed",cat===libCategory?"true":"false");
-      b.addEventListener("click",function(){ libCategory=cat; renderLibrary(); });
+      b.setAttribute("aria-pressed",
+        cat===libCategory&&!(cat==="Packs"&&libPackKey)?"true":"false");
+      b.addEventListener("click",function(){
+        libCategory=cat; libPackKey=""; renderLibrary();
+      });
+      catRow.appendChild(b);
+    });
+    packsHere.forEach(function(pk){
+      var b=document.createElement("button");
+      b.type="button"; b.className="cat-chip"; b.textContent=pk.name;
+      b.title="Nur Pack „"+pk.name+"“"+(pk.author?" von "+pk.author:"");
+      b.setAttribute("aria-pressed",
+        libCategory==="Packs"&&libPackKey===pk.key?"true":"false");
+      b.addEventListener("click",function(){
+        libCategory="Packs"; libPackKey=pk.key; renderLibrary();
+      });
       catRow.appendChild(b);
     });
     var q=libQuery.trim().toLowerCase();
-    function matches(name,desc){
-      return !q||name.toLowerCase().indexOf(q)>=0||(desc||"").toLowerCase().indexOf(q)>=0;
+    function matches(name,desc,extra){
+      return !q||name.toLowerCase().indexOf(q)>=0||
+        (desc||"").toLowerCase().indexOf(q)>=0||
+        (extra||"").toLowerCase().indexOf(q)>=0;
     }
     presetList.innerHTML="";
     var shown=0;
-    if(libCategory!=="Meine Szenen"){
+    if(libCategory!=="Meine Szenen"&&libCategory!=="Packs"){
       presets.forEach(function(p){
         if(libCategory==="Favoriten"){
           if(!isFavorite(mode,"preset",p.name)) return;
@@ -7912,10 +8050,50 @@
         presetList.appendChild(row);
       });
     }
-    if(libCategory==="Alle"||libCategory==="Meine Szenen"||libCategory==="Favoriten"){
-      loadMyScenes().filter(function(s){return s.mode===mode;}).forEach(function(scene){
+    if(libCategory==="Alle"||libCategory==="Meine Szenen"||
+       libCategory==="Favoriten"||libCategory==="Packs"){
+      var sceneRows=loadMyScenes().filter(function(s){return s.mode===mode;});
+      if(libCategory==="Packs"){
+        sceneRows=sceneRows.filter(function(scene){
+          var origin=packOriginOf(scene);
+          return origin&&(!libPackKey||packKeyOf(origin)===libPackKey);
+        });
+        sceneRows.sort(function(a,b){
+          var pa=packLabelOf(a.pack),pb=packLabelOf(b.pack);
+          return pa.localeCompare(pb,"de")||a.name.localeCompare(b.name,"de");
+        });
+      }
+      var lastPackKey=null;
+      sceneRows.forEach(function(scene){
+        var origin=packOriginOf(scene);
+        /* Pack-Szenen stehen unter „Packs“, nicht doppelt unter
+           „Meine Szenen“. In „Alle“ und „Favoriten“ erscheinen sie
+           mit Pack-Etikett. */
+        if(libCategory==="Meine Szenen"&&origin) return;
         if(libCategory==="Favoriten"&&!isFavorite(mode,"scene",scene.id)) return;
-        if(!matches(scene.name,scene.data&&scene.data.sceneSub)) return;
+        if(!matches(scene.name,scene.data&&scene.data.sceneSub,
+          origin?origin.name+" "+origin.author:"")) return;
+        if(libCategory==="Packs"&&packKeyOf(origin)!==lastPackKey){
+          lastPackKey=packKeyOf(origin);
+          var head=document.createElement("div");
+          head.className="pack-group-head";
+          var totalHere=packsHere.filter(function(pk){
+            return pk.key===lastPackKey; })[0];
+          head.innerHTML='<span class="pack-group-title">'+
+            escapeHTML(origin.name)+'</span>'+
+            '<span class="pack-group-meta">'+
+            escapeHTML(origin.author?"von "+origin.author+" · ":"")+
+            (totalHere?totalHere.count:0)+
+            ((totalHere&&totalHere.count===1)?" Szene":" Szenen")+
+            " in "+APP_MODE_LABEL[mode]+'</span>'+
+            '<button type="button" class="pack-delete">Pack löschen</button>';
+          (function(key){
+            head.querySelector(".pack-delete").addEventListener("click",function(){
+              deleteImportedPack(key);
+            });
+          })(lastPackKey);
+          presetList.appendChild(head);
+        }
         shown++;
         var row=document.createElement("div");
         row.className="preset";
@@ -7926,7 +8104,8 @@
         var sceneDesc=sceneDescOf(scene);
         row.innerHTML='<button type="button" class="preset-load" aria-label="Eigene Szene '+escapeHTML(scene.name)+' laden, '+presetCountLabel(mode,scene.data)+'">'+
           '<span class="dots" aria-hidden="true" title="'+presetCountLabel(mode,scene.data)+'">'+presetDots(mode,scene.data)+'</span>'+
-          '<span class="p-main"><span class="p-cat">Meine Szenen</span>'+
+          '<span class="p-main"><span class="p-cat">'+
+          escapeHTML(origin?packLabelOf(origin):"Meine Szenen")+'</span>'+
           '<span class="p-name">'+escapeHTML(scene.name)+'</span></span>'+
           '<span class="p-meta">'+presetCountLabel(mode,scene.data)+((scene.data&&scene.data.bpm)?'<span class="p-meta-sep"> · </span><br>'+scene.data.bpm+' BPM':"")+'</span></button>'+
           '<button type="button" class="scene-desc" aria-label="Beschreibung von '+escapeHTML(scene.name)+' bearbeiten">'+
@@ -7965,6 +8144,8 @@
       empty.className="lib-empty";
       empty.textContent=libCategory==="Meine Szenen"
         ? "Noch keine eigene Szene in diesem Modus. Namen eingeben und Szene speichern."
+        : libCategory==="Packs"
+        ? "Keine Pack-Szene gefunden. Suche anpassen oder ein Presetpack importieren."
         : libCategory==="Favoriten"
         ? "Noch keine Favoriten. Stern am Preset antippen."
         : "Kein Preset gefunden. Suche oder Kategorie anpassen.";
@@ -12212,7 +12393,7 @@
       var renamed=loadMyScenes().map(function(scene){
         if(scene.mode===state.appMode&&scene.id===current.id){
           updated=true;
-          return {id:scene.id,name:name,mode:scene.mode,data:data};
+          return withPackOrigin(scene,{id:scene.id,name:name,mode:scene.mode,data:data});
         }
         return scene;
       });
@@ -12226,7 +12407,9 @@
       setBaselineFromSaved(state.appMode);
       input.value="";
       showSceneNameHint("");
-      libCategory="Meine Szenen";
+      if(packOriginOf(current)){
+        libCategory="Packs"; libPackKey=packKeyOf(current.pack);
+      }else libCategory="Meine Szenen";
       renderLibrary(); updateSceneUI(); updateDraftUI();
       showReadout(name===current.name?"Szene gespeichert: "+name:"Szene umbenannt: "+name);
       return;
@@ -12394,6 +12577,11 @@
     packEntriesForScope:packEntriesForScope,
     packScopeCount:packScopeCount,
     packFileName:packFileName,
+    importedPacks:importedPacks,
+    packOriginOf:packOriginOf,
+    packKeyOf:packKeyOf,
+    deleteImportedPack:deleteImportedPack,
+    renderLibrary:renderLibrary,
     exportDataForEntry:exportDataForEntry
   };
 
