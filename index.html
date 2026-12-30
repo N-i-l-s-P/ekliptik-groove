@@ -1087,28 +1087,43 @@
   .mixer-status.is-mute{color:var(--danger)}
   .mixer-channel .sm-btn{width:38px;height:32px}
   .mixer-faders{display:flex;gap:2px;justify-content:center;width:100%}
-  .mixer-channel .vfader{width:56px}
-  .mixer-channel .vfader-label{font-size:9px;letter-spacing:.03em}
+  .mixer-channel .vfader{width:72px}
+  .mixer-channel .vfader-label{font-size:9.5px;letter-spacing:.05em}
   /* Hall/Delay: DÄMPFUNG und FEEDBACK brauchen mehr als 56 px,
      sonst laufen die Wörter in Safari ineinander. */
   .effect-channel .vfader{width:76px}
   .effect-channel .vfader-label{letter-spacing:.02em}
-  .mixer-channel .vfader-track{width:46px;height:132px}
-  .mixer-channel .vfader.send-fader{width:46px}
-  .mixer-channel .send-fader .vfader-track{width:36px}
-  .mixer-channel .send-fader .vfader-cap{width:28px}
-  .mixer-channel .send-fader .vfader-value{font-size:11px}
+  .mixer-channel .vfader-track{width:50px;height:120px}
+  /* Sends als Knobs unter den Fadern, wie am Pult in Logic:
+     Reverb und Delay nebeneinander, Zeigerstrich zeigt den Wert
+     im Drehbereich −135 bis +135 Grad. */
+  .send-knobs{display:flex;gap:20px;justify-content:center;width:100%}
+  .knob-control{display:flex;flex-direction:column;align-items:center;gap:4px;width:78px}
+  .knob-label{font-size:9.5px;font-weight:650;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .knob-dial{
+    --knob-angle:-135deg;position:relative;width:56px;height:56px;border-radius:50%;
+    border:1px solid var(--line-strong);cursor:ns-resize;touch-action:pan-x;
+    background:radial-gradient(circle at 35% 30%,var(--cap-1),var(--cap-2) 72%);
+    box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.14);
+    -webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;
+  }
+  .knob-dial:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .knob-pointer{position:absolute;inset:0;transform:rotate(var(--knob-angle));pointer-events:none}
+  .knob-pointer::before{content:"";position:absolute;left:50%;top:5px;width:3px;height:15px;
+    transform:translateX(-50%);border-radius:2px;background:var(--accent)}
+  .knob-value{font-family:var(--mono);font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap}
   /* Pegelanzeige je Kanalzug: schmale Segment-Säule direkt
      neben dem Lautstärke-Fader, Grün/Gelb/Rot, Peak-Hold als
      helle Marke. Skala ca. −48 bis 0 dB. */
-  .vol-meter{display:flex;gap:2px;align-items:flex-start}
+  .vol-meter{display:flex;gap:4px;align-items:flex-start}
   .level-meter{
     display:flex;flex-direction:column;align-items:center;gap:7px;
-    width:18px;flex:0 0 auto;overflow:hidden;
+    width:38px;flex:0 0 auto;overflow:visible;
   }
   .meter-segments{
     display:flex;flex-direction:column-reverse;gap:2px;
-    width:10px;height:150px;padding:3px 2px;border-radius:5px;
+    width:12px;height:138px;padding:3px 2px;border-radius:5px;
     border:1px solid var(--line);background:rgba(0,0,0,.34);
   }
   .meter-seg{flex:1 1 0;border-radius:1.5px;background:rgba(255,255,255,.07)}
@@ -1117,10 +1132,9 @@
   .meter-seg.zone-red.lit{background:#e86a5a;box-shadow:0 0 6px rgba(232,106,90,.7)}
   .meter-seg.peak{outline:1px solid rgba(255,255,255,.75);outline-offset:-1px}
   .meter-value{
-    font-family:var(--mono);font-size:9px;font-weight:600;
-    color:var(--faint);white-space:nowrap;min-height:13px;
-    width:100%;max-width:18px;overflow:hidden;text-align:center;
-    letter-spacing:-.03em;
+    font-family:var(--mono);font-size:10.5px;font-weight:600;
+    color:var(--faint);white-space:nowrap;min-height:14px;
+    width:100%;overflow:visible;text-align:center;
   }
   .mixer-channel.silent .level-meter{opacity:.48}
   /* Master-Out am Ende des Pults, nach Hall und Delay,
@@ -1175,7 +1189,8 @@
   }
   .effect-note{color:var(--faint);font-size:11.5px;line-height:1.45;text-align:center;margin:0}
   .mixer-channel.silent .mixer-head,
-  .mixer-channel.silent .mixer-faders{opacity:.48}
+  .mixer-channel.silent .mixer-faders,
+  .mixer-channel.silent .send-knobs{opacity:.48}
   /* Edit-Sprung unten im Kanalzug: zur Detailkarte der Bahn.
      Klick- und Effekt-Karten bekommen einen gleich hohen
      Platzhalter, damit alle Kanalzüge gleich hoch bleiben. */
@@ -1225,24 +1240,21 @@
     .tempo-layout .orbit-mixer{justify-self:center}
     .tempo-main .sound-grid{grid-template-columns:1fr 1fr}
     .mixer-channel{flex-basis:230px;padding:11px 5px 12px}
-    .meter-segments{height:146px}
-    .level-meter{width:16px}
-    .meter-value{max-width:16px;font-size:8.5px}
+    .meter-segments{height:134px}
+    .level-meter{width:36px}
+    .meter-value{font-size:10px}
     .mixer-channel.effect-channel{flex-basis:238px}
     .mixer-channel.master-channel{flex-basis:238px}
-    .mixer-channel .vfader{width:52px}
-    .mixer-channel .vfader-track{width:44px;height:128px}
-    .mixer-channel .vfader.send-fader{width:44px}
-    .mixer-channel .send-fader .vfader-track{width:34px}
+    .mixer-channel .vfader{width:64px}
+    .mixer-channel .vfader-track{width:46px;height:116px}
+    .knob-control{width:72px}
+    .knob-dial{width:54px;height:54px}
     .mixer-name{font-size:12.5px}
   }
   /* Nur Safari: Kanalzug-Labels laufen dort ineinander, Chrome bleibt unverändert. */
   @supports (hanging-punctuation: first) {
     @media (min-width:681px) {
-      .mixer-channel:not(.effect-channel):not(.master-channel){flex-basis:272px}
-      .mixer-channel:not(.effect-channel) .vfader{width:62px}
-      .mixer-channel:not(.effect-channel) .vfader.send-fader{width:52px}
-      .mixer-channel:not(.effect-channel) .vfader-label{letter-spacing:0}
+      .mixer-channel:not(.effect-channel) .vfader-label{letter-spacing:.02em}
     }
   }
 
@@ -1341,6 +1353,42 @@
     background:var(--field-bg);padding:8px 12px;font-size:14px;color:var(--text);
   }
   .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  /* Presetpack: Austausch ganzer Sammlungen als eine JSON-Datei */
+  .pack-box{margin-top:14px;border:1px solid var(--line);border-radius:14px;
+    padding:12px;background:rgba(255,255,255,.015)}
+  .pack-box.pack-drag{border-color:var(--accent);
+    background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  .pack-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+  .pack-head strong{font-size:14px}
+  .pack-head span{color:var(--faint);font-size:12px}
+  .pack-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .pack-fields .pack-wide{grid-column:1/-1}
+  .pack-fields input,.pack-fields select{width:100%;min-width:0;min-height:40px;
+    border-radius:10px;border:1px solid var(--line-strong);
+    background:var(--field-bg);padding:8px 12px;font-size:14px;color:var(--text)}
+  .pack-fields input::placeholder{color:var(--faint)}
+  .pack-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .pack-actions .btn{min-height:40px}
+  .pack-drop{color:var(--faint);font-size:12px;line-height:1.5;margin:8px 0 0}
+  .pack-list{display:grid;gap:6px;max-height:min(46vh,420px);overflow-y:auto;
+    margin:12px 0;padding-right:2px}
+  .pack-item{display:flex;align-items:center;gap:10px;min-height:44px;
+    border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+  .pack-item input{width:20px;height:20px;flex:0 0 auto;accent-color:var(--accent)}
+  .pack-item-main{flex:1;min-width:0}
+  .pack-item-name{display:block;font-weight:650;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .pack-item-meta{display:block;color:var(--muted);font-size:12.5px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pack-mode{flex:0 0 auto;font-size:11px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--accent)}
+  .pack-dialog-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .pack-dialog-actions .btn{min-height:44px;flex:1}
+  @media (max-width:680px){
+    .pack-fields{grid-template-columns:1fr}
+    .pack-actions .btn{flex:1 1 100%;min-height:44px}
+    .pack-fields input,.pack-fields select{min-height:44px}
+  }
   .export-grid{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end;margin-bottom:14px}
   .export-grid .btn{min-height:40px}
 
@@ -1933,7 +1981,27 @@
           <button class="btn small" id="jsonImportBtn" type="button">JSON importieren</button>
           <input type="file" id="jsonImportFile" accept=".json,application/json" class="hidden" aria-label="Szenen-JSON-Datei wählen" />
         </div>
-        <p class="hint-line">Eigene Szenen stehen unter „Meine Szenen“ und bleiben in diesem Browser gespeichert. Änderungen merkt sich die App als Entwurf; die pulsierende Diskette speichert. Bei einem Preset legt sie die Änderung als eigene Szene ab und stellt das Original wieder her. Verwerfen stellt den gespeicherten Stand wieder her. Lernpresets der Kategorie „Tutorial“ sind schreibgeschützt und starten immer sauber; einen Übungsstand speicherst du als eigene Szene. Der Stern merkt ein Preset oder eine Szene als Favorit. Der Download-Knopf an jedem Eintrag exportiert den aktuellen Stand als JSON; importieren geht auch in einen anderen Modus, die Bahnen werden übersetzt. Die farbigen Punkte vor jedem Preset zeigen Anzahl und Farben seiner Ringe, Layer oder Zellen.</p>
+        <div class="pack-box" id="packBox">
+          <div class="pack-head"><strong>Presetpack</strong><span>Ganze Sammlung als eine Datei tauschen</span></div>
+          <div class="pack-fields">
+            <input id="packNameInput" type="text" maxlength="60" placeholder="Packname, zum Beispiel „Meine Grooves“" aria-label="Name des Presetpacks" />
+            <input id="packAuthorInput" type="text" maxlength="60" placeholder="Autor (optional)" aria-label="Autor des Presetpacks, optional" />
+            <input class="pack-wide" id="packDescInput" type="text" maxlength="160" placeholder="Beschreibung (optional)" aria-label="Beschreibung des Presetpacks, optional" />
+            <select class="pack-wide" id="packScopeSelect" aria-label="Was ins Presetpack kommt">
+              <option value="own" selected>Eigene Szenen (alle Modi)</option>
+              <option value="favorites">Favoriten (alle Modi)</option>
+              <option value="mode">Alle Presets dieses Modus</option>
+              <option value="all">Alle Presets aller Modi</option>
+            </select>
+          </div>
+          <div class="pack-actions">
+            <button class="btn small" id="packExportBtn" type="button">Presetpack exportieren</button>
+            <button class="btn small" id="packImportBtn" type="button">Presetpack importieren</button>
+            <input type="file" id="packImportFile" accept=".json,application/json" class="hidden" aria-label="Presetpack-Datei wählen" />
+          </div>
+          <p class="pack-drop" id="packDropHint">Pack-Datei hierher ziehen oder importieren. Vor dem Import siehst du eine Vorschau und wählst aus, was übernommen wird.</p>
+        </div>
+        <p class="hint-line">Eigene Szenen stehen unter „Meine Szenen“ und bleiben in diesem Browser gespeichert. Änderungen merkt sich die App als Entwurf; die pulsierende Diskette speichert. Bei einem Preset legt sie die Änderung als eigene Szene ab und stellt das Original wieder her. Verwerfen stellt den gespeicherten Stand wieder her. Lernpresets der Kategorie „Tutorial“ sind schreibgeschützt und starten immer sauber; einen Übungsstand speicherst du als eigene Szene. Der Stern merkt ein Preset oder eine Szene als Favorit. Der Download-Knopf an jedem Eintrag exportiert den aktuellen Stand als JSON; importieren geht auch in einen anderen Modus, die Bahnen werden übersetzt. Die farbigen Punkte vor jedem Preset zeigen Anzahl und Farben seiner Ringe, Layer oder Zellen. Als Presetpack lässt sich eine ganze Sammlung — eigene Szenen, Favoriten oder Presets — als eine Datei exportieren und bei anderen wieder importieren; die Vorschau zeigt vorher, was drin ist.</p>
         </div>
       </section>
 
@@ -2084,6 +2152,23 @@
   </div>
 </dialog>
 
+<dialog class="info" id="packDialog" aria-labelledby="packTitle">
+  <div class="info-body">
+    <h2 id="packTitle">Presetpack importieren</h2>
+    <p id="packDialogMeta"></p>
+    <div class="pack-list" id="packDialogList"></div>
+    <p class="hint-line" id="packDialogHint"></p>
+    <div class="pack-dialog-actions">
+      <button class="btn" id="packSelectAllBtn" type="button">Alle auswählen</button>
+      <button class="btn" id="packSelectNoneBtn" type="button">Keine</button>
+    </div>
+  </div>
+  <div class="info-foot" style="gap:8px">
+    <button class="btn" id="packCancelBtn" type="button">Abbrechen</button>
+    <button class="btn primary" id="packConfirmBtn" type="button">Importieren</button>
+  </div>
+</dialog>
+
 <dialog class="info" id="infoDialog" aria-labelledby="infoTitle">
   <div class="info-body">
     <h2 id="infoTitle">So funktioniert Ekliptik Groove</h2>
@@ -2091,13 +2176,13 @@
     <p><strong>Bahn-Namen.</strong> Jede Bahn lässt sich im Kartenkopf benennen, zum Beispiel Kick, Bass oder Fläche. Der Name ist nur Anzeige; Ring 1, Layer 2, Zelle A und Ending bleiben die feste Rolle. Der Name steht in jeder JSON — am Listeneintrag und beim Szenenexport — wandert beim Modus-Import mit und steht auch in der MIDI-Spur.</p>
     <p><strong>Entwürfe.</strong> Änderungen an einer Szene oder einem Preset merkt sich die App als Entwurf, auch über Szenenwechsel, Moduswechsel und Neuladen. Die pulsierende Diskette speichert. Bei einem Factory-Preset legt sie die Änderung als eigene Szene ab und stellt das Original wieder her. Verwerfen stellt den gespeicherten Stand wieder her. Lernpresets sind schreibgeschützt: Änderungen gelten nur für die Sitzung und sie starten immer sauber. Einen Übungsstand speicherst du als eigene Szene.</p>
     <p><strong>Punkte in allen Modi.</strong> Jede Bahn — Ring, Layer, Zelle und Ending — trägt eigene Punkte mit Position, Aktiv-Flag, Akzent und Tonstufe. Auf eine freie Stelle der Bahn klicken setzt einen Punkt, Ziehen verschiebt ihn im 48er-Raster mit Positionsanzeige als Bruch, Antippen schaltet aktiv/stumm, Umschalt-Klick setzt oder entfernt den Akzent, Alt-Klick oder langes Drücken löscht ihn — bis zur leeren Bahn. Die Zahl in der Karte ist die eingestellte Basis-Punktzahl; Punkte in der Geometrie zu setzen oder zu löschen ändert sie nicht. „Punkte zurücksetzen“ (runder Pfeil) stellt genau diese Basis-Punkte gleichmäßig verteilt wieder her — Tonfolge, Schaltungen und Akzente bleiben erhalten, während der Wiedergabe greift es sauber ab dem nächsten Umlauf beziehungsweise Takt.</p>
-    <p><strong>Orbit.</strong> Jeder Ring ist eine Bahn; ein laufender Punkt umkreist alle Ringe in derselben Zeit und löst beim Passieren jedes aktiven Punkts einen Ton aus. Die Detailkarten sprechen dieselbe Sprache: links Punkte beziehungsweise Pattern und Form (Symbole), daneben Stimme, Oktave und Tonfolge. In der Ringkarte zeigt eine Punktzeile alle Punkte in Phasenreihenfolge, das Lauflicht markiert während der Wiedergabe den gerade passierten Punkt; Antippen schaltet aktiv/stumm, Umschalt-Klick oder langes Drücken den Akzent. Volume, Decay sowie Reverb- und Delay-Sends aller Bahnen stehen im globalen Mixer (vertikale Fader: ziehen oder Pfeiltasten, Doppelklick setzt den Standard). Die Farbe steckt im Punkt im Kartenkopf — ein Klick öffnet die kleine Palette. Mit dem Schalter „Eigene Skala“ bekommt eine Bahn eigenen Grundton und eigene Skala, sonst erbt sie die globale Tonart aus der Tonart-Gruppe, der Master-Out steht als eigener Kanalzug am Ende des Mixers — der Tempo-Slider selbst wohnt in der Playbar.</p>
+    <p><strong>Orbit.</strong> Jeder Ring ist eine Bahn; ein laufender Punkt umkreist alle Ringe in derselben Zeit und löst beim Passieren jedes aktiven Punkts einen Ton aus. Die Detailkarten sprechen dieselbe Sprache: links Punkte beziehungsweise Pattern und Form (Symbole), daneben Stimme, Oktave und Tonfolge. In der Ringkarte zeigt eine Punktzeile alle Punkte in Phasenreihenfolge, das Lauflicht markiert während der Wiedergabe den gerade passierten Punkt; Antippen schaltet aktiv/stumm, Umschalt-Klick oder langes Drücken den Akzent. Volume und Decay stehen als vertikale Fader im globalen Mixer, Reverb- und Delay-Sends als Knobs darunter (vertikal ziehen, Umschalt für fein, Pfeiltasten, Doppelklick setzt den Standard). Die Farbe steckt im Punkt im Kartenkopf — ein Klick öffnet die kleine Palette. Mit dem Schalter „Eigene Skala“ bekommt eine Bahn eigenen Grundton und eigene Skala, sonst erbt sie die globale Tonart aus der Tonart-Gruppe, der Master-Out steht als eigener Kanalzug am Ende des Mixers — der Tempo-Slider selbst wohnt in der Playbar.</p>
     <p><strong>Solo und Stumm.</strong> Jede Karte trägt im Kopf zwei Schalter wie am Mischpult: <strong>S</strong> für Solo und <strong>M</strong> für Stumm, auch eingeklappt erreichbar; im Mixer stehen dieselben Schalter an jedem Kanalzug und bleiben mit den Kartenköpfen synchron. Ist mindestens ein Solo aktiv, spielen nur die Solo-Bahnen — mehrere Solos gleichzeitig sind möglich, und Stumm schlägt Solo: Eine stumme Solo-Bahn bleibt still. Alle Solos aus heißt normaler Betrieb. Nicht hörbare Bahnen sind in der Geometrie gedimmt, bleiben aber editierbar; Abschnitte in der Studie und die Zellen-Kette im Riff gelten weiter und filtern zusätzlich. Der MIDI-Export enthält nur hörbare Bahnen, eigene Szenen und JSON speichern den Solo-Zustand mit — Presets, Init und Zufall laden ohne Solo.</p>
     <p><strong>Studie.</strong> Bis zu sechs Layer als Polygone auf einem gemeinsamen Umlauf, jeder mit eigener Bahn und eigenen Punkten; bei überlappenden Bahnen gilt die nächstgelegene, der aktive Layer ist hervorgehoben. In der Layerkarte stehen links Punktzahl, Pattern-Zeile und Werkzeuge (Rotieren, Invertieren, Umkehren, Leeren, Euklidisch verteilen, Zufalls-Pattern), daneben Stimme, Oktave, eigene Skala und Tonfolge; Volume, Decay und Effekt-Sends stehen im Mixer. Pattern-Zeile, Tonfolge-Chips und Werkzeuge arbeiten auf denselben Punkten in Phasenreihenfolge; das Lauflicht in der Pattern-Zeile markiert während der Wiedergabe den gerade gespielten Punkt, pausierende Layer bleiben gedimmt. Die Polygon-Flächen sind dezent in Bahnfarbe gefüllt; Flächen, Puls, Raster, Zahlen und Gemeinsam/Geteilt stehen global in der Ansicht-Gruppe und gelten in allen drei Modi. <strong>Abschnitte</strong> bestimmen, welche Layer in welchem Takt spielen; „Aufbau erzeugen“ baut eine Steigerung über vier Abschnitte. Layer, die im aktuellen Abschnitt pausieren, bleiben gedimmt sichtbar.</p>
-    <p><strong>Riff.</strong> Alle drei <strong>Zellen</strong> A, B und C liegen als konzentrische Kreise in der Bühne — A außen, C innen —, das <strong>Ending</strong> als innerster Kreis, wenn es an ist, und außen der Takt-Ring als feste Referenz. Jede Zelle hat ihr eigenes Punktmuster und spielt einen Takt, die <strong>Kette</strong> (z. B. A A B C) bestimmt die Reihenfolge. Die spielende Zelle ist hell hervorgehoben und steht als Buchstabe in der Mitte, die anderen Zellen bleiben dezent sichtbar; die ausgewählte Bahn trägt einen hellen Rand — auch wenn gerade eine andere spielt. In Pause steht die ausgewählte Zelle in der Mitte. Das Ending hat eigene Punkte, spielt im letzten Takt der Kette über dem Riff und ist nur dann hell. In der Gruppe <strong>Zellen-Kette</strong> steht es als eigener Chip hinter den Ketten-Chips, zum Beispiel A A B C + Ending: Er leuchtet im letzten Takt, im Parallelmodus durchgehend, Antippen schaltet das Ending an oder aus und Edit daneben springt zu seiner Karte in der Gruppe Zellen, wo Stimme, Tonfolge und Muster bearbeitet werden. Antippen einer Bahn wählt sie, Punkte aller vier Bahnen lassen sich direkt setzen, ziehen und schalten; ein Klick in einen Bereich der geteilten Ansicht öffnet zusätzlich ihre Karte. Die Gruppe <strong>Takt</strong> bündelt Taktart, Subdivision (an/aus, 8tel oder 16tel), Takt-Klick, Basis-Punkte für alle Zellen, Parallel, Morph, Riff stumm und die Akzent-Stimme, die für Akzente aller Zellen gilt. In der Gruppe <strong>Zellen</strong> haben Zelle A, B, C und das Ending je eine eigene Karte wie Ringe und Layer: Name und Rolle, Kurzangabe, S/M und Pegel im Kopf, einzeln auf- und zuklappbar, darin Punktzahl, Pattern mit Lauflicht auf dem gerade gespielten Punkt (nicht spielende Zellen und Ending außerhalb des letzten Takts gedimmt), Werkzeuge, Form und Farbe, Stimme, Oktave, eigene Skala und Tonfolge; Ending an/aus steht in seiner Karte und am Ending-Chip in der Zellen-Kette, beide bleiben synchron. Karten-Klick wählt die Bahn. Mix-Fader stehen im globalen <strong>Mixer</strong>, als Kanalzüge für Zelle A, B und C, das Ending sowie Takt- und Subdivision-Klick, je mit S/M, vertikalen Fadern für Volume und Decay sowie Reverb- und Delay-Sends; die Meter-Stimme im Takt-Klick-Kanalzug färbt beide Klick-Kanäle, der Edit-Knopf des Sub-Klicks springt zur Gruppe „Takt“. Solo auf einer Zelle oder dem Ending macht die Klicks still; Solo auf einem Klick-Kanal lässt nur die Solo-Kanäle spielen. Der äußere Takt-Ring (3/4, 4/4, 5/4, 7/8, 6/8, 2/4, 8tel- oder 16tel-Subdivision) ist die feste Referenz; die Subdivision lässt sich an- und ausschalten und entspricht dem Sub-Klick im Mixer. <strong>Parallel</strong> (Schalter in „Takt“) lässt Zellen A, B, C und Ending gleichzeitig jeden Takt spielen wie Ringe oder Layer, alle hell, in der Mitte steht ∥; Kette, Ending-nur-letzter-Takt und Morph pausieren dann. <strong>Morph</strong> rotiert alle Zellenmuster nach jeder Phrase einen Punktabstand weiter. Die <strong>Tempo-Modulation</strong> macht aus einer Gruppierung (z. B. 3 Sechzehntel) die neue Viertel — Übernehmen wechselt sofort am Taktanfang, Andeuten spielt die Gruppierung vorher als Akzente, Überlappen lässt sie ins neue Tempo hineinlaufen.</p>
+    <p><strong>Riff.</strong> Alle drei <strong>Zellen</strong> A, B und C liegen als konzentrische Kreise in der Bühne — A außen, C innen —, das <strong>Ending</strong> als innerster Kreis, wenn es an ist, und außen der Takt-Ring als feste Referenz. Jede Zelle hat ihr eigenes Punktmuster und spielt einen Takt, die <strong>Kette</strong> (z. B. A A B C) bestimmt die Reihenfolge. Die spielende Zelle ist hell hervorgehoben und steht als Buchstabe in der Mitte, die anderen Zellen bleiben dezent sichtbar; die ausgewählte Bahn trägt einen hellen Rand — auch wenn gerade eine andere spielt. In Pause steht die ausgewählte Zelle in der Mitte. Das Ending hat eigene Punkte, spielt im letzten Takt der Kette über dem Riff und ist nur dann hell. In der Gruppe <strong>Zellen-Kette</strong> steht es als eigener Chip hinter den Ketten-Chips, zum Beispiel A A B C + Ending: Er leuchtet im letzten Takt, im Parallelmodus durchgehend, Antippen schaltet das Ending an oder aus und Edit daneben springt zu seiner Karte in der Gruppe Zellen, wo Stimme, Tonfolge und Muster bearbeitet werden. Antippen einer Bahn wählt sie, Punkte aller vier Bahnen lassen sich direkt setzen, ziehen und schalten; ein Klick in einen Bereich der geteilten Ansicht öffnet zusätzlich ihre Karte. Die Gruppe <strong>Takt</strong> bündelt Taktart, Subdivision (an/aus, 8tel oder 16tel), Takt-Klick, Basis-Punkte für alle Zellen, Parallel, Morph, Riff stumm und die Akzent-Stimme, die für Akzente aller Zellen gilt. In der Gruppe <strong>Zellen</strong> haben Zelle A, B, C und das Ending je eine eigene Karte wie Ringe und Layer: Name und Rolle, Kurzangabe, S/M und Pegel im Kopf, einzeln auf- und zuklappbar, darin Punktzahl, Pattern mit Lauflicht auf dem gerade gespielten Punkt (nicht spielende Zellen und Ending außerhalb des letzten Takts gedimmt), Werkzeuge, Form und Farbe, Stimme, Oktave, eigene Skala und Tonfolge; Ending an/aus steht in seiner Karte und am Ending-Chip in der Zellen-Kette, beide bleiben synchron. Karten-Klick wählt die Bahn. Mix-Fader stehen im globalen <strong>Mixer</strong>, als Kanalzüge für Zelle A, B und C, das Ending sowie Takt- und Subdivision-Klick, je mit S/M, vertikalen Fadern für Volume und Decay sowie Reverb- und Delay-Send-Knobs darunter; die Meter-Stimme im Takt-Klick-Kanalzug färbt beide Klick-Kanäle, der Edit-Knopf des Sub-Klicks springt zur Gruppe „Takt“. Solo auf einer Zelle oder dem Ending macht die Klicks still; Solo auf einem Klick-Kanal lässt nur die Solo-Kanäle spielen. Der äußere Takt-Ring (3/4, 4/4, 5/4, 7/8, 6/8, 2/4, 8tel- oder 16tel-Subdivision) ist die feste Referenz; die Subdivision lässt sich an- und ausschalten und entspricht dem Sub-Klick im Mixer. <strong>Parallel</strong> (Schalter in „Takt“) lässt Zellen A, B, C und Ending gleichzeitig jeden Takt spielen wie Ringe oder Layer, alle hell, in der Mitte steht ∥; Kette, Ending-nur-letzter-Takt und Morph pausieren dann. <strong>Morph</strong> rotiert alle Zellenmuster nach jeder Phrase einen Punktabstand weiter. Die <strong>Tempo-Modulation</strong> macht aus einer Gruppierung (z. B. 3 Sechzehntel) die neue Viertel — Übernehmen wechselt sofort am Taktanfang, Andeuten spielt die Gruppierung vorher als Akzente, Überlappen lässt sie ins neue Tempo hineinlaufen.</p>
     <ul>
-      <li><strong>Klang:</strong> Grundton und Skala gelten global für alle Modi (Dur, Moll, Dorisch, Pentatoniken, „Alle Töne“ für jeden Halbton); jede Bahn kann mit „Eigene Skala“ davon abweichen und zeigt ihre Tonart dann in der Karte; Presets, Init und Zufall laden als Erbe der globalen Tonart — einzige Ausnahme ist der Glas-Ring im Groove-Preset „Leiser Puls“, der eine eigene Skala mitbringt. Je Ring, Layer, Zelle und Ending: Stimme, Oktave und Tonfolge als Chips — Klick höher, Alt-/Rechtsklick tiefer, „Umkehren“ spiegelt die Reihe. Aufwärts, Abwärts und Pendeln ordnen eine eigene Tonfolge nur neu, ohne ihre Töne zu ersetzen; nur die unveränderte Standardleiter wird als Leiter der gewählten Richtung erzeugt. Die Stimmenauswahl hat zwei Gruppen: <strong>Melodisch</strong> (Glas, Holz, Metall, Tief, Pluck Warm, Pluck Bright, Pad, Deep Bass) und <strong>Rhythmisch</strong> (Kick, Snare, Clap, HiHat geschlossen, HiHat offen, Shaker, Rim, Tom) — auch für Akzent- und Meter-Stimme. Die Plucks klingen wie gezupfte Saiten, warm wie Nylon, bright wie Stahl; das Pad legt eine weiche Fläche darunter, der Deep Bass das Fundament. Bei einer Rhythmus-Stimme pausieren Tonfolge, Oktave und eigene Skala sichtbar gedimmt, bleiben aber erhalten; zurück auf eine melodische Stimme stellt alles wieder her. Nur die Tom folgt der Tonhöhe, ihre Tonfolge bleibt aktiv. Akzente schlagen bei Rhythmus-Stimmen lauter und heller, die geschlossene HiHat akzentuiert offener, und der Decay-Fader steuert die Schlaglänge. So wird ein Ring zur Kick, einer zur HiHat, einer spielt melodisch darüber. Der Mixer regelt Volume, Decay und Effekt-Sends aller Kanäle des aktiven Modus, im Riff inklusive der Klicks.</li>
-      <li><strong>Presets:</strong> 59 Presets inklusive acht Lernpresets der Kategorie „Tutorial“, nach Kategorien filterbar und durchsuchbar. Die Lernpresets stehen in der Kategorie „Tutorial“, gehören zu den acht Lektionen im Tutorial-Knopf oben und starten immer sauber, ohne Entwurf oder Diskette. Die Kategorie „Groove“ bringt je Modus drei Presets mit den Rhythmus-Stimmen — vom leisen Puls bis zum treibenden Vier-auf-dem-Boden. Ganz oben steht je Modus „Init – leerer Anfang“: alles auf Null, eine leere Bahn für den kompletten Neuaufbau. Die farbigen Punkte vor jedem Preset zählen seine Ringe beziehungsweise Layer; im Riff-Modus zählen die genutzten Zellen, plus ein Punkt fürs aktive Ending. Eigene Szenen lassen sich speichern (bleiben in diesem Browser). Der Download-Knopf an jedem Eintrag exportiert genau dieses Preset oder diese Szene als JSON, ohne sie vorher laden zu müssen. Importieren geht in jeden Modus: Eine Orbit-Szene wird in Studie zu Layern und im Riff zu Zellen plus Ending übersetzt, Punkte, Tonfolgen, Stimmen, Pegel, Sends, Tonart und Effekte wandern mit. In den Riff schaltet der Import Parallel ein und die Klicks aus, damit alle Bahnen gleichzeitig spielen; das Tempo wird umgerechnet, weil Orbit und Studie Umläufe zählen (Kreis = 4 Viertel) und Riff Viertel — 24 BPM Orbit werden 96 BPM Riff, umgekehrt durch 4. So lässt sich aus einem Groove ein Song in mehreren Modi aufbauen.</li>
+      <li><strong>Klang:</strong> Grundton und Skala gelten global für alle Modi (Dur, Moll, Dorisch, Pentatoniken, „Alle Töne“ für jeden Halbton); jede Bahn kann mit „Eigene Skala“ davon abweichen und zeigt ihre Tonart dann in der Karte; Presets, Init und Zufall laden als Erbe der globalen Tonart — einzige Ausnahme ist der Glas-Ring im Groove-Preset „Leiser Puls“, der eine eigene Skala mitbringt. Je Ring, Layer, Zelle und Ending: Stimme, Oktave und Tonfolge als Chips — Klick höher, Alt-/Rechtsklick tiefer, „Umkehren“ spiegelt die Reihe. Aufwärts, Abwärts und Pendeln ordnen eine eigene Tonfolge nur neu, ohne ihre Töne zu ersetzen; nur die unveränderte Standardleiter wird als Leiter der gewählten Richtung erzeugt. Die Stimmenauswahl hat zwei Gruppen: <strong>Melodisch</strong> (Glas, Holz, Metall, Tief, Marimba, E-Piano, Pizzicato, Pluck Warm, Pluck Bright, Pad, Deep Bass) und <strong>Rhythmisch</strong> (Kick, Snare, Clap, HiHat geschlossen, HiHat offen, Shaker, Rim, Tom, Conga) — auch für Akzent- und Meter-Stimme. Die Plucks klingen wie gezupfte Saiten, warm wie Nylon, bright wie Stahl; die Marimba ist warm und perkussiv zwischen Holz und Glas, das E-Piano trägt weich wie eine Harmonie-Fläche ohne Klicks, das Pizzicato federt kurz wie gezupfte Streicher. Das Pad legt eine weiche Fläche darunter, der Deep Bass das Fundament. Bei einer Rhythmus-Stimme pausieren Tonfolge, Oktave und eigene Skala sichtbar gedimmt, bleiben aber erhalten; zurück auf eine melodische Stimme stellt alles wieder her. Nur Tom und Conga folgen der Tonhöhe, ihre Tonfolge bleibt aktiv — die Conga weicher und runder als die Tom. Akzente schlagen bei Rhythmus-Stimmen lauter und heller, die geschlossene HiHat akzentuiert offener, und der Decay-Fader steuert die Schlaglänge. So wird ein Ring zur Kick, einer zur HiHat, einer spielt melodisch darüber. Der Mixer regelt Volume, Decay und Effekt-Sends aller Kanäle des aktiven Modus, im Riff inklusive der Klicks.</li>
+      <li><strong>Presets:</strong> 59 Presets inklusive acht Lernpresets der Kategorie „Tutorial“, nach Kategorien filterbar und durchsuchbar. Die Lernpresets stehen in der Kategorie „Tutorial“, gehören zu den acht Lektionen im Tutorial-Knopf oben und starten immer sauber, ohne Entwurf oder Diskette. Die Kategorie „Groove“ bringt je Modus drei Presets mit den Rhythmus-Stimmen — vom leisen Puls bis zum treibenden Vier-auf-dem-Boden. Ganz oben steht je Modus „Init – leerer Anfang“: alles auf Null, eine leere Bahn für den kompletten Neuaufbau. Die farbigen Punkte vor jedem Preset zählen seine Ringe beziehungsweise Layer; im Riff-Modus zählen die genutzten Zellen, plus ein Punkt fürs aktive Ending. Eigene Szenen lassen sich speichern (bleiben in diesem Browser). Der Download-Knopf an jedem Eintrag exportiert genau dieses Preset oder diese Szene als JSON, ohne sie vorher laden zu müssen. Importieren geht in jeden Modus: Eine Orbit-Szene wird in Studie zu Layern und im Riff zu Zellen plus Ending übersetzt, Punkte, Tonfolgen, Stimmen, Pegel, Sends, Tonart und Effekte wandern mit. In den Riff schaltet der Import Parallel ein und die Klicks aus, damit alle Bahnen gleichzeitig spielen; das Tempo wird umgerechnet, weil Orbit und Studie Umläufe zählen (Kreis = 4 Viertel) und Riff Viertel — 24 BPM Orbit werden 96 BPM Riff, umgekehrt durch 4. So lässt sich aus einem Groove ein Song in mehreren Modi aufbauen. Ein <strong>Presetpack</strong> bündelt viele Szenen in einer JSON-Datei zum Tauschen: eigene Szenen, Favoriten oder alle Presets eines Modus beziehungsweise aller Modi, mit Packname, Autor und Beschreibung. Beim Import zeigt eine Vorschau alle Szenen mit Modus zur Auswahl; Übernommenes landet unter „Meine Szenen“, Namenskonflikte bekommen einen Zusatz statt etwas zu überschreiben.</li>
       <li><strong>Ansicht:</strong> Die globale Gruppe gilt für Orbit, Studie und Riff zugleich: <strong>Flächen</strong> füllt Layer-Polygone, Riff-Form und Ringflächen dezent in Bahnfarbe, <strong>Puls</strong> lässt gespielte Knoten in allen Modi aufblitzen und pulsieren (in Studie dazu ein expandierender Ring je Umlauf), <strong>Raster</strong> und <strong>Zahlen</strong> sind Lesehilfen mit Hilfslinien und Punktnummern. Eigene Szenen und JSON speichern die Ansicht mit; Presets ohne eigene Ansicht-Werte behalten deine Einstellung. <strong>Gemeinsam/Geteilt</strong> schaltet die Bühne für alle Modi: Geteilt gibt jeder Bahn einen eigenen Bereich im Raster — Ringe in Orbit, Layer in Studie, genutzte Zellen und Ending im Riff mit Takt-Ring als Referenz in jedem Bereich; Punkte lassen sich dort direkt setzen, ziehen und schalten, ein Klick in einen Bereich wählt die Bahn und öffnet ihre Karte; die ausgewählte Bahn trägt einen hellen Rahmen, die spielende ist hell hervorgehoben, pausierende oder gedimmte Bahnen bleiben mit Tag sichtbar. Der <strong>Zeichenmodus</strong> Spuren/Linien steht ebenfalls hier und wirkt nur in Orbit: Spuren sammeln die Bewegung als Zeichnung, Linien verbinden die laufenden Punkte der Ringe; „Zeichnung löschen“ daneben leert die Spuren.</li>
       <li><strong>Zufall und Zufall+:</strong> Zufall würfelt eine spielbare Geometrie und bleibt melodisch, Zufall+ greift weiter — mehr Schichten, ungerade Verhältnisse, eigene Muster, Stimmen und Skalen, Rhythmus-Stimmen inklusive. Beide tragen dasselbe Symbol in der Playbar, Zufall+ mit kleinem Plus.</li>
       <li><strong>MIDI-Export:</strong> Standard-MIDI-Datei für den aktiven Modus, 2 bis 16 Umläufe oder Takte, eine Spur je Ring, Layer oder Zelle. Der Spurname ist der Bahnname, sonst die Rolle. Tempo und Taktart als Meta-Events, Akzente lauter. Rhythmus-Stimmen landen als GM-Schlagzeugnoten auf Kanal 10 (Kick, Snare, HiHat und Co. gleich richtig belegt), die Tom exportiert ihre Tonfolge-Noten auf einem normalen Kanal. Direkt in die DAW ziehen.</li>
@@ -2105,7 +2190,7 @@
       <li><strong>PNG-Export:</strong> Bild der Bühne in 1:1, 4:5, 9:16 oder 16:9.</li>
       <li><strong>Tempo:</strong> In Orbit und Studie zählt BPM volle Umläufe beziehungsweise Takte pro Minute, im Riff-Modus Viertel pro Minute.</li>
     </ul>
-    <p><strong>Mixer und Effekte.</strong> Der Mixer zeigt immer die Kanäle des aktiven Modus: Ringe in Orbit, Layer in Studie, Zellen, Ending und Klicks im Riff. Je Kanal stehen Volume, Decay und zwei Sends: <strong>Reverb</strong> schickt in einen gemeinsamen Raum (Raum, Saal oder Kathedrale, mit Decay, Dämpfung und Return), <strong>Delay</strong> in ein tempo-synchrones Echo (4tel, 8tel, 8tel punktiert, 16tel oder 8tel-Triole, mit Feedback, Ton und Return). Die Effekt-Karten stehen am Ende der Kanalzüge, danach der Master-Out mit Stereo-Pegelanzeige, Clip-Anzeige, Limiter und Stumm-Schalter. Jeder Kanalzug hat eine Pegelanzeige neben dem Volume-Fader (grün, gelb, rot, mit Peak-Hold-Marke); dieselbe Anzeige steht dezent als Balken im Kopf jeder Detailkarte, auch eingeklappt, damit beim Bearbeiten sichtbar ist, ob die Bahn gerade spielt. Der <strong>Edit</strong>-Knopf unten in einem Kanalzug springt direkt zur Detailkarte dieser Bahn und öffnet sie; beim Takt-Klick schaltet der kleine Schalter unten den Klick an oder aus, beim Sub-Klick springt er zur Gruppe „Takt“. Stumme oder durch Solo ausgeschlossene Kanäle schicken nichts in die Effekte; bereits klingende Echos dürfen auslaufen.</p>
+    <p><strong>Mixer und Effekte.</strong> Der Mixer zeigt immer die Kanäle des aktiven Modus: Ringe in Orbit, Layer in Studie, Zellen, Ending und Klicks im Riff. Je Kanal stehen Volume und Decay als Fader und darunter zwei Send-Knobs: <strong>Reverb</strong> schickt in einen gemeinsamen Raum (Raum, Saal oder Kathedrale, mit Decay, Dämpfung und Return), <strong>Delay</strong> in ein tempo-synchrones Echo (4tel, 8tel, 8tel punktiert, 16tel oder 8tel-Triole, mit Feedback, Ton und Return). Die Effekt-Karten stehen am Ende der Kanalzüge, danach der Master-Out mit Stereo-Pegelanzeige, Clip-Anzeige, Limiter und Stumm-Schalter. Jeder Kanalzug hat eine Pegelanzeige neben dem Volume-Fader (grün, gelb, rot, mit Peak-Hold-Marke); dieselbe Anzeige steht dezent als Balken im Kopf jeder Detailkarte, auch eingeklappt, damit beim Bearbeiten sichtbar ist, ob die Bahn gerade spielt. Der <strong>Edit</strong>-Knopf unten in einem Kanalzug springt direkt zur Detailkarte dieser Bahn und öffnet sie; beim Takt-Klick schaltet der kleine Schalter unten den Klick an oder aus, beim Sub-Klick springt er zur Gruppe „Takt“. Stumme oder durch Solo ausgeschlossene Kanäle schicken nichts in die Effekte; bereits klingende Echos dürfen auslaufen.</p>
     <p>Klang und Bild laufen über dieselbe Audio-Zeitbasis: Ereignisse werden im Voraus geplant, die Visualisierung liest dieselbe Uhr. Dadurch bleiben Ton und Aufblitzen synchron, auch bei vielen Schichten.</p>
   </div>
   <div class="info-foot">
@@ -2132,7 +2217,10 @@
     {id:"ring",   label:"Ring"},
     {id:"cross",  label:"Kreuz"}
   ];
-  /* Stimmen: hörbar unterschiedliche Synthese-Rezepte (Wellenform-
+  /* Lautstärke-Balance rechnerisch geprüft (Peak/Energie bei
+     Volume 80 %, Decay 50 %): level gleicht die Stimmen an,
+     damit keine bei gleicher Faderstellung doppelt so laut
+     wirkt. Stimmen: hörbar unterschiedliche Synthese-Rezepte (Wellenform-
      Teiltoene, Filter, Anschlag, Ausklang). Die Tonhoehe haengt nicht
      an der Stimme, sondern an Grundton, Register, Oktave und Tonstufe. */
   var VOICES = {
@@ -2159,19 +2247,19 @@
        [Welle, Verhältnis, Pegel, Verstimmung in Cent,
        Ausklang-Anteil]. */
     pluckWarm:
-            {label:"Pluck Warm", decay:1.7, attack:0.003, level:1.05,
+            {label:"Pluck Warm", decay:1.7, attack:0.003, level:1.22,
              filterBase:700, filterMul:2.2, filterEnv:true, filterEndMul:2.2,
              partials:[["triangle",1,1,0,1],["sine",2,0.32,0,0.55],
                        ["sine",3,0.10,0,0.3],["sawtooth",1,0.10,0,0.45]],
              noiseFreq:1800, noiseGain:0.05, noiseDecay:0.06},
     pluckBright:
-            {label:"Pluck Bright", decay:1.9, attack:0.002, level:0.95,
+            {label:"Pluck Bright", decay:1.9, attack:0.002, level:1.18,
              filterBase:1600, filterMul:4.5, filterEnv:true, filterEndMul:3.5,
              partials:[["sawtooth",1,0.55,0,0.8],["triangle",1,0.8,0,1],
                        ["sine",2,0.45,0,0.5],["sine",3,0.22,0,0.32],
                        ["sine",4,0.10,0,0.2]],
              noiseFreq:4200, noiseGain:0.09, noiseDecay:0.05},
-    pad:    {label:"Pad", decay:3.4, attack:0.38, level:0.5, sustain:true,
+    pad:    {label:"Pad", decay:3.4, attack:0.38, level:0.62, sustain:true,
              filterBase:500, filterMul:1.2,
              partials:[["sawtooth",1,0.34,-7,1],["sawtooth",1,0.34,7,1],
                        ["triangle",1,0.55,0,1],["sine",2,0.18,0,0.8]],
@@ -2182,7 +2270,32 @@
              partials:[["sine",1,1,0,1],["triangle",1,0.28,0,0.7],
                        ["sine",2,0.22,0,0.6],["sine",0.5,0.35,0,1]],
              noiseFreq:300, noiseGain:0.02, noiseDecay:0.04},
-    klick:  {label:"Klick",  decay:0.09, attack:0.001, filterBase:2600, filterMul:2.0,
+    /* Marimba: warmer Holzstab mit Resonator — Grundton trägt,
+       der Stab-Modus bei knapp vierfacher Frequenz gibt den
+       perkussiven Kern und klingt schnell ab. E-Piano: weicher
+       Anschlag, tragender Sinus mit langsam sterbenden Obertönen,
+       sustain wie das Pad, kein Anschlag-Rauschen. Pizzicato:
+       kurze gezupfte Saite, Filter schließt schnell, federnd
+       statt warm wie Pluck Warm. level kalibriert auf Glas-Niveau
+       (Peak ca. -14 bis -15 dB bei Volume 80 %, Decay 50 %). */
+    marimba:{label:"Marimba", decay:1.15, attack:0.002, level:0.95,
+             filterBase:900, filterMul:1.6, filterEnv:true, filterEndMul:2.0,
+             partials:[["sine",1,1,0,1],["triangle",1,0.25,0,0.7],
+                       ["sine",3.92,0.22,0,0.28],["sine",9.8,0.05,0,0.12]],
+             noiseFreq:1400, noiseGain:0.06, noiseDecay:0.03},
+    ePiano: {label:"E-Piano", decay:2.4, attack:0.006, level:0.87, sustain:true,
+             filterBase:700, filterMul:2.0, filterEnv:true, filterEndMul:2.4,
+             partials:[["sine",1,0.92,0,1],["triangle",1,0.25,0,0.85],
+                       ["sine",2,0.28,0,0.5],["sine",3,0.08,0,0.3],
+                       ["sine",4.2,0.04,0,0.18]],
+             noiseFreq:2000, noiseGain:0},
+    pizzicato:
+            {label:"Pizzicato", decay:0.65, attack:0.002, level:0.98,
+             filterBase:1200, filterMul:2.5, filterEnv:true, filterEndMul:2.2,
+             partials:[["triangle",1,0.85,0,1],["sawtooth",1,0.32,0,0.55],
+                       ["sine",2,0.2,0,0.35],["sine",3,0.07,0,0.2]],
+             noiseFreq:2400, noiseGain:0.08, noiseDecay:0.025},
+    klick:  {label:"Klick",  decay:0.09, attack:0.001, level:0.72, filterBase:2600, filterMul:2.0,
              partials:[["sine",1,0.7],["sine",2.4,0.25]],
              noiseFreq:4200, noiseGain:0.35},
     /* Rhythmus-Stimmen: eigene Synthese-Rezepte in scheduleDrum.
@@ -2193,29 +2306,32 @@
        Skala, ohne gelöscht zu werden. */
     kick:   {label:"Kick",            kind:"rhythm", decay:0.60, attack:0.002, level:1.5},
     snare:  {label:"Snare",           kind:"rhythm", decay:0.38, attack:0.001, level:1.05},
-    clap:   {label:"Clap",            kind:"rhythm", decay:0.50, attack:0.001, level:1.3},
+    clap:   {label:"Clap",            kind:"rhythm", decay:0.50, attack:0.001, level:1.85},
     hihatGeschlossen:
-            {label:"HiHat geschlossen",kind:"rhythm", decay:0.09, attack:0.001, level:0.6, minDecay:0.03},
+            {label:"HiHat geschlossen",kind:"rhythm", decay:0.09, attack:0.001, level:0.72, minDecay:0.03},
     hihatOffen:
-            {label:"HiHat offen",     kind:"rhythm", decay:0.75, attack:0.001, level:0.6},
-    shaker: {label:"Shaker",          kind:"rhythm", decay:0.38, attack:0.03,  level:0.75},
+            {label:"HiHat offen",     kind:"rhythm", decay:0.75, attack:0.001, level:0.72},
+    shaker: {label:"Shaker",          kind:"rhythm", decay:0.38, attack:0.03,  level:0.92},
     rim:    {label:"Rim",             kind:"rhythm", decay:0.16, attack:0.001, level:0.85, minDecay:0.04},
-    tom:    {label:"Tom",             kind:"rhythm", decay:0.95, attack:0.003, level:1.25, pitched:true}
+    tom:    {label:"Tom",             kind:"rhythm", decay:0.95, attack:0.003, level:1.25, pitched:true},
+    conga:  {label:"Conga",           kind:"rhythm", decay:0.8,  attack:0.004, level:1.0,  pitched:true}
   };
   var VOICE_ORDER = ["glas","holz","metall","tief",
+                     "marimba","ePiano","pizzicato",
                      "pluckWarm","pluckBright","pad","deepBass"];
   /* Zufall (ohne +) bleibt bei den bisherigen vier Stimmen,
      Zufall+ darf alle melodischen inklusive der neuen. */
   var CLASSIC_VOICE_ORDER = ["glas","holz","metall","tief"];
   var RHYTHM_ORDER = ["kick","snare","clap","hihatGeschlossen",
-                      "hihatOffen","shaker","rim","tom"];
+                      "hihatOffen","shaker","rim","tom","conga"];
   /* GM-Schlagzeugnoten für den MIDI-Export (Kanal 10). Die Tom
      fehlt hier bewusst: Sie exportiert ihre Tonfolge-Noten auf
      einem normalen Kanal. */
   var DRUM_GM = {kick:36, rim:37, snare:38, clap:39,
                  hihatGeschlossen:42, hihatOffen:46, shaker:70};
   function isRhythmVoice(v){ return !!(VOICES[v] && VOICES[v].kind==="rhythm"); }
-  /* Schlagzeug ohne Tonhöhe: Tonfolge/Oktave/Skala pausieren. */
+  /* Schlagzeug ohne Tonhöhe (Tom und Conga sind pitched):
+     Tonfolge/Oktave/Skala pausieren nur bei den anderen. */
   function isDrumVoice(v){ return isRhythmVoice(v) && !VOICES[v].pitched; }
   var DEFAULT_VOICE = ["tief","holz","metall","glas"];   /* je Ringposition */
   var RING_REGISTER = [0, 3, 5, 7];                      /* Skalenstufen ueber Grundton, bleibt in der Skala */
@@ -3142,8 +3258,8 @@
      rings:[{n:7,color:3,shape:"ring",vol:.85,voice:"tief"},{n:11,color:5,shape:"dot",vol:.72,voice:"glas"},{n:16,color:0,shape:"diamond",vol:.55,voice:"metall",decay:70}]},
     {name:"Mitternachtswalzer",cat:"Atmosphäre",desc:"3, 6, 9 in A-Moll, dunkel und wiegend.",bpm:21,root:"A",scale:"moll",reverb:.48,drawMode:"trails",
      rings:[{n:3,color:4,shape:"ring",vol:.9,voice:"tief"},{n:6,color:3,shape:"dot",vol:.75,voice:"holz"},{n:9,color:0,shape:"diamond",vol:.62,voice:"glas",dir:"pendeln"}]},
-    {name:"Regenfenster",cat:"Atmosphäre",desc:"Ungleichmäßig gesetzte Punkte — Tropfen, die nicht im Raster fallen.",bpm:28,root:"F",scale:"durPent",reverb:.44,drawMode:"trails",
-     rings:[{color:5,shape:"dot",vol:.85,voice:"glas",dir:"eigen",nodes:[[0,1,0],[.21,1,2],[.46,1,4],[.71,1,3]]},
+    {name:"Regenfenster",cat:"Atmosphäre",desc:"Ungleichmäßig gesetzte Punkte über weichem E-Piano — Tropfen, die nicht im Raster fallen.",bpm:28,root:"F",scale:"durPent",reverb:.44,drawMode:"trails",
+     rings:[{color:5,shape:"dot",vol:.85,voice:"ePiano",dir:"eigen",nodes:[[0,1,0],[.21,1,2],[.46,1,4],[.71,1,3]]},
             {color:3,shape:"ring",vol:.78,voice:"holz",dir:"eigen",nodes:[[0,1,0],[.33,1,3],[.58,0,5],[.83,1,2]]},
             {color:0,shape:"diamond",vol:.66,voice:"metall",dir:"eigen",nodes:[[0,1,0],[.125,1,5],[.5,1,7],[.625,1,5],[.875,1,3]]}]},
     {name:"Gegenläufig",cat:"Experimente",desc:"Ein Ring steigt, einer fällt, einer pendelt — Tonfolgen gegenläufig.",bpm:34,root:"G",scale:"dorisch",reverb:.3,drawMode:"lines",
@@ -3185,7 +3301,7 @@
     {name:"Lektion 2 · Punkte setzen",cat:"Tutorial",desc:"Aufgabe: Punkt setzen, ziehen, antippen, Akzent setzen.",bpm:24,root:"C",scale:"durPent",reverb:.25,drawMode:"lines",
      rings:[{n:4,color:0,shape:"dot",vol:.9,voice:"holz",name:"Üben"},{n:3,color:3,shape:"ring",vol:.72,voice:"glas",name:"Gegenüber"}]},
     {name:"Lektion 3 · Klang formen",cat:"Tutorial",desc:"Aufgabe: Stimme wechseln, Tonfolge umkehren, Eigene Skala testen.",bpm:26,root:"G",scale:"dorisch",reverb:.32,drawMode:"trails",
-     rings:[{n:5,color:0,shape:"dot",vol:.85,voice:"pluckWarm",dir:"auf",name:"Melodie"},{n:3,color:1,shape:"ring",vol:.78,voice:"tief",octave:-1,name:"Fundament"}]},
+     rings:[{n:5,color:0,shape:"dot",vol:.85,voice:"marimba",dir:"auf",name:"Melodie"},{n:3,color:1,shape:"ring",vol:.78,voice:"tief",octave:-1,name:"Fundament"}]},
     {name:"Lektion 4 · Mixer und Effekte",cat:"Tutorial",desc:"Aufgabe: Volume, Decay, Reverb- und Delay-Send bewegen.",bpm:24,root:"A",scale:"mollPent",reverb:.35,drawMode:"trails",
      rings:[{n:4,color:0,shape:"dot",vol:.9,voice:"kick",decay:45,name:"Kick"},{n:8,color:5,shape:"ring",vol:.5,voice:"hihatGeschlossen",decay:35,name:"HiHat"},{n:5,color:3,shape:"diamond",vol:.68,voice:"glas",decay:62,reverbSend:.5,delaySend:.22,name:"Echo"}]},
     {name:"Lektion 7 · Groove zum Song",cat:"Tutorial",desc:"Aufgabe: Szene exportieren und in Studie oder Riff importieren.",bpm:24,root:"D",scale:"mollPent",reverb:.3,drawMode:"trails",
@@ -3236,11 +3352,11 @@
              {steps:16,pattern:"..x.......x.x...",color:4,voice:"rim",vol:.55,decay:45},
              {steps:8,pattern:"X..x..x.",color:3,voice:"pad",vol:.46,octave:-1,decay:72,dir:"pendeln",reverbSend:.48,delaySend:.08}],
      sections:[{bars:2,active:[0,2]},{bars:2,active:[0,1,2,3]},{bars:4,active:[0,1,2,3,4,5]}]},
-    {name:"Triolen-Groove",cat:"Groove",desc:"Kick und Snare im Vierer, HiHat und Tom in Drei — Polyrhythmus, der tanzt.",bpm:22,root:"G",scale:"dorisch",reverb:.2,
+    {name:"Triolen-Groove",cat:"Groove",desc:"Kick und Snare im Vierer, HiHat und Conga in Drei — Polyrhythmus, der tanzt.",bpm:22,root:"G",scale:"dorisch",reverb:.2,
      layers:[{steps:4,pattern:"X.x.",color:0,voice:"kick",vol:.95,decay:42},
              {steps:4,pattern:".X.X",color:2,voice:"snare",vol:.85,decay:45},
              {steps:12,pattern:"X.xX.xX.xX.x",color:5,voice:"hihatGeschlossen",vol:.45,decay:35},
-             {steps:3,pattern:"X.x",color:1,voice:"tom",vol:.85,octave:-1,decay:50,dir:"eigen",degrees:[0,2,4]},
+             {steps:3,pattern:"X.x",color:1,voice:"conga",vol:.85,octave:-1,decay:50,dir:"eigen",degrees:[0,2,4]},
              {steps:6,pattern:"X..x.x",color:3,voice:"pluckBright",vol:.58,decay:48,dir:"pendeln",reverbSend:.3,delaySend:.16}]},
     {name:"Sonntagmorgen",cat:"Groove",desc:"Wenig Schläge, viel Luft: Kick, Rim, Shaker und ein Pluck-Motiv in Fünf.",bpm:19,root:"F",scale:"durPent",reverb:.35,
      layers:[{steps:8,pattern:"X.....x.",color:0,voice:"kick",vol:.9,decay:48},
@@ -3283,8 +3399,8 @@
     {name:"Zellen-Kette",cat:"Zellen",desc:"A A B C: drei Zellen als Phrase, das Ending antwortet am Schluss.",bpm:118,root:"F",scale:"dorisch",reverb:.28,
      riff:{steps:8,meter:[4,4],sub:16,cells:[{pattern:"X..x..x.",voice:"holz"},{pattern:"X.x...x.",voice:"metall"},{pattern:"x.X.x.X.",voice:"glas"}],chain:"AABC",
        ending:{slots:8,pattern:"x.x.x.xX",voice:"metall",enabled:true},meterVol:.45,subVol:.18}},
-    {name:"Frage und Antwort",cat:"Zellen",desc:"Zelle A fragt, B antwortet, C setzt den Punkt.",bpm:104,root:"C",scale:"dur",reverb:.3,
-     riff:{steps:6,meter:[3,4],sub:8,cells:[{pattern:"X.x.x.",voice:"holz"},{pattern:"..x.X.",voice:"pluckBright",vol:.76,decay:52,reverbSend:.38,delaySend:.14},{pattern:"x.x.X.",voice:"metall"}],chain:"ABAC",
+    {name:"Frage und Antwort",cat:"Zellen",desc:"Zelle A fragt, B antwortet als Pizzicato, C setzt den Punkt.",bpm:104,root:"C",scale:"dur",reverb:.3,
+     riff:{steps:6,meter:[3,4],sub:8,cells:[{pattern:"X.x.x.",voice:"holz"},{pattern:"..x.X.",voice:"pizzicato",vol:.76,decay:52,reverbSend:.38,delaySend:.14},{pattern:"x.x.X.",voice:"metall"}],chain:"ABAC",
        ending:{slots:6,pattern:"x.x.xX",voice:"glas",enabled:true},meterVol:.48,subVol:.18}},
     {name:"Morph-Werkstatt",cat:"Zellen",desc:"Morph ist an: Nach jeder Phrase rotieren die Muster einen Punktabstand weiter.",bpm:112,root:"G",scale:"mollPent",reverb:.28,
      riff:{steps:7,meter:[4,4],sub:16,morph:true,cells:[{pattern:"X.x.x..",voice:"holz"},{pattern:"X..x.x.",voice:"metall"},{pattern:"x.X.x..",voice:"glas"}],chain:"ABAC",
@@ -3859,7 +3975,7 @@
      räumt die ganze Kette aus dem Graphen. Akzente schlagen
      lauter und heller, die geschlossene HiHat akzentuiert
      offener (länger). Der Ausklang-Fader steuert die
-     Schlaglänge D. Nur die Tom liest die Tonhöhe (freq). */
+     Schlaglänge D. Nur Tom und Conga lesen die Tonhöhe (freq). */
   function scheduleDrum(ring,recipe,accent,t,volume,decay,freq,midi,bus){
     bus=bus||audio;
     var ac=bus.ctx;
@@ -3959,6 +4075,22 @@
       var rg=gainNode(); env(rg,0.9,0.001,D);
       ro.connect(rg); rg.connect(voiceGain);
       noiseHit("bandpass",2800,2,0.5,0.001,0.03);
+    }else if(ring.voice==="conga"){
+      /* Gestimmte Handtrommel: weicher Pitch-Drop auf die
+         Tonhöhe, Membran-Moden bei 1,59- und 2,14-facher
+         Frequenz, warmer Hand-Anschlag statt Stock-Kante.
+         Akzente schlagen heller (höherer Rausch-Anteil). */
+      var co=osc("sine",freq*1.18);
+      co.frequency.exponentialRampToValueAtTime(freq,t+0.05);
+      var cg2=gainNode(); env(cg2,0.95,0.004,D);
+      co.connect(cg2); cg2.connect(voiceGain);
+      var c2=osc("sine",freq*1.59);
+      var cg3=gainNode(); env(cg3,0.28,0.003,D*0.55);
+      c2.connect(cg3); cg3.connect(voiceGain);
+      var c3=osc("sine",freq*2.14);
+      var cg4=gainNode(); env(cg4,0.12,0.002,D*0.35);
+      c3.connect(cg4); cg4.connect(voiceGain);
+      noiseHit("bandpass",accent?1100:800,0.9,accent?0.22:0.15,0.004,0.045);
     }else{ /* tom */
       /* Gestimmter Sinus mit Pitch-Drop auf die Tonhöhe der
          Tonfolge, leiser Oberton und Anschlag-Rauschen. */
@@ -7353,6 +7485,281 @@
     if(draft) return draft;
     return sceneExportData(mode,spec,name,sub);
   }
+
+  /* ================= Presetpack =================
+     Ganze Sammlung als eine JSON-Datei zum Tauschen. Kennung
+     app/type, Version 1, Szenen mit Modus, Name, Beschreibung
+     und vollständigem Zustand in serializeMode-Form. Import
+     normalisiert jede Szene über hydrate (Werte geklemmt),
+     führt nichts aus dem Pack aus und überschreibt nie:
+     Namenskonflikte bekommen einen Zusatz. */
+  var PACK_MAX_BYTES=5*1024*1024;
+  var PACK_MAX_SCENES=200;
+  var PACK_MODES=["orbit","studie","riff"];
+  function packSceneEntry(mode,data,name,desc){
+    var cleanName=String(name||"Eigene Szene").replace(/\s+/g," ").trim().slice(0,60)||"Eigene Szene";
+    var cleanDesc=cleanSceneDesc(desc||"");
+    var scene=JSON.parse(JSON.stringify(data||{}));
+    scene.sceneName=cleanName;
+    scene.sceneSub=cleanDesc;
+    scene.mode=mode;
+    return {mode:mode,name:cleanName,description:cleanDesc,scene:scene};
+  }
+  function packPresetEntry(mode,preset){
+    /* Lernpresets immer sauber, Entwürfe sonst als aktueller Stand. */
+    var data=preset.cat==="Tutorial"
+      ? sceneExportData(mode,preset,preset.name,preset.desc)
+      : exportDataForEntry(mode,presetBind(preset),preset,preset.name,preset.desc);
+    return packSceneEntry(mode,data,preset.name,preset.desc);
+  }
+  function packOwnEntry(scene){
+    var bind=sceneBindOf(scene);
+    var data=exportDataForEntry(scene.mode,bind,scene.data,scene.name,sceneDescOf(scene));
+    return packSceneEntry(scene.mode,data,scene.name,sceneDescOf(scene));
+  }
+  function packEntriesForScope(scope){
+    var entries=[];
+    if(scope==="own"){
+      loadMyScenes().forEach(function(scene){
+        if(PACK_MODES.indexOf(scene.mode)>=0) entries.push(packOwnEntry(scene));
+      });
+    }else if(scope==="favorites"){
+      PACK_MODES.forEach(function(mode){
+        (LIBRARY[mode]||[]).forEach(function(preset){
+          if(isFavorite(mode,"preset",preset.name)) entries.push(packPresetEntry(mode,preset));
+        });
+      });
+      loadMyScenes().forEach(function(scene){
+        if(PACK_MODES.indexOf(scene.mode)>=0&&isFavorite(scene.mode,"scene",scene.id))
+          entries.push(packOwnEntry(scene));
+      });
+    }else if(scope==="mode"){
+      (LIBRARY[state.appMode]||[]).forEach(function(preset){
+        entries.push(packPresetEntry(state.appMode,preset));
+      });
+    }else{
+      PACK_MODES.forEach(function(mode){
+        (LIBRARY[mode]||[]).forEach(function(preset){
+          entries.push(packPresetEntry(mode,preset));
+        });
+      });
+    }
+    return entries;
+  }
+  function packScopeCount(scope){
+    if(scope==="own")
+      return loadMyScenes().filter(function(sc){return PACK_MODES.indexOf(sc.mode)>=0;}).length;
+    if(scope==="favorites"){
+      var n=0;
+      PACK_MODES.forEach(function(mode){
+        (LIBRARY[mode]||[]).forEach(function(preset){
+          if(isFavorite(mode,"preset",preset.name)) n++;
+        });
+      });
+      loadMyScenes().forEach(function(scene){
+        if(PACK_MODES.indexOf(scene.mode)>=0&&isFavorite(scene.mode,"scene",scene.id)) n++;
+      });
+      return n;
+    }
+    if(scope==="mode") return (LIBRARY[state.appMode]||[]).length;
+    return PACK_MODES.reduce(function(a,mode){return a+(LIBRARY[mode]||[]).length;},0);
+  }
+  function buildPresetPack(scope,name,author,description){
+    var entries=packEntriesForScope(scope);
+    if(!entries.length) return null;
+    return {
+      app:"ekliptik-groove",
+      type:"presetpack",
+      version:1,
+      name:String(name||"Mein Presetpack").replace(/\s+/g," ").trim().slice(0,60)||"Mein Presetpack",
+      author:String(author||"").replace(/\s+/g," ").trim().slice(0,60),
+      description:String(description||"").replace(/\s+/g," ").trim().slice(0,160),
+      exportedAt:new Date().toISOString(),
+      scenes:entries
+    };
+  }
+  function packFileName(name){
+    var slug=String(name||"presetpack").toLowerCase()
+      .replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue")
+      .replace(/ß/g,"ss").replace(/[^a-z0-9]+/g,"-")
+      .replace(/^-+|-+$/g,"")||"presetpack";
+    return slug+"-presetpack.json";
+  }
+  function exportPresetPack(){
+    var scope=$("packScopeSelect").value;
+    var pack=buildPresetPack(scope,$("packNameInput").value,
+      $("packAuthorInput").value,$("packDescInput").value);
+    if(!pack){
+      showReadout(scope==="own"
+        ? "Noch keine eigenen Szenen für ein Presetpack — erst eine Szene speichern"
+        : scope==="favorites"
+        ? "Noch keine Favoriten für ein Presetpack — Stern am Preset antippen"
+        : "Nichts zu exportieren");
+      return;
+    }
+    downloadBlob(new Blob([JSON.stringify(pack,null,2)],
+      {type:"application/json"}),packFileName(pack.name));
+    showReadout("Presetpack exportiert: "+pack.name+" ("+pack.scenes.length+
+      (pack.scenes.length===1?" Szene":" Szenen")+")");
+  }
+  function packSceneLooksValid(mode,data){
+    if(!data||typeof data!=="object"||Array.isArray(data)) return false;
+    if(mode==="orbit") return Array.isArray(data.rings);
+    if(mode==="studie") return Array.isArray(data.layers);
+    return !!(data.riff&&typeof data.riff==="object")||Array.isArray(data.cells);
+  }
+  /* Pack parsen und jede Szene normalisieren. Wirft mit
+     freundlicher Meldung, wenn es kein gültiges Pack ist. */
+  function parsePresetPack(text){
+    if(typeof text!=="string"||text.length>PACK_MAX_BYTES)
+      throw new Error("Datei zu groß für ein Presetpack (max. 5 MB)");
+    var data;
+    try{ data=JSON.parse(text); }
+    catch(e){ throw new Error("keine gültige JSON-Datei"); }
+    if(!data||typeof data!=="object"||Array.isArray(data)||
+       data.app!=="ekliptik-groove"||data.type!=="presetpack")
+      throw new Error("kein Ekliptik-Groove-Presetpack");
+    if(Number(data.version)>1)
+      throw new Error("Presetpack aus einer neueren Version — bitte App aktualisieren");
+    if(!Array.isArray(data.scenes)||!data.scenes.length)
+      throw new Error("Presetpack enthält keine Szenen");
+    if(data.scenes.length>PACK_MAX_SCENES)
+      throw new Error("Presetpack enthält zu viele Szenen (max. "+PACK_MAX_SCENES+")");
+    var scenes=[],skipped=0;
+    data.scenes.forEach(function(entry){
+      if(!entry||typeof entry!=="object"){ skipped++; return; }
+      var mode=PACK_MODES.indexOf(entry.mode)>=0?entry.mode:
+        (entry.scene&&PACK_MODES.indexOf(entry.scene.mode)>=0?entry.scene.mode:null);
+      var raw=entry.scene;
+      if(!mode||!packSceneLooksValid(mode,raw)){ skipped++; return; }
+      var name=String(entry.name||raw.sceneName||"Importierte Szene")
+        .replace(/\s+/g," ").trim().slice(0,60)||"Importierte Szene";
+      var desc=cleanSceneDesc(entry.description!=null?entry.description
+        :(raw.sceneSub!=null?raw.sceneSub:""));
+      /* Hydrate klemmt alle Werte; nur bekannte Felder überleben. */
+      var normalized=sceneExportData(mode,raw,name,desc);
+      scenes.push(packSceneEntry(mode,normalized,name,desc));
+    });
+    if(!scenes.length)
+      throw new Error("Presetpack enthält keine gültigen Szenen");
+    return {
+      name:String(data.name||"Presetpack").replace(/\s+/g," ").trim().slice(0,60)||"Presetpack",
+      author:String(data.author||"").replace(/\s+/g," ").trim().slice(0,60),
+      description:String(data.description||"").replace(/\s+/g," ").trim().slice(0,160),
+      version:1,scenes:scenes,skipped:skipped
+    };
+  }
+  function uniquePackSceneName(mode,base,used){
+    function taken(name){
+      if(used[mode+":"+name]) return true;
+      return (LIBRARY[mode]||[]).some(function(p){return p.name===name;})||
+        loadMyScenes().some(function(sc){return sc.mode===mode&&sc.name===name;});
+    }
+    var name=base,n=2;
+    while(taken(name)){ name=(base+" "+n).slice(0,60); n++; }
+    used[mode+":"+name]=true;
+    return name;
+  }
+  function importPresetPackEntries(pack,selected){
+    var used={},fresh=[];
+    pack.scenes.forEach(function(entry,i){
+      if(selected&&selected.indexOf(i)<0) return;
+      var name=uniquePackSceneName(entry.mode,entry.name,used);
+      var data=JSON.parse(JSON.stringify(entry.scene));
+      data.sceneName=name;
+      data.sceneSub=entry.description||"";
+      data.mode=entry.mode;
+      fresh.push({id:"s"+Date.now()+"-"+i+"-"+Math.floor(Math.random()*1e6),
+        name:name,mode:entry.mode,data:data});
+    });
+    if(!fresh.length) return {imported:0,names:[]};
+    if(!storeMyScenes(fresh.concat(loadMyScenes())))
+      throw new Error("Speichern nicht möglich — Browser-Speicher voll");
+    libCategory="Meine Szenen";
+    renderLibrary();
+    return {imported:fresh.length,
+      names:fresh.map(function(sc){return sc.name;})};
+  }
+  var pendingPack=null;
+  function updatePackConfirm(){
+    var boxes=$("packDialogList").querySelectorAll("input[type=checkbox]");
+    var n=0;
+    boxes.forEach(function(b){ if(b.checked) n++; });
+    $("packConfirmBtn").disabled=!n;
+    $("packConfirmBtn").textContent=n
+      ? "Importieren ("+n+")" : "Importieren";
+  }
+  function openPackPreview(pack){
+    pendingPack=pack;
+    $("packTitle").textContent="Presetpack: "+pack.name;
+    var meta=pack.scenes.length+(pack.scenes.length===1?" Szene":" Szenen")+
+      (pack.author?" · von "+pack.author:"")+
+      (pack.description?" — "+pack.description:"");
+    $("packDialogMeta").textContent=meta;
+    var list=$("packDialogList");
+    list.innerHTML="";
+    pack.scenes.forEach(function(entry,i){
+      var label=document.createElement("label");
+      label.className="pack-item";
+      var box=document.createElement("input");
+      box.type="checkbox"; box.checked=true; box.dataset.index=i;
+      box.setAttribute("aria-label",entry.name+" importieren");
+      box.addEventListener("change",updatePackConfirm);
+      var main=document.createElement("span");
+      main.className="pack-item-main";
+      var nameEl=document.createElement("span");
+      nameEl.className="pack-item-name"; nameEl.textContent=entry.name;
+      var metaEl=document.createElement("span");
+      metaEl.className="pack-item-meta";
+      metaEl.textContent=entry.description||presetCountLabel(entry.mode,entry.scene);
+      main.appendChild(nameEl); main.appendChild(metaEl);
+      var modeEl=document.createElement("span");
+      modeEl.className="pack-mode"; modeEl.textContent=APP_MODE_LABEL[entry.mode];
+      label.appendChild(box); label.appendChild(main); label.appendChild(modeEl);
+      list.appendChild(label);
+    });
+    $("packDialogHint").textContent=
+      "Übernommenes landet unter „Meine Szenen“ im jeweiligen Modus. "+
+      "Gleiche Namen bekommen einen Zusatz, nichts wird überschrieben."+
+      (pack.skipped?" "+pack.skipped+" ungültige "+
+        (pack.skipped===1?"Szene wurde":"Szenen wurden")+" übersprungen.":"");
+    updatePackConfirm();
+    openDialog($("packDialog"),"packConfirmBtn");
+  }
+  function handlePackFile(file){
+    if(!file) return;
+    if(file.size>PACK_MAX_BYTES){
+      showReadout("Import fehlgeschlagen: Datei zu groß für ein Presetpack (max. 5 MB)");
+      return;
+    }
+    var reader=new FileReader();
+    reader.onload=function(){
+      var text=String(reader.result);
+      var probe=null;
+      try{ probe=JSON.parse(text); }catch(e){}
+      if(probe&&probe.type==="presetpack"){
+        try{ openPackPreview(parsePresetPack(text)); }
+        catch(err){ showReadout("Import fehlgeschlagen: "+err.message); }
+      }else if(probe&&(probe.rings||probe.layers||probe.riff)){
+        /* Einzelne Szene hierher gezogen: wie bisher importieren. */
+        importSceneJson(file);
+      }else{
+        showReadout("Import fehlgeschlagen: kein Ekliptik-Groove-Presetpack");
+      }
+    };
+    reader.onerror=function(){ showReadout("Import fehlgeschlagen: Datei nicht lesbar"); };
+    reader.readAsText(file);
+  }
+  function updatePackUI(){
+    var hint=$("packDropHint");
+    var select=$("packScopeSelect");
+    if(!hint||!select) return;
+    var n=packScopeCount(select.value);
+    hint.textContent="Pack-Datei hierher ziehen oder importieren. "+
+      "Auswahl enthält gerade "+n+(n===1?" Szene":" Szenen")+". "+
+      "Vor dem Import siehst du eine Vorschau und wählst aus, was übernommen wird.";
+  }
+
   function restoreDraftsOnBoot(){
     readDraftStore();
     ["orbit","studie","riff"].forEach(function(mode){
@@ -7488,7 +7895,7 @@
           '<span class="p-main"><span class="p-cat">'+escapeHTML(p.cat)+'</span>'+
           '<span class="p-name">'+escapeHTML(p.name)+'</span>'+
           '<span class="p-desc">'+escapeHTML(p.desc)+'</span></span>'+
-          '<span class="p-meta">'+presetMeta(mode,p)+'<br>'+presetCountLabel(mode,p)+'<br>'+p.bpm+' BPM</span></button>'+
+          '<span class="p-meta">'+presetMeta(mode,p)+'<span class="p-meta-sep"> · </span><br>'+presetCountLabel(mode,p)+'<span class="p-meta-sep"> · </span><br>'+p.bpm+' BPM</span></button>'+
           '<span class="preset-actions">'+
           draftButtonsHTML(mode,presetBindNow)+
           favButtonHTML(mode,"preset",p.name,p.name)+
@@ -7521,7 +7928,7 @@
           '<span class="dots" aria-hidden="true" title="'+presetCountLabel(mode,scene.data)+'">'+presetDots(mode,scene.data)+'</span>'+
           '<span class="p-main"><span class="p-cat">Meine Szenen</span>'+
           '<span class="p-name">'+escapeHTML(scene.name)+'</span></span>'+
-          '<span class="p-meta">'+presetCountLabel(mode,scene.data)+'<br>'+((scene.data&&scene.data.bpm)||"")+' BPM</span></button>'+
+          '<span class="p-meta">'+presetCountLabel(mode,scene.data)+((scene.data&&scene.data.bpm)?'<span class="p-meta-sep"> · </span><br>'+scene.data.bpm+' BPM':"")+'</span></button>'+
           '<button type="button" class="scene-desc" aria-label="Beschreibung von '+escapeHTML(scene.name)+' bearbeiten">'+
             (sceneDesc?escapeHTML(sceneDesc):"")+'</button>'+
           '<span class="preset-actions">'+
@@ -7564,6 +7971,7 @@
       presetList.appendChild(empty);
     }
     $("presetCount").textContent=presets.length+" Presets · "+APP_MODE_LABEL[mode];
+    updatePackUI();
   }
 
   /* ================= Pattern-Werkzeuge (Studie/Riff) ================= */
@@ -7917,10 +8325,10 @@
     return '<optgroup label="Melodisch">'+melodic.map(opt).join("")+'</optgroup>'+
            '<optgroup label="Rhythmisch">'+RHYTHM_ORDER.map(opt).join("")+'</optgroup>';
   }
-  /* Rhythmus-Stimme ohne Tonhöhe (alle außer Tom): Tonfolge-
+  /* Rhythmus-Stimme ohne Tonhöhe (alle außer Tom und Conga): Tonfolge-
      Chips, Richtungs-Pills, Umkehren, Oktave und „Eigene Skala“
      sichtbar deaktiviert und gedimmt, aber vollständig erhalten.
-     Zurück auf melodisch oder Tom stellt alles exakt wieder her,
+     Zurück auf melodisch, Tom oder Conga stellt alles exakt wieder her,
      weil hier nur disabled/Optik geschaltet wird, nie Daten.
      Aufgerufen aus refreshTrackCard und refreshRingCard, also
      nach jedem Neuzeichnen der Chips. */
@@ -8681,12 +9089,14 @@
             volPct,formatFaderPercent(volPct),ch.label,ch.volDefault+" %")+'</div>'+
           vfaderHTML("decay","mixer-decay-label-"+ch.id,"Decay","Decay",
             decayVal,decayNow,ch.label,decayStd)+
-          vfaderHTML("reverbSend","mixer-rev-label-"+ch.id,"Reverb","Rev.",
+        '</div>'+
+        '<div class="send-knobs">'+
+          knobHTML("reverbSend","mixer-rev-label-"+ch.id,"Reverb",
             revPct,formatFaderPercent(revPct),ch.label,"35 %",
-            "Reverb-Send von "+ch.label).replace('class="vfader"','class="vfader send-fader"')+
-          vfaderHTML("delaySend","mixer-del-label-"+ch.id,"Delay","Delay",
+            "Reverb-Send von "+ch.label)+
+          knobHTML("delaySend","mixer-del-label-"+ch.id,"Delay",
             delPct,formatFaderPercent(delPct),ch.label,"0 %",
-            "Delay-Send von "+ch.label).replace('class="vfader"','class="vfader send-fader"')+
+            "Delay-Send von "+ch.label)+
         '</div>'+
         (ch.edit
           ? '<button type="button" class="mixer-edit-btn" data-act="edit" '+
@@ -8716,7 +9126,8 @@
       '<p class="hint-line">Volume, Decay, Reverb- und Delay-Sends aller '+
       modeLabel+' an einem Pult, Pegelanzeige neben jedem Volume-Fader, '+
       'Master-Out am Ende. S und M wirken wie in den Kartenköpfen, '+
-      'M schlägt S. Doppelklick auf einen Fader setzt den Standard.</p>'+
+      'M schlägt S. Sends sind Knobs: vertikal ziehen, Umschalt für fein, '+
+      'Doppelklick auf Fader oder Knob setzt den Standard.</p>'+
       '</div>'+
       '<div class="mixer-strip" role="group" aria-label="Mixer mit '+
       channels.length+' Kanälen plus Hall, Delay und Master-Out">'+strips+
@@ -8810,13 +9221,13 @@
           },
           defaultValue:ch.decayDefault
         });
-      wireVfader(el.querySelector('[data-vfader="reverbSend"]'),
+      wireKnob(el.querySelector('[data-knob="reverbSend"]'),
         el.querySelector('[data-role="reverbSendValue"]'),{
           get:ch.getReverbSend, set:ch.setReverbSend,
           display:function(v){ return formatFaderPercent(v); },
           defaultValue:35
         });
-      wireVfader(el.querySelector('[data-vfader="delaySend"]'),
+      wireKnob(el.querySelector('[data-knob="delaySend"]'),
         el.querySelector('[data-role="delaySendValue"]'),{
           get:ch.getDelaySend, set:ch.setDelaySend,
           display:function(v){ return formatFaderPercent(v); },
@@ -9618,6 +10029,102 @@
       apply(opts.defaultValue);
     });
     trackEl.addEventListener("keydown",function(e){
+      var step=e.shiftKey?0.1:1, next=null;
+      if(e.key==="ArrowUp"||e.key==="ArrowRight") next=opts.get()+step;
+      else if(e.key==="ArrowDown"||e.key==="ArrowLeft") next=opts.get()-step;
+      else if(e.key==="PageUp") next=opts.get()+10;
+      else if(e.key==="PageDown") next=opts.get()-10;
+      else if(e.key==="Home") next=0;
+      else if(e.key==="End") next=100;
+      if(next!=null){ e.preventDefault(); apply(next); }
+    });
+  }
+  /* Send-Knob wie in Logic: Zeigerstrich im Drehbereich
+     −135 bis +135 Grad, vertikal ziehen ändert den Wert,
+     Umschalt fein, Pfeiltasten, Doppelklick Standard.
+     Touch richtungs-gesperrt wie beim Fader: seitliches
+     Wischen scrollt den Strip und verändert nichts. */
+  function knobAngle(value){
+    return -135+270*quantizeFaderValue(value)/100;
+  }
+  function knobHTML(role,labelId,label,value,valueText,ownerLabel,standardText,ariaLabel){
+    value=quantizeFaderValue(value);
+    return '<div class="knob-control">'+
+      '<span class="knob-label" id="'+labelId+'">'+label+'</span>'+
+      '<div class="knob-dial" data-knob="'+role+'" role="slider" tabindex="0" '+
+        'style="--knob-angle:'+knobAngle(value)+'deg" '+
+        'aria-labelledby="'+labelId+'" aria-valuemin="0" aria-valuemax="100" '+
+        'aria-valuenow="'+value+'" aria-valuetext="'+valueText+'" '+
+        'aria-label="'+(ariaLabel||(label+' von '+ownerLabel))+'" '+
+        'title="'+label+'-Send: vertikal ziehen, Umschalt fein, Pfeiltasten · Doppelklick: Standard ('+standardText+')">'+
+        '<span class="knob-pointer" aria-hidden="true"></span>'+
+      '</div>'+
+      '<span class="knob-value" data-role="'+role+'Value">'+valueText+'</span>'+
+    '</div>';
+  }
+  function updateKnob(dialEl,value,valueText){
+    value=quantizeFaderValue(value);
+    dialEl.style.setProperty("--knob-angle",knobAngle(value)+"deg");
+    dialEl.setAttribute("aria-valuenow",value);
+    dialEl.setAttribute("aria-valuetext",valueText);
+  }
+  function wireKnob(dialEl,valueEl,opts){
+    function apply(value){
+      value=quantizeFaderValue(value);
+      opts.set(value);
+      var text=opts.display(value);
+      updateKnob(dialEl,value,text);
+      valueEl.textContent=text;
+    }
+    var gesture=null;
+    dialEl.addEventListener("pointerdown",function(e){
+      if(e.button!=null && e.button>0) return;
+      var scrollX=window.scrollX, scrollY=window.scrollY;
+      dialEl.focus({preventScroll:true});
+      restorePageScroll(scrollX,scrollY);
+      gesture={id:e.pointerId,startX:e.clientX,startY:e.clientY,
+        lastY:e.clientY,startValue:opts.get(),
+        locked:e.pointerType!=="touch",cancelled:false};
+      if(gesture.locked){
+        try{ dialEl.setPointerCapture(e.pointerId); }catch(err){}
+        e.preventDefault();
+      }
+    });
+    dialEl.addEventListener("pointermove",function(e){
+      if(!gesture||e.pointerId!==gesture.id||gesture.cancelled) return;
+      if(!gesture.locked){
+        var decision=faderGestureDecision(
+          e.clientX-gesture.startX,e.clientY-gesture.startY);
+        if(decision==="horizontal"){
+          gesture.cancelled=true;
+          apply(gesture.startValue);
+          return;
+        }
+        if(decision!=="vertical") return;
+        gesture.locked=true;
+        gesture.lastY=e.clientY;
+        try{ dialEl.setPointerCapture(e.pointerId); }catch(err){}
+        e.preventDefault();
+        return;
+      }
+      var dy=gesture.lastY-e.clientY;
+      gesture.lastY=e.clientY;
+      apply(opts.get()+dy*(e.shiftKey?0.05:0.5));
+      e.preventDefault();
+    });
+    function endDrag(e){
+      if(!gesture||e.pointerId!==gesture.id) return;
+      if(e.type==="pointercancel"&&!gesture.locked)
+        apply(gesture.startValue);
+      gesture=null;
+    }
+    dialEl.addEventListener("pointerup",endDrag);
+    dialEl.addEventListener("pointercancel",endDrag);
+    dialEl.addEventListener("dblclick",function(e){
+      e.preventDefault();
+      apply(opts.defaultValue);
+    });
+    dialEl.addEventListener("keydown",function(e){
       var step=e.shiftKey?0.1:1, next=null;
       if(e.key==="ArrowUp"||e.key==="ArrowRight") next=opts.get()+step;
       else if(e.key==="ArrowDown"||e.key==="ArrowLeft") next=opts.get()-step;
@@ -10869,6 +11376,74 @@
     if(e.target.files&&e.target.files[0]) importSceneJson(e.target.files[0]);
     e.target.value="";
   });
+  $("packExportBtn").addEventListener("click",exportPresetPack);
+  $("packImportBtn").addEventListener("click",function(){ $("packImportFile").click(); });
+  $("packImportFile").addEventListener("change",function(e){
+    if(e.target.files&&e.target.files[0]) handlePackFile(e.target.files[0]);
+    e.target.value="";
+  });
+  $("packScopeSelect").addEventListener("change",updatePackUI);
+  (function(){
+    var box=$("packBox");
+    var section=document.querySelector('[data-group="presets"]');
+    [box,section].forEach(function(el){
+      if(!el) return;
+      el.addEventListener("dragover",function(e){
+        if(e.dataTransfer&&Array.prototype.indexOf.call(e.dataTransfer.types||[],"Files")>=0){
+          e.preventDefault();
+          box.classList.add("pack-drag");
+        }
+      });
+      el.addEventListener("dragleave",function(e){
+        if(!box.contains(e.relatedTarget)) box.classList.remove("pack-drag");
+      });
+      el.addEventListener("drop",function(e){
+        if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length){
+          e.preventDefault();
+          box.classList.remove("pack-drag");
+          handlePackFile(e.dataTransfer.files[0]);
+        }
+      });
+    });
+    document.addEventListener("dragover",function(e){
+      if(e.dataTransfer&&Array.prototype.indexOf.call(e.dataTransfer.types||[],"Files")>=0)
+        e.preventDefault();
+    });
+    document.addEventListener("drop",function(e){
+      if(e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files.length)
+        e.preventDefault();
+    });
+  })();
+  $("packCancelBtn").addEventListener("click",function(){ $("packDialog").close(); });
+  $("packDialog").addEventListener("click",function(e){
+    if(e.target===$("packDialog")) $("packDialog").close();
+  });
+  $("packSelectAllBtn").addEventListener("click",function(){
+    $("packDialogList").querySelectorAll("input[type=checkbox]")
+      .forEach(function(b){ b.checked=true; });
+    updatePackConfirm();
+  });
+  $("packSelectNoneBtn").addEventListener("click",function(){
+    $("packDialogList").querySelectorAll("input[type=checkbox]")
+      .forEach(function(b){ b.checked=false; });
+    updatePackConfirm();
+  });
+  $("packConfirmBtn").addEventListener("click",function(){
+    if(!pendingPack) return;
+    var selected=[];
+    $("packDialogList").querySelectorAll("input[type=checkbox]")
+      .forEach(function(b){ if(b.checked) selected.push(Number(b.dataset.index)); });
+    try{
+      var result=importPresetPackEntries(pendingPack,selected);
+      $("packDialog").close();
+      showReadout(result.imported+" "+
+        (result.imported===1?"Szene":"Szenen")+" aus „"+pendingPack.name+
+        "“ importiert — unter „Meine Szenen“");
+      pendingPack=null;
+    }catch(err){
+      showReadout("Import fehlgeschlagen: "+err.message);
+    }
+  });
   $("midiBtn").addEventListener("click",exportMidi);
   $("wavBtn").addEventListener("click",exportWav);
   $("clearBtn").addEventListener("click",function(){
@@ -10999,8 +11574,8 @@
      tryStep:"Setze einen neuen Punkt, schalte einen anderen stumm und gib einem dritten einen Akzent."},
     {title:"Klang formen",mode:"orbit",preset:"Lektion 3 · Klang formen",
      goal:"Aus denselben Punkten einen anderen Klang machen.",
-     text:"Jede Bahn hat Stimme, Oktave und Tonfolge. Die Chips in der Karte sind die Töne in Punktreihenfolge: Klick höher, Alt- oder Rechtsklick tiefer, Umkehren spiegelt die Reihe. Aufwärts, Abwärts und Pendeln ordnen deine eigene Tonfolge nur neu. Mit Eigene Skala bekommt eine Bahn eigenen Grundton und eigene Skala, alle anderen folgen der globalen Tonart.",
-     tryStep:"Wechsle die Stimme der Melodie, kehre ihre Tonfolge um und schalte kurz Eigene Skala ein."},
+     text:"Jede Bahn hat Stimme, Oktave und Tonfolge. Die Melodie spielt hier Marimba, warm und perkussiv; probiere auch E-Piano für weiche Harmonie, Pizzicato für federnde Antworten und die Conga als gestimmte Handtrommel. Die Chips in der Karte sind die Töne in Punktreihenfolge: Klick höher, Alt- oder Rechtsklick tiefer, Umkehren spiegelt die Reihe. Aufwärts, Abwärts und Pendeln ordnen deine eigene Tonfolge nur neu. Mit Eigene Skala bekommt eine Bahn eigenen Grundton und eigene Skala, alle anderen folgen der globalen Tonart.",
+     tryStep:"Wechsle die Stimme der Melodie von Marimba zu E-Piano und Pizzicato, kehre ihre Tonfolge um und schalte kurz Eigene Skala ein."},
     {title:"Mixer und Effekte",mode:"orbit",preset:"Lektion 4 · Mixer und Effekte",
      goal:"Pegel, Ausklang, Hall und Echo je Bahn einstellen.",
      text:"Der globale Mixer zeigt immer die Kanäle des aktiven Modus. Volume macht lauter oder leiser, Decay bestimmt den Ausklang. Reverb und Delay sind Sends: Jede Bahn schickt ihren Anteil in einen gemeinsamen Raum und ein tempo-synchrones Echo. S ist Solo, M ist Stumm, M schlägt S. Der Edit-Knopf im Kanalzug springt zur Karte der Bahn.",
@@ -11019,8 +11594,8 @@
      tryStep:"Exportiere dieses Lernpreset per Download-Knopf, wechsle in Studie oder Riff und importiere die Datei dort."},
     {title:"Speichern und Export",mode:"orbit",preset:"Lektion 8 · Speichern und Export",
      goal:"Eigene Arbeit sichern und in die DAW bringen.",
-     text:"Änderungen an Szenen und normalen Presets merkt sich die App als Entwurf, auch über Wechsel und Neuladen. Die pulsierende Diskette speichert, Verwerfen stellt den gespeicherten Stand wieder her. Lernpresets sind schreibgeschützt und starten immer sauber; einen Übungsstand speicherst du als eigene Szene. So bleibt dein Groove in diesem Browser, JSON ist dein Backup. MIDI bringt eine Spur je Bahn in die DAW, WAV rendert den Klang offline mit Effekten und Ausklang.",
-     tryStep:"Ändere einen Punkt, speichere den Stand mit „Szene speichern“ als eigene Szene und exportiere danach MIDI oder WAV in der Export-Gruppe."}
+     text:"Änderungen an Szenen und normalen Presets merkt sich die App als Entwurf, auch über Wechsel und Neuladen. Die pulsierende Diskette speichert, Verwerfen stellt den gespeicherten Stand wieder her. Lernpresets sind schreibgeschützt und starten immer sauber; einen Übungsstand speicherst du als eigene Szene. So bleibt dein Groove in diesem Browser, JSON ist dein Backup. MIDI bringt eine Spur je Bahn in die DAW, WAV rendert den Klang offline mit Effekten und Ausklang. Und als Presetpack kannst du eine ganze Sammlung — eigene Szenen, Favoriten oder Presets — als eine Datei exportieren und mit anderen tauschen; beim Import wählst du in der Vorschau aus, was übernommen wird.",
+     tryStep:"Ändere einen Punkt, speichere den Stand mit „Szene speichern“ als eigene Szene, exportiere danach MIDI oder WAV — oder packe deine Szenen unten in der Presets-Gruppe als Presetpack in eine Datei."}
   ];
   var tutorialIndex=0;
   function tutorialDone(){
@@ -11119,7 +11694,7 @@
     if(e.code!=="Space" || e.repeat) return;
     var t=e.target;
     if(t && (t.tagName==="INPUT"||t.tagName==="SELECT"||t.tagName==="TEXTAREA"||t.tagName==="BUTTON")) return;
-    if(infoDialog.open||tutorialDialog.open) return;
+    if(infoDialog.open||tutorialDialog.open||$("packDialog").open) return;
     e.preventDefault();
     togglePlay();
   });
@@ -11160,7 +11735,11 @@
   /* GM-Programme der melodischen Stimmen (Tom: Melodic Tom).
      Rhythmus-Stimmen ohne Tonhöhe stehen hier nicht: Sie gehen
      als GM-Schlagzeugnoten auf Kanal 10 (Index 9). */
+  /* Conga wie die Tom auf normalem Kanal (Melodic Tom), damit
+     die Tonfolge-Noten erhalten bleiben; die festen GM-Conga-
+     Noten auf Kanal 10 würden die Tonhöhe wegwerfen. */
   var VOICE_PROGRAM={glas:88,holz:12,metall:14,tief:32,klick:115,tom:117,
+                     marimba:12,ePiano:4,pizzicato:45,conga:117,
                      pluckWarm:24,pluckBright:25,pad:89,deepBass:38};
   function buildMidi(cycles){
     cycles=clamp(Math.round(cycles||4),1,64);
@@ -11224,7 +11803,7 @@
         /* Rhythmus-Stimme ohne Tonhöhe: GM-Schlagzeugnote statt
            Tonfolge-Note (Kanal entscheidet unten je Note, damit
            eine melodische Zelle mit Kick-Akzenten beides in
-           derselben Spur trägt). Tom bleibt Tonfolge. */
+           derselben Spur trägt). Tom und Conga bleiben Tonfolge. */
         var drum=isDrumVoice(ev.track.voice);
         trackFor(ev).notes.push({
           tick:tick,duration:duration,drum:drum,voice:ev.track.voice,
@@ -11808,7 +12387,14 @@
     applyGroupOrder:applyGroupOrder,
     moveGroupBy:moveGroupBy,
     groupDragTargetIndex:groupDragTargetIndex,
-    DEFAULT_GROUP_ORDER:DEFAULT_GROUP_ORDER
+    DEFAULT_GROUP_ORDER:DEFAULT_GROUP_ORDER,
+    buildPresetPack:buildPresetPack,
+    parsePresetPack:parsePresetPack,
+    importPresetPackEntries:importPresetPackEntries,
+    packEntriesForScope:packEntriesForScope,
+    packScopeCount:packScopeCount,
+    packFileName:packFileName,
+    exportDataForEntry:exportDataForEntry
   };
 
 
