@@ -478,6 +478,7 @@
     border:1px solid var(--line-strong);background:var(--field-bg);color:var(--text);
     padding:4px 8px;font:inherit;font-size:12.5px;
   }
+  .preset .p-meta-sep{display:none}
   .preset .p-meta{font-family:var(--mono);font-size:11.5px;color:var(--faint);text-align:right;flex:0 0 auto;line-height:1.5}
   .preset[aria-current="true"]{background:color-mix(in srgb,var(--accent) 8%,transparent)}
   .preset[aria-current="true"] .p-name{color:var(--accent)}
@@ -632,9 +633,6 @@
      Kopf und Farbpunkte treten zurück, Schalter bleiben klar. */
   .detail-card.track-silent .detail-toggle{opacity:.52}
   .detail-card.track-silent .color-dot-btn{opacity:.52}
-  .cell-tabs .tab-sm{font-size:10px;font-weight:800;letter-spacing:.04em;vertical-align:2px;margin-left:3px}
-  .cell-tabs .tab-sm.solo{color:var(--solo)}
-  .cell-tabs .tab-sm.mute{color:var(--danger)}
   .icon-btn{
     width:36px;height:36px;border-radius:50%;border:1px solid var(--line);
     background:transparent;display:inline-flex;align-items:center;justify-content:center;
@@ -769,7 +767,6 @@
     display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:13px;
   }
   .track-form-row .field-label{margin-bottom:0}
-  .accent-voice-row{margin-top:13px}
   .ending-enabled-row{margin-bottom:12px}
   .orbit-zone{min-width:0}
   .orbit-zone .field-label{margin-bottom:8px}
@@ -977,17 +974,69 @@
   .tempo-main .sound-grid{grid-template-columns:1fr;gap:12px;max-width:340px}
   .tempo-main .hint-line{margin:10px 0 12px;max-width:440px}
   .tempo-main .mute-row{flex-wrap:wrap}
-  .riff-head-controls{max-width:640px}
-  .riff-basis-row{margin-top:14px}
+  .riff-head-controls{max-width:820px}
+  .riff-basis-row{margin-top:2px}
+  /* Takt-Karte in drei ruhigen Zonen: Takt, Klicks, Spielweise.
+     Jede Steuerung steht genau einmal in ihrer Zone; Hinweise
+     sind kurz und mobil hinter dem ?-Knopf. */
+  .takt-zones{display:grid;gap:0}
+  .takt-zone{padding:15px 0 16px;border-top:1px solid var(--line)}
+  .takt-zone:first-child{padding-top:2px;border-top:none}
+  .takt-zone:last-child{padding-bottom:2px}
+  .takt-zone-head{
+    display:flex;align-items:center;gap:8px;margin:0 0 11px;
+    font-size:11.5px;font-weight:750;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);
+  }
+  .takt-zone-head::before{
+    content:"";width:7px;height:7px;border-radius:50%;flex:0 0 auto;
+    background:var(--accent);box-shadow:0 0 8px color-mix(in srgb,var(--accent) 65%,transparent);
+  }
+  .takt-zone-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+  .takt-control{
+    min-width:0;padding:12px 13px;border:1px solid var(--line);border-radius:14px;
+    background:rgba(255,255,255,.016);
+  }
+  .takt-control .field-label{margin-bottom:8px}
+  .takt-control .sub-label-row{margin-bottom:9px;justify-content:space-between}
+  .takt-control .sub-label-row .field-label{margin-bottom:0}
+  .takt-control .scale-switch{width:46px;height:28px;padding:3px;flex:0 0 auto}
+  .takt-control .scale-switch .knob{width:20px;height:20px}
+  .takt-control .scale-switch[aria-checked="true"] .knob{transform:translateX(18px)}
+  .takt-control .seg-small button{min-height:36px}
+  .takt-control select.select{min-height:42px}
+  .takt-basis .ratio-row{gap:9px}
+  .takt-basis .ratio-value{min-width:42px;font-size:24px}
+  .takt-basis .ratio-caption{text-align:left}
+  .takt-play-pills{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start}
+  .takt-play-pills .tool-btn{min-height:38px;padding-inline:14px}
+  .takt-zone .hint-line{margin-top:9px}
+  @media (max-width:680px){
+    .takt-zone{padding:12px 0 13px}
+    .takt-zone:first-child{padding-top:0}
+    .takt-zone-head{margin-bottom:9px}
+    .takt-zone-grid{grid-template-columns:minmax(0,1fr);gap:9px}
+    .takt-zone-grid--clicks{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+    .takt-zone-grid--clicks .takt-control{padding-inline:9px}
+    .takt-zone-grid--clicks .field-label{font-size:10.5px;letter-spacing:.06em}
+    .takt-control{padding:10px 11px;border-radius:13px}
+    .takt-control select.select{min-height:44px}
+    .takt-control .seg-small button{min-height:40px}
+    .takt-basis .step-btn{width:44px;height:44px}
+    .takt-basis .ratio-value{min-width:38px}
+    .takt-play-pills .tool-btn{min-height:44px;flex:1 1 auto}
+  }
   /* Riff-Karten ohne Fader-Zone: Lautstärke und Ausklang wohnen
      im Mixer, Pattern und Klang bekommen die volle Breite.
-     Zelle zweispaltig, Ending gestapelt (halb breite Gruppe). */
+     Zellen A/B/C und Ending sprechen dieselbe Kartensprache
+     wie Ringe und Layer: eingeklappt kompakt im ring-list-
+     Raster (Desktop drei pro Zeile, offen volle Breite),
+     offen zweispaltig, auf schmalen Screens gestapelt. */
   .orbit-zones.zones-riff{
     grid-template-columns:minmax(230px,1fr) minmax(320px,1.35fr);
     grid-template-areas:none;
   }
   .zones-riff .orbit-zone-points,.zones-riff .orbit-zone-sound{grid-area:auto}
-  .orbit-zones.zones-riff-ending{grid-template-columns:minmax(0,1fr)}
   @media (max-width:860px){
     .orbit-zones.zones-riff{grid-template-columns:minmax(0,1fr)}
   }
@@ -1371,14 +1420,42 @@
   .chain-chip.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
   .chain-chip:hover{border-color:var(--danger);color:var(--danger)}
   .chain-chip.active:hover{color:var(--accent-ink)}
-  .cell-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:3px;
-    border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);margin-bottom:14px}
-  .cell-tabs button{
-    min-height:36px;border:none;border-radius:999px;background:transparent;
-    font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.05em;
+  /* Ending-Chip in der Kette: kein Ketten-Element, sondern der
+     Zusatz über dem letzten Takt (Parallel: jeden Takt). */
+  .chain-ending{display:inline-flex;align-items:center;gap:6px;
+    flex-wrap:wrap;max-width:100%;margin-left:6px}
+  .chain-ending-chip{
+    display:inline-flex;align-items:center;gap:7px;min-height:38px;
+    max-width:100%;padding:6px 12px;border-radius:11px;text-align:left;
+    border:1px dashed color-mix(in srgb,var(--ending-color) 65%,transparent);
+    background:color-mix(in srgb,var(--ending-color) 8%,transparent);
+    font-size:13.5px;font-weight:700;line-height:1.25;color:var(--text);
   }
-  .cell-tabs button[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
-  .cell-tabs button .playing-dot{color:#8fd0a8;font-size:10px;vertical-align:2px}
+  .chain-ending-chip .ending-dot{flex:0 0 auto;width:9px;height:9px;
+    border-radius:50%;background:var(--ending-color)}
+  .chain-ending-chip .ending-state{font-size:11px;font-weight:600;
+    color:var(--muted);white-space:nowrap}
+  .chain-ending-chip:hover{border-color:var(--ending-color)}
+  .chain-ending-chip.is-off{opacity:.45}
+  .chain-ending-chip.is-lit{
+    border-style:solid;border-color:var(--ending-color);
+    background:color-mix(in srgb,var(--ending-color) 30%,transparent);
+    box-shadow:0 0 0 1px var(--ending-color),
+      0 0 16px color-mix(in srgb,var(--ending-color) 55%,transparent);
+  }
+  .chain-ending-chip.is-lit .ending-state{color:var(--text)}
+  .chain-ending-edit{
+    min-height:38px;padding:0 11px;border-radius:11px;
+    border:1px solid var(--line);background:transparent;
+    font-size:12.5px;font-weight:700;color:var(--muted);
+  }
+  .chain-ending-edit:hover{border-color:var(--accent);color:var(--text)}
+  .chain-ending-chip:focus-visible,.chain-ending-edit:focus-visible{
+    outline:2px solid var(--accent);outline-offset:2px}
+  @media (max-width:680px){
+    .chain-ending{margin-left:0}
+    .chain-ending-chip,.chain-ending-edit{min-height:44px}
+  }
   .mod-readout{
     margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;
     font-size:13px;line-height:1.55;color:var(--muted);background:rgba(255,255,255,.015);
@@ -1402,6 +1479,33 @@
   .info-body strong{color:var(--text);font-weight:650}
   .info-body ul{margin:10px 0;padding-left:18px;color:var(--muted);line-height:1.65;font-size:14.5px}
   .info-foot{display:flex;justify-content:flex-end;padding:0 28px 24px}
+  /* Tutorial */
+  .tutorial-progress{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:12px 0 6px}
+  .tutorial-progress i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s ease}
+  .tutorial-progress-label{color:var(--faint);font-size:12.5px;margin-bottom:14px}
+  .tutorial-list{display:grid;gap:8px;margin:0 0 18px}
+  .tutorial-lesson{display:flex;align-items:center;gap:12px;width:100%;text-align:left;min-height:52px;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);color:var(--text);font:inherit;cursor:pointer}
+  .tutorial-lesson:hover{border-color:var(--line-strong)}
+  .tutorial-lesson.active{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+  .tutorial-num{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);font-weight:700;font-size:13px}
+  .tutorial-lesson.done .tutorial-num{background:var(--accent);color:#14100a;border-color:var(--accent)}
+  .tutorial-lesson-main{flex:1;min-width:0}
+  .tutorial-lesson-title{display:block;font-weight:650}
+  .tutorial-lesson-goal{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:2px}
+  .tutorial-detail{border-top:1px solid var(--line);padding-top:16px}
+  .tutorial-detail h3{margin:0 0 6px;font-size:17px}
+  .tutorial-goal{color:var(--accent);font-weight:650}
+  .tutorial-try{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:rgba(255,255,255,.02)}
+  .tutorial-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .tutorial-actions .btn{min-height:48px}
+  .tutorial-nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
+  .tutorial-nav .btn{min-height:48px;flex:1}
+  .tutorial-overview{width:100%;margin-top:18px;min-height:52px}
+  @media (max-width:680px){
+    .info-body{padding:22px 18px 20px}
+    .info-foot{padding:0 18px 20px}
+    .tutorial-actions .btn{flex:1 1 100%}
+  }
 
   @media (min-width:1280px){
     /* Breite Bildschirme: Gruppen untereinander, damit Presets
@@ -1467,9 +1571,10 @@
     .stage-wrap.split-view:not(:fullscreen):not(.pseudo-fs){
       height:min(138vw,600px);min-height:480px;
     }
-    /* Playbar dreizeilig statt gequetscht: Modusauswahl volle
-       Breite, Play, Neustart, Zufall, Zufall+ und Bühne mit
-       Luft in der zweiten Zeile, Tempo volle Breite darunter. */
+    /* Playbar dreizeilig statt gequetscht: Modusauswahl und
+       Einklappen-Knopf in der ersten Zeile, Play, Neustart,
+       Zufall, Zufall+ und Bühne mit Luft in der zweiten
+       Zeile, Tempo volle Breite darunter. */
     .transport-row{left:8px;right:8px;padding:9px 10px;border-radius:22px}
     .transport{flex-wrap:wrap;gap:8px 6px}
     .transport .btn{gap:6px;padding-inline:12px;font-size:14px;min-height:46px;flex:0 0 auto}
@@ -1479,8 +1584,9 @@
     .transport .spacer{display:none}
     .transport .label-long{display:none}
     .transport .label-short{display:inline}
-    .app-tabs{order:1;flex:1 1 100%;width:auto}
+    .app-tabs{order:1;flex:1 1 auto;width:auto;min-width:0}
     .app-tabs button{flex:1 1 0;min-height:44px;padding:8px 10px;justify-content:center}
+    #collapseAllBtn{order:1;width:44px;padding-inline:0;flex:0 0 auto}
     #playBtn{order:2}
     #restartBtn{order:3}
     #randomBtn{order:4}
@@ -1574,6 +1680,56 @@
     .ring-card{padding:14px}
     .ring-card.detail-card:not(.open){padding-top:11px;padding-bottom:11px}
   }
+
+  /* Mobile ultrakompakt: Presets nur Name und eine Meta-Zeile,
+     Hinweise hinter ?-Knopf, Detailkarten niedrig. */
+  .hint-toggle{display:none}
+  @media (max-width:680px){
+    .group-body{padding:12px}
+    .lib-tools{gap:6px;margin-bottom:8px}
+    .lib-search{min-height:40px;padding:6px 10px}
+    .cat-row{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+    .cat-row::-webkit-scrollbar{display:none}
+    .cat-chip{flex:0 0 auto;min-height:36px;padding:5px 10px;font-size:12px}
+    .preset-list{max-height:min(62vh,560px)}
+    .preset{grid-template-columns:minmax(0,1fr) auto;gap:0 4px;padding:2px 0;min-height:52px}
+    .preset-load{display:grid;grid-template-columns:auto minmax(0,1fr);
+      grid-template-areas:"dots main" "dots meta";align-items:center;
+      column-gap:8px;row-gap:0;padding:5px 4px;min-height:52px}
+    .preset .dots{grid-area:dots;min-width:0;gap:3px}
+    .preset .dots i{width:8px;height:8px}
+    .preset .p-main{grid-area:main;min-width:0}
+    .preset .p-cat,.preset .p-desc,.preset .scene-desc{display:none}
+    .preset .p-name{font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .preset .p-meta{grid-area:meta;text-align:left;white-space:nowrap;overflow:hidden;
+      text-overflow:ellipsis;font-size:11px;line-height:1.25;margin:0}
+    .preset .p-meta br{display:none}
+    .preset .p-meta-sep{display:inline}
+    .preset-actions{grid-column:2;grid-row:1;align-self:center;gap:4px;padding:0}
+    .preset .fav-btn,.preset .del-btn,.preset .exp-btn,.draft-save,.draft-discard{width:40px;height:40px;min-width:40px;min-height:40px}
+    .draft-reset{min-height:40px;padding:0 8px}
+    .save-row{margin-top:10px}
+    .group .hint-line:not([aria-live]){display:none}
+    .group .hint-line.hint-open{display:block}
+    .hint-toggle{display:inline-flex;align-items:center;justify-content:center;
+      width:36px;height:36px;margin-top:6px;border-radius:50%;
+      border:1px solid var(--line);background:transparent;color:var(--muted);
+      font-size:15px;font-weight:700;line-height:1}
+    .hint-toggle[aria-expanded="true"]{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+    .ring-list{gap:8px}
+    .ring-card{padding:10px 12px}
+    .ring-card.detail-card:not(.open){padding-top:8px;padding-bottom:8px}
+    .detail-head{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:2px}
+    .detail-head .color-dot-btn{order:1;width:36px;height:36px}
+    .detail-head .track-name-btn,.detail-head .track-name-input{order:2;flex:1 1 calc(100% - 44px);min-width:0;min-height:36px}
+    .detail-head .detail-toggle{order:3;flex:1 1 100px;min-width:0;padding:2px 0;margin:0;min-height:38px}
+    .detail-head .detail-controls{order:4;gap:4px;justify-self:auto}
+    .detail-summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;line-height:1.25}
+    .card-level{margin-top:3px;height:3px;max-width:120px}
+    .detail-head .icon-btn,.detail-chevron,.sm-btn{width:40px;height:40px}
+    .head-mute-label{display:none}
+    .detail-body{margin-top:10px}
+  }
   /* Sehr schmale Handys (ca. 360 px): erste Zeile etwas
      enger, Tempo bleibt volle Breite in der zweiten Zeile. */
   @media (max-width:400px){
@@ -1581,7 +1737,7 @@
     .transport .btn{gap:5px;font-size:13px;min-height:44px;padding-inline:10px}
     .transport .btn svg{width:15px;height:15px}
     .transport .btn.primary{padding-inline:13px}
-    #restartBtn,#randomBtn,#randomPlusBtn{width:40px;padding-inline:0}
+    #restartBtn,#randomBtn,#randomPlusBtn,#collapseAllBtn{width:40px;padding-inline:0}
     #toStageBtn{padding-inline:11px}
     .tempo-block{gap:6px;padding:3px 10px 3px 13px;min-height:44px}
     .tempo-block .tempo-step{width:30px;height:30px}
@@ -1618,9 +1774,9 @@
       Free Suno Tools
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
     </a>
-    <button class="btn" id="infoBtn" type="button" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".5" fill="currentColor"/></svg>
-      Info
+    <button class="btn" id="tutorialBtn" type="button" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Tutorial
     </button>
   </header>
 
@@ -1701,6 +1857,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 13.5 3.5-3.5 3.5 3.5"/></svg>
         <span class="label-long">Zur Bühne</span><span class="label-short">Bühne</span>
       </button>
+      <button class="btn" id="collapseAllBtn" type="button" aria-label="Alle Karten einklappen" title="Alle Karten einklappen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 11-5-5-5 5"/><path d="m17 18-5-5-5 5"/></svg>
+        <span class="label-long">Einklappen</span>
+      </button>
     </div>
   </div>
 
@@ -1773,7 +1933,7 @@
           <button class="btn small" id="jsonImportBtn" type="button">JSON importieren</button>
           <input type="file" id="jsonImportFile" accept=".json,application/json" class="hidden" aria-label="Szenen-JSON-Datei wählen" />
         </div>
-        <p class="hint-line">Eigene Szenen stehen unter „Meine Szenen“ und bleiben in diesem Browser gespeichert. Änderungen merkt sich die App als Entwurf; die pulsierende Diskette speichert. Bei einem Preset legt sie die Änderung als eigene Szene ab und stellt das Original wieder her. Verwerfen stellt den gespeicherten Stand wieder her. Der Stern merkt ein Preset oder eine Szene als Favorit. Der Download-Knopf an jedem Eintrag exportiert den aktuellen Stand als JSON; importieren geht auch in einen anderen Modus, die Bahnen werden übersetzt. Die farbigen Punkte vor jedem Preset zeigen Anzahl und Farben seiner Ringe, Layer oder Zellen.</p>
+        <p class="hint-line">Eigene Szenen stehen unter „Meine Szenen“ und bleiben in diesem Browser gespeichert. Änderungen merkt sich die App als Entwurf; die pulsierende Diskette speichert. Bei einem Preset legt sie die Änderung als eigene Szene ab und stellt das Original wieder her. Verwerfen stellt den gespeicherten Stand wieder her. Lernpresets der Kategorie „Tutorial“ sind schreibgeschützt und starten immer sauber; einen Übungsstand speicherst du als eigene Szene. Der Stern merkt ein Preset oder eine Szene als Favorit. Der Download-Knopf an jedem Eintrag exportiert den aktuellen Stand als JSON; importieren geht auch in einen anderen Modus, die Bahnen werden übersetzt. Die farbigen Punkte vor jedem Preset zeigen Anzahl und Farben seiner Ringe, Layer oder Zellen.</p>
         </div>
       </section>
 
@@ -1909,28 +2069,43 @@
 
 </div>
 
+<dialog class="info" id="tutorialDialog" aria-labelledby="tutorialTitle">
+  <div class="info-body">
+    <h2 id="tutorialTitle">Tutorial</h2>
+    <p>Acht kurze Lektionen am Instrument selbst. Jede lädt ein Lernpreset, dann probierst du den Schritt direkt auf der Bühne aus.</p>
+    <div class="tutorial-progress" aria-hidden="true"><i id="tutorialProgressBar"></i></div>
+    <div class="tutorial-progress-label" id="tutorialProgressLabel"></div>
+    <div class="tutorial-list" id="tutorialList"></div>
+    <section class="tutorial-detail" id="tutorialDetail" aria-live="polite"></section>
+    <button class="btn tutorial-overview" id="tutorialOverviewBtn" type="button">Alle Funktionen im Überblick</button>
+  </div>
+  <div class="info-foot">
+    <button class="btn primary" id="tutorialCloseBtn" type="button">Schließen</button>
+  </div>
+</dialog>
+
 <dialog class="info" id="infoDialog" aria-labelledby="infoTitle">
   <div class="info-body">
     <h2 id="infoTitle">So funktioniert Ekliptik Groove</h2>
-    <p>Drei Modi, ein Kern: <strong>Orbit</strong> zeigt Rhythmus als Bewegung, <strong>Studie</strong> als Schichten, <strong>Riff</strong> als Muster gegen den Takt. Zwischen den Modi wechselst du in der Playbar am unteren Rand — jeder behält seinen eigenen Zustand. Unter der Geometrie stehen die Editierfelder in einklappbaren Gruppen: standardmäßig zuerst der <strong>Mixer</strong> mit den Kanälen des aktiven Modus sowie Hall-, Delay- und Master-Out-Karte, darunter die globale <strong>Ansicht</strong>-Gruppe, danach Presets, Editoren des aktiven Modus, Tonart und Export. Alle Gruppen starten geschlossen, auch der Mixer — in allen drei Modi. Was der Nutzer öffnet, bleibt offen, bis er es selbst schließt, auch nach Preset- oder Szenenwahl und nach Moduswechsel. Ring-, Layer-, Zellen- und Ending-Karten lassen sich einzeln auf- und zuklappen. Presets und eigene Szenen lassen sich mit einem Stern als Favorit merken. Mixer, Ansicht, Tonart und Editoren haben einen Anfasser zum Umsortieren: ziehen zeigt die Zielposition und legt beim Loslassen ab, antippen zeigt Knöpfe „Nach oben“ und „Nach unten“; die Reihenfolge bleibt in diesem Browser gespeichert. Die Playbar mit Play, Modusauswahl Orbit/Studie/Riff, Neustart, Zufall, Zufall+, „Bühne“ und Tempo-Slider (BPM-Wert direkt editierbar, Stepper daneben, Doppelklick auf den Slider setzt den Standard 35 BPM) bleibt beim Scrollen am unteren Rand sichtbar; der Vollbild-Knopf sitzt dezent in der Bühnenecke, und im Vollbild lassen sich die Presets des aktiven Modus mit Vor und Zurück durchsteppen, zurück geht es über das X oben rechts oder „Vollbild beenden“; die Leertaste spielt und pausiert ebenfalls; Presets bringen ihr eigenes Tempo mit, auch das Start-Preset jedes Modus. „Bühne“ bringt dich zurück ans Hauptfenster.</p>
+    <p>Drei Modi, ein Kern: <strong>Orbit</strong> zeigt Rhythmus als Bewegung, <strong>Studie</strong> als Schichten, <strong>Riff</strong> als Muster gegen den Takt. Zwischen den Modi wechselst du in der Playbar am unteren Rand — jeder behält seinen eigenen Zustand. Unter der Geometrie stehen die Editierfelder in einklappbaren Gruppen: standardmäßig zuerst der <strong>Mixer</strong> mit den Kanälen des aktiven Modus sowie Hall-, Delay- und Master-Out-Karte, darunter die globale <strong>Ansicht</strong>-Gruppe, danach Presets, Editoren des aktiven Modus, Tonart und Export. Alle Gruppen starten geschlossen, auch der Mixer — in allen drei Modi. Was der Nutzer öffnet, bleibt offen, bis er es selbst schließt, auch nach Preset- oder Szenenwahl und nach Moduswechsel. Ring-, Layer-, Zellen- und Ending-Karten lassen sich einzeln auf- und zuklappen. Presets und eigene Szenen lassen sich mit einem Stern als Favorit merken. Mixer, Ansicht, Tonart und Editoren haben einen Anfasser zum Umsortieren: ziehen zeigt die Zielposition und legt beim Loslassen ab, antippen zeigt Knöpfe „Nach oben“ und „Nach unten“; die Reihenfolge bleibt in diesem Browser gespeichert. Die Playbar mit Play, Modusauswahl Orbit/Studie/Riff, Neustart, Zufall, Zufall+, „Bühne“, dem Einklappen-Knopf (klappt alle Gruppen und Karten auf einmal ein, für Übersicht beim Spielen) und Tempo-Slider (BPM-Wert direkt editierbar, Stepper daneben, Doppelklick auf den Slider setzt den Standard 35 BPM) bleibt beim Scrollen am unteren Rand sichtbar; der Vollbild-Knopf sitzt dezent in der Bühnenecke, und im Vollbild lassen sich die Presets des aktiven Modus mit Vor und Zurück durchsteppen, zurück geht es über das X oben rechts oder „Vollbild beenden“; die Leertaste spielt und pausiert ebenfalls; Presets bringen ihr eigenes Tempo mit, auch das Start-Preset jedes Modus. „Bühne“ bringt dich zurück ans Hauptfenster.</p>
     <p><strong>Bahn-Namen.</strong> Jede Bahn lässt sich im Kartenkopf benennen, zum Beispiel Kick, Bass oder Fläche. Der Name ist nur Anzeige; Ring 1, Layer 2, Zelle A und Ending bleiben die feste Rolle. Der Name steht in jeder JSON — am Listeneintrag und beim Szenenexport — wandert beim Modus-Import mit und steht auch in der MIDI-Spur.</p>
-    <p><strong>Entwürfe.</strong> Änderungen an einer Szene oder einem Preset merkt sich die App als Entwurf, auch über Szenenwechsel, Moduswechsel und Neuladen. Die pulsierende Diskette speichert. Bei einem Factory-Preset legt sie die Änderung als eigene Szene ab und stellt das Original wieder her. Verwerfen stellt den gespeicherten Stand wieder her.</p>
+    <p><strong>Entwürfe.</strong> Änderungen an einer Szene oder einem Preset merkt sich die App als Entwurf, auch über Szenenwechsel, Moduswechsel und Neuladen. Die pulsierende Diskette speichert. Bei einem Factory-Preset legt sie die Änderung als eigene Szene ab und stellt das Original wieder her. Verwerfen stellt den gespeicherten Stand wieder her. Lernpresets sind schreibgeschützt: Änderungen gelten nur für die Sitzung und sie starten immer sauber. Einen Übungsstand speicherst du als eigene Szene.</p>
     <p><strong>Punkte in allen Modi.</strong> Jede Bahn — Ring, Layer, Zelle und Ending — trägt eigene Punkte mit Position, Aktiv-Flag, Akzent und Tonstufe. Auf eine freie Stelle der Bahn klicken setzt einen Punkt, Ziehen verschiebt ihn im 48er-Raster mit Positionsanzeige als Bruch, Antippen schaltet aktiv/stumm, Umschalt-Klick setzt oder entfernt den Akzent, Alt-Klick oder langes Drücken löscht ihn — bis zur leeren Bahn. Die Zahl in der Karte ist die eingestellte Basis-Punktzahl; Punkte in der Geometrie zu setzen oder zu löschen ändert sie nicht. „Punkte zurücksetzen“ (runder Pfeil) stellt genau diese Basis-Punkte gleichmäßig verteilt wieder her — Tonfolge, Schaltungen und Akzente bleiben erhalten, während der Wiedergabe greift es sauber ab dem nächsten Umlauf beziehungsweise Takt.</p>
     <p><strong>Orbit.</strong> Jeder Ring ist eine Bahn; ein laufender Punkt umkreist alle Ringe in derselben Zeit und löst beim Passieren jedes aktiven Punkts einen Ton aus. Die Detailkarten sprechen dieselbe Sprache: links Punkte beziehungsweise Pattern und Form (Symbole), daneben Stimme, Oktave und Tonfolge. In der Ringkarte zeigt eine Punktzeile alle Punkte in Phasenreihenfolge, das Lauflicht markiert während der Wiedergabe den gerade passierten Punkt; Antippen schaltet aktiv/stumm, Umschalt-Klick oder langes Drücken den Akzent. Volume, Decay sowie Reverb- und Delay-Sends aller Bahnen stehen im globalen Mixer (vertikale Fader: ziehen oder Pfeiltasten, Doppelklick setzt den Standard). Die Farbe steckt im Punkt im Kartenkopf — ein Klick öffnet die kleine Palette. Mit dem Schalter „Eigene Skala“ bekommt eine Bahn eigenen Grundton und eigene Skala, sonst erbt sie die globale Tonart aus der Tonart-Gruppe, der Master-Out steht als eigener Kanalzug am Ende des Mixers — der Tempo-Slider selbst wohnt in der Playbar.</p>
     <p><strong>Solo und Stumm.</strong> Jede Karte trägt im Kopf zwei Schalter wie am Mischpult: <strong>S</strong> für Solo und <strong>M</strong> für Stumm, auch eingeklappt erreichbar; im Mixer stehen dieselben Schalter an jedem Kanalzug und bleiben mit den Kartenköpfen synchron. Ist mindestens ein Solo aktiv, spielen nur die Solo-Bahnen — mehrere Solos gleichzeitig sind möglich, und Stumm schlägt Solo: Eine stumme Solo-Bahn bleibt still. Alle Solos aus heißt normaler Betrieb. Nicht hörbare Bahnen sind in der Geometrie gedimmt, bleiben aber editierbar; Abschnitte in der Studie und die Zellen-Kette im Riff gelten weiter und filtern zusätzlich. Der MIDI-Export enthält nur hörbare Bahnen, eigene Szenen und JSON speichern den Solo-Zustand mit — Presets, Init und Zufall laden ohne Solo.</p>
     <p><strong>Studie.</strong> Bis zu sechs Layer als Polygone auf einem gemeinsamen Umlauf, jeder mit eigener Bahn und eigenen Punkten; bei überlappenden Bahnen gilt die nächstgelegene, der aktive Layer ist hervorgehoben. In der Layerkarte stehen links Punktzahl, Pattern-Zeile und Werkzeuge (Rotieren, Invertieren, Umkehren, Leeren, Euklidisch verteilen, Zufalls-Pattern), daneben Stimme, Oktave, eigene Skala und Tonfolge; Volume, Decay und Effekt-Sends stehen im Mixer. Pattern-Zeile, Tonfolge-Chips und Werkzeuge arbeiten auf denselben Punkten in Phasenreihenfolge; das Lauflicht in der Pattern-Zeile markiert während der Wiedergabe den gerade gespielten Punkt, pausierende Layer bleiben gedimmt. Die Polygon-Flächen sind dezent in Bahnfarbe gefüllt; Flächen, Puls, Raster, Zahlen und Gemeinsam/Geteilt stehen global in der Ansicht-Gruppe und gelten in allen drei Modi. <strong>Abschnitte</strong> bestimmen, welche Layer in welchem Takt spielen; „Aufbau erzeugen“ baut eine Steigerung über vier Abschnitte. Layer, die im aktuellen Abschnitt pausieren, bleiben gedimmt sichtbar.</p>
-    <p><strong>Riff.</strong> Der innere Riff-Kreis zeigt die im Editor gewählte Zelle und ist direkt bespielbar; jede der drei <strong>Zellen</strong> A, B und C hat ihr eigenes Punktmuster, die <strong>Kette</strong> (z. B. A A B C) bestimmt die Reihenfolge, jede Zelle spielt einen Takt. Der innere Ending-Kreis hat eigene Punkte und spielt im letzten Takt der Kette. Zellen- und Ending-Karte zeigen Pattern mit Lauflicht auf dem gerade gespielten Punkt (nicht aktive Zelle und Ending außerhalb des letzten Takts gedimmt), Stimme, Oktave, eigene Skala und Tonfolge — ohne Mix-Fader: Die stehen im globalen <strong>Mixer</strong>, als Kanalzüge für Zelle A, B und C, das Ending sowie Takt- und Subdivision-Klick, je mit S/M, vertikalen Fadern für Volume und Decay sowie Reverb- und Delay-Sends. Die Akzent-Stimme steht in der Zellenkarte und gilt für alle Zellen, die Meter-Stimme im Takt-Klick-Kanalzug des Mixers färbt beide Klick-Kanäle. Solo auf einer Zelle oder dem Ending macht die Klicks still; Solo auf einem Klick-Kanal lässt nur die Solo-Kanäle spielen. Der äußere Takt-Ring (3/4, 4/4, 5/4, 7/8, 6/8, 2/4, 8tel- oder 16tel-Subdivision) ist die feste Referenz; die Subdivision lässt sich an- und ausschalten und entspricht dem Sub-Klick im Mixer. <strong>Parallel</strong> (Schalter in „Takt &amp; Zellen“) lässt Zellen A, B, C und Ending gleichzeitig jeden Takt spielen wie Ringe oder Layer; Kette, Ending-nur-letzter-Takt und Morph pausieren dann. Die Punkte aller vier Bahnen lassen sich in der Bühne direkt setzen, ziehen und schalten, die angetippte Bahn wird die aktive. <strong>Morph</strong> rotiert alle Zellenmuster nach jeder Phrase einen Punktabstand weiter. Die <strong>Tempo-Modulation</strong> macht aus einer Gruppierung (z. B. 3 Sechzehntel) die neue Viertel — Übernehmen wechselt sofort am Taktanfang, Andeuten spielt die Gruppierung vorher als Akzente, Überlappen lässt sie ins neue Tempo hineinlaufen.</p>
+    <p><strong>Riff.</strong> Alle drei <strong>Zellen</strong> A, B und C liegen als konzentrische Kreise in der Bühne — A außen, C innen —, das <strong>Ending</strong> als innerster Kreis, wenn es an ist, und außen der Takt-Ring als feste Referenz. Jede Zelle hat ihr eigenes Punktmuster und spielt einen Takt, die <strong>Kette</strong> (z. B. A A B C) bestimmt die Reihenfolge. Die spielende Zelle ist hell hervorgehoben und steht als Buchstabe in der Mitte, die anderen Zellen bleiben dezent sichtbar; die ausgewählte Bahn trägt einen hellen Rand — auch wenn gerade eine andere spielt. In Pause steht die ausgewählte Zelle in der Mitte. Das Ending hat eigene Punkte, spielt im letzten Takt der Kette über dem Riff und ist nur dann hell. In der Gruppe <strong>Zellen-Kette</strong> steht es als eigener Chip hinter den Ketten-Chips, zum Beispiel A A B C + Ending: Er leuchtet im letzten Takt, im Parallelmodus durchgehend, Antippen schaltet das Ending an oder aus und Edit daneben springt zu seiner Karte in der Gruppe Zellen, wo Stimme, Tonfolge und Muster bearbeitet werden. Antippen einer Bahn wählt sie, Punkte aller vier Bahnen lassen sich direkt setzen, ziehen und schalten; ein Klick in einen Bereich der geteilten Ansicht öffnet zusätzlich ihre Karte. Die Gruppe <strong>Takt</strong> bündelt Taktart, Subdivision (an/aus, 8tel oder 16tel), Takt-Klick, Basis-Punkte für alle Zellen, Parallel, Morph, Riff stumm und die Akzent-Stimme, die für Akzente aller Zellen gilt. In der Gruppe <strong>Zellen</strong> haben Zelle A, B, C und das Ending je eine eigene Karte wie Ringe und Layer: Name und Rolle, Kurzangabe, S/M und Pegel im Kopf, einzeln auf- und zuklappbar, darin Punktzahl, Pattern mit Lauflicht auf dem gerade gespielten Punkt (nicht spielende Zellen und Ending außerhalb des letzten Takts gedimmt), Werkzeuge, Form und Farbe, Stimme, Oktave, eigene Skala und Tonfolge; Ending an/aus steht in seiner Karte und am Ending-Chip in der Zellen-Kette, beide bleiben synchron. Karten-Klick wählt die Bahn. Mix-Fader stehen im globalen <strong>Mixer</strong>, als Kanalzüge für Zelle A, B und C, das Ending sowie Takt- und Subdivision-Klick, je mit S/M, vertikalen Fadern für Volume und Decay sowie Reverb- und Delay-Sends; die Meter-Stimme im Takt-Klick-Kanalzug färbt beide Klick-Kanäle, der Edit-Knopf des Sub-Klicks springt zur Gruppe „Takt“. Solo auf einer Zelle oder dem Ending macht die Klicks still; Solo auf einem Klick-Kanal lässt nur die Solo-Kanäle spielen. Der äußere Takt-Ring (3/4, 4/4, 5/4, 7/8, 6/8, 2/4, 8tel- oder 16tel-Subdivision) ist die feste Referenz; die Subdivision lässt sich an- und ausschalten und entspricht dem Sub-Klick im Mixer. <strong>Parallel</strong> (Schalter in „Takt“) lässt Zellen A, B, C und Ending gleichzeitig jeden Takt spielen wie Ringe oder Layer, alle hell, in der Mitte steht ∥; Kette, Ending-nur-letzter-Takt und Morph pausieren dann. <strong>Morph</strong> rotiert alle Zellenmuster nach jeder Phrase einen Punktabstand weiter. Die <strong>Tempo-Modulation</strong> macht aus einer Gruppierung (z. B. 3 Sechzehntel) die neue Viertel — Übernehmen wechselt sofort am Taktanfang, Andeuten spielt die Gruppierung vorher als Akzente, Überlappen lässt sie ins neue Tempo hineinlaufen.</p>
     <ul>
       <li><strong>Klang:</strong> Grundton und Skala gelten global für alle Modi (Dur, Moll, Dorisch, Pentatoniken, „Alle Töne“ für jeden Halbton); jede Bahn kann mit „Eigene Skala“ davon abweichen und zeigt ihre Tonart dann in der Karte; Presets, Init und Zufall laden als Erbe der globalen Tonart — einzige Ausnahme ist der Glas-Ring im Groove-Preset „Leiser Puls“, der eine eigene Skala mitbringt. Je Ring, Layer, Zelle und Ending: Stimme, Oktave und Tonfolge als Chips — Klick höher, Alt-/Rechtsklick tiefer, „Umkehren“ spiegelt die Reihe. Aufwärts, Abwärts und Pendeln ordnen eine eigene Tonfolge nur neu, ohne ihre Töne zu ersetzen; nur die unveränderte Standardleiter wird als Leiter der gewählten Richtung erzeugt. Die Stimmenauswahl hat zwei Gruppen: <strong>Melodisch</strong> (Glas, Holz, Metall, Tief, Pluck Warm, Pluck Bright, Pad, Deep Bass) und <strong>Rhythmisch</strong> (Kick, Snare, Clap, HiHat geschlossen, HiHat offen, Shaker, Rim, Tom) — auch für Akzent- und Meter-Stimme. Die Plucks klingen wie gezupfte Saiten, warm wie Nylon, bright wie Stahl; das Pad legt eine weiche Fläche darunter, der Deep Bass das Fundament. Bei einer Rhythmus-Stimme pausieren Tonfolge, Oktave und eigene Skala sichtbar gedimmt, bleiben aber erhalten; zurück auf eine melodische Stimme stellt alles wieder her. Nur die Tom folgt der Tonhöhe, ihre Tonfolge bleibt aktiv. Akzente schlagen bei Rhythmus-Stimmen lauter und heller, die geschlossene HiHat akzentuiert offener, und der Decay-Fader steuert die Schlaglänge. So wird ein Ring zur Kick, einer zur HiHat, einer spielt melodisch darüber. Der Mixer regelt Volume, Decay und Effekt-Sends aller Kanäle des aktiven Modus, im Riff inklusive der Klicks.</li>
-      <li><strong>Presets:</strong> 51 eigene Presets, 17 je Modus, nach Kategorien filterbar und durchsuchbar. Die Kategorie „Groove“ bringt je Modus drei Presets mit den Rhythmus-Stimmen — vom leisen Puls bis zum treibenden Vier-auf-dem-Boden. Ganz oben steht je Modus „Init – leerer Anfang“: alles auf Null, eine leere Bahn für den kompletten Neuaufbau. Die farbigen Punkte vor jedem Preset zählen seine Ringe beziehungsweise Layer; im Riff-Modus zählen die genutzten Zellen, plus ein Punkt fürs aktive Ending. Eigene Szenen lassen sich speichern (bleiben in diesem Browser). Der Download-Knopf an jedem Eintrag exportiert genau dieses Preset oder diese Szene als JSON, ohne sie vorher laden zu müssen. Importieren geht in jeden Modus: Eine Orbit-Szene wird in Studie zu Layern und im Riff zu Zellen plus Ending übersetzt, Punkte, Tonfolgen, Stimmen, Pegel, Sends, Tonart und Effekte wandern mit. In den Riff schaltet der Import Parallel ein und die Klicks aus, damit alle Bahnen gleichzeitig spielen; das Tempo wird umgerechnet, weil Orbit und Studie Umläufe zählen (Kreis = 4 Viertel) und Riff Viertel — 24 BPM Orbit werden 96 BPM Riff, umgekehrt durch 4. So lässt sich aus einem Groove ein Song in mehreren Modi aufbauen.</li>
-      <li><strong>Ansicht:</strong> Die globale Gruppe gilt für Orbit, Studie und Riff zugleich: <strong>Flächen</strong> füllt Layer-Polygone, Riff-Form und Ringflächen dezent in Bahnfarbe, <strong>Puls</strong> lässt gespielte Knoten in allen Modi aufblitzen und pulsieren (in Studie dazu ein expandierender Ring je Umlauf), <strong>Raster</strong> und <strong>Zahlen</strong> sind Lesehilfen mit Hilfslinien und Punktnummern. Eigene Szenen und JSON speichern die Ansicht mit; Presets ohne eigene Ansicht-Werte behalten deine Einstellung. <strong>Gemeinsam/Geteilt</strong> schaltet die Bühne für alle Modi: Geteilt gibt jeder Bahn einen eigenen Bereich im Raster — Ringe in Orbit, Layer in Studie, genutzte Zellen und Ending im Riff mit Takt-Ring als Referenz in jedem Bereich; Punkte lassen sich dort direkt setzen, ziehen und schalten, ein Klick in einen Bereich wählt die Bahn und öffnet ihre Karte, pausierende oder gedimmte Bahnen bleiben mit Tag sichtbar. Der <strong>Zeichenmodus</strong> Spuren/Linien steht ebenfalls hier und wirkt nur in Orbit: Spuren sammeln die Bewegung als Zeichnung, Linien verbinden die laufenden Punkte der Ringe; „Zeichnung löschen“ daneben leert die Spuren.</li>
+      <li><strong>Presets:</strong> 59 Presets inklusive acht Lernpresets der Kategorie „Tutorial“, nach Kategorien filterbar und durchsuchbar. Die Lernpresets stehen in der Kategorie „Tutorial“, gehören zu den acht Lektionen im Tutorial-Knopf oben und starten immer sauber, ohne Entwurf oder Diskette. Die Kategorie „Groove“ bringt je Modus drei Presets mit den Rhythmus-Stimmen — vom leisen Puls bis zum treibenden Vier-auf-dem-Boden. Ganz oben steht je Modus „Init – leerer Anfang“: alles auf Null, eine leere Bahn für den kompletten Neuaufbau. Die farbigen Punkte vor jedem Preset zählen seine Ringe beziehungsweise Layer; im Riff-Modus zählen die genutzten Zellen, plus ein Punkt fürs aktive Ending. Eigene Szenen lassen sich speichern (bleiben in diesem Browser). Der Download-Knopf an jedem Eintrag exportiert genau dieses Preset oder diese Szene als JSON, ohne sie vorher laden zu müssen. Importieren geht in jeden Modus: Eine Orbit-Szene wird in Studie zu Layern und im Riff zu Zellen plus Ending übersetzt, Punkte, Tonfolgen, Stimmen, Pegel, Sends, Tonart und Effekte wandern mit. In den Riff schaltet der Import Parallel ein und die Klicks aus, damit alle Bahnen gleichzeitig spielen; das Tempo wird umgerechnet, weil Orbit und Studie Umläufe zählen (Kreis = 4 Viertel) und Riff Viertel — 24 BPM Orbit werden 96 BPM Riff, umgekehrt durch 4. So lässt sich aus einem Groove ein Song in mehreren Modi aufbauen.</li>
+      <li><strong>Ansicht:</strong> Die globale Gruppe gilt für Orbit, Studie und Riff zugleich: <strong>Flächen</strong> füllt Layer-Polygone, Riff-Form und Ringflächen dezent in Bahnfarbe, <strong>Puls</strong> lässt gespielte Knoten in allen Modi aufblitzen und pulsieren (in Studie dazu ein expandierender Ring je Umlauf), <strong>Raster</strong> und <strong>Zahlen</strong> sind Lesehilfen mit Hilfslinien und Punktnummern. Eigene Szenen und JSON speichern die Ansicht mit; Presets ohne eigene Ansicht-Werte behalten deine Einstellung. <strong>Gemeinsam/Geteilt</strong> schaltet die Bühne für alle Modi: Geteilt gibt jeder Bahn einen eigenen Bereich im Raster — Ringe in Orbit, Layer in Studie, genutzte Zellen und Ending im Riff mit Takt-Ring als Referenz in jedem Bereich; Punkte lassen sich dort direkt setzen, ziehen und schalten, ein Klick in einen Bereich wählt die Bahn und öffnet ihre Karte; die ausgewählte Bahn trägt einen hellen Rahmen, die spielende ist hell hervorgehoben, pausierende oder gedimmte Bahnen bleiben mit Tag sichtbar. Der <strong>Zeichenmodus</strong> Spuren/Linien steht ebenfalls hier und wirkt nur in Orbit: Spuren sammeln die Bewegung als Zeichnung, Linien verbinden die laufenden Punkte der Ringe; „Zeichnung löschen“ daneben leert die Spuren.</li>
       <li><strong>Zufall und Zufall+:</strong> Zufall würfelt eine spielbare Geometrie und bleibt melodisch, Zufall+ greift weiter — mehr Schichten, ungerade Verhältnisse, eigene Muster, Stimmen und Skalen, Rhythmus-Stimmen inklusive. Beide tragen dasselbe Symbol in der Playbar, Zufall+ mit kleinem Plus.</li>
       <li><strong>MIDI-Export:</strong> Standard-MIDI-Datei für den aktiven Modus, 2 bis 16 Umläufe oder Takte, eine Spur je Ring, Layer oder Zelle. Der Spurname ist der Bahnname, sonst die Rolle. Tempo und Taktart als Meta-Events, Akzente lauter. Rhythmus-Stimmen landen als GM-Schlagzeugnoten auf Kanal 10 (Kick, Snare, HiHat und Co. gleich richtig belegt), die Tom exportiert ihre Tonfolge-Noten auf einem normalen Kanal. Direkt in die DAW ziehen.</li>
       <li><strong>WAV-Export:</strong> Der aktive Modus als Stereo-WAV (44,1 kHz, 16 Bit), 2 bis 16 Umläufe oder Takte, offline berechnet — mit allen hörbaren Bahnen, Stimmen, Effekt-Sends, Master und Limiter wie eingestellt, plus drei Sekunden Ausklang für Hall- und Delay-Fahnen. Die Live-Wiedergabe läuft dabei ungestört weiter.</li>
       <li><strong>PNG-Export:</strong> Bild der Bühne in 1:1, 4:5, 9:16 oder 16:9.</li>
       <li><strong>Tempo:</strong> In Orbit und Studie zählt BPM volle Umläufe beziehungsweise Takte pro Minute, im Riff-Modus Viertel pro Minute.</li>
     </ul>
-    <p><strong>Mixer und Effekte.</strong> Der Mixer zeigt immer die Kanäle des aktiven Modus: Ringe in Orbit, Layer in Studie, Zellen, Ending und Klicks im Riff. Je Kanal stehen Volume, Decay und zwei Sends: <strong>Reverb</strong> schickt in einen gemeinsamen Raum (Raum, Saal oder Kathedrale, mit Decay, Dämpfung und Return), <strong>Delay</strong> in ein tempo-synchrones Echo (4tel, 8tel, 8tel punktiert, 16tel oder 8tel-Triole, mit Feedback, Ton und Return). Die Effekt-Karten stehen am Ende der Kanalzüge, danach der Master-Out mit Stereo-Pegelanzeige, Clip-Anzeige, Limiter und Stumm-Schalter. Jeder Kanalzug hat eine Pegelanzeige neben dem Volume-Fader (grün, gelb, rot, mit Peak-Hold-Marke); dieselbe Anzeige steht dezent als Balken im Kopf jeder Detailkarte, auch eingeklappt, damit beim Bearbeiten sichtbar ist, ob die Bahn gerade spielt. Der <strong>Edit</strong>-Knopf unten in einem Kanalzug springt direkt zur Detailkarte dieser Bahn und öffnet sie; beim Takt-Klick schaltet der kleine Schalter unten den Klick an oder aus, beim Sub-Klick springt er zu „Takt &amp; Zellen“. Stumme oder durch Solo ausgeschlossene Kanäle schicken nichts in die Effekte; bereits klingende Echos dürfen auslaufen.</p>
+    <p><strong>Mixer und Effekte.</strong> Der Mixer zeigt immer die Kanäle des aktiven Modus: Ringe in Orbit, Layer in Studie, Zellen, Ending und Klicks im Riff. Je Kanal stehen Volume, Decay und zwei Sends: <strong>Reverb</strong> schickt in einen gemeinsamen Raum (Raum, Saal oder Kathedrale, mit Decay, Dämpfung und Return), <strong>Delay</strong> in ein tempo-synchrones Echo (4tel, 8tel, 8tel punktiert, 16tel oder 8tel-Triole, mit Feedback, Ton und Return). Die Effekt-Karten stehen am Ende der Kanalzüge, danach der Master-Out mit Stereo-Pegelanzeige, Clip-Anzeige, Limiter und Stumm-Schalter. Jeder Kanalzug hat eine Pegelanzeige neben dem Volume-Fader (grün, gelb, rot, mit Peak-Hold-Marke); dieselbe Anzeige steht dezent als Balken im Kopf jeder Detailkarte, auch eingeklappt, damit beim Bearbeiten sichtbar ist, ob die Bahn gerade spielt. Der <strong>Edit</strong>-Knopf unten in einem Kanalzug springt direkt zur Detailkarte dieser Bahn und öffnet sie; beim Takt-Klick schaltet der kleine Schalter unten den Klick an oder aus, beim Sub-Klick springt er zur Gruppe „Takt“. Stumme oder durch Solo ausgeschlossene Kanäle schicken nichts in die Effekte; bereits klingende Echos dürfen auslaufen.</p>
     <p>Klang und Bild laufen über dieselbe Audio-Zeitbasis: Ereignisse werden im Voraus geplant, die Visualisierung liest dieselbe Uhr. Dadurch bleiben Ton und Aufblitzen synchron, auch bei vielen Schichten.</p>
   </div>
   <div class="info-foot">
@@ -3004,7 +3179,20 @@
             {color:5,shape:"ring",vol:.5,voice:"hihatOffen",decay:45,dir:"eigen",
              nodes:[[0,1,0,0],[.125,1,1,1],[.25,1,2,0],[.375,1,3,1],[.5,1,4,0],[.625,1,3,1],[.75,1,2,0],[.875,1,1,1]]},
             {color:4,shape:"dot",vol:.8,voice:"deepBass",octave:-1,decay:42,dir:"eigen",reverbSend:.12,delaySend:0,
-             nodes:[[.125,1,0,0],[.375,1,0,0],[.625,1,0,0],[.875,1,2,0]]}]}
+             nodes:[[.125,1,0,0],[.375,1,0,0],[.625,1,0,0],[.875,1,2,0]]}]},
+    {name:"Lektion 1 · Erster Groove",cat:"Tutorial",desc:"Aufgabe: Play drücken, zuhören, einen Punkt ziehen.",bpm:22,root:"D",scale:"mollPent",reverb:.3,drawMode:"trails",
+     rings:[{n:3,color:0,shape:"dot",vol:.9,voice:"holz",name:"Puls"},{n:4,color:1,shape:"ring",vol:.8,voice:"glas",name:"Antwort"}]},
+    {name:"Lektion 2 · Punkte setzen",cat:"Tutorial",desc:"Aufgabe: Punkt setzen, ziehen, antippen, Akzent setzen.",bpm:24,root:"C",scale:"durPent",reverb:.25,drawMode:"lines",
+     rings:[{n:4,color:0,shape:"dot",vol:.9,voice:"holz",name:"Üben"},{n:3,color:3,shape:"ring",vol:.72,voice:"glas",name:"Gegenüber"}]},
+    {name:"Lektion 3 · Klang formen",cat:"Tutorial",desc:"Aufgabe: Stimme wechseln, Tonfolge umkehren, Eigene Skala testen.",bpm:26,root:"G",scale:"dorisch",reverb:.32,drawMode:"trails",
+     rings:[{n:5,color:0,shape:"dot",vol:.85,voice:"pluckWarm",dir:"auf",name:"Melodie"},{n:3,color:1,shape:"ring",vol:.78,voice:"tief",octave:-1,name:"Fundament"}]},
+    {name:"Lektion 4 · Mixer und Effekte",cat:"Tutorial",desc:"Aufgabe: Volume, Decay, Reverb- und Delay-Send bewegen.",bpm:24,root:"A",scale:"mollPent",reverb:.35,drawMode:"trails",
+     rings:[{n:4,color:0,shape:"dot",vol:.9,voice:"kick",decay:45,name:"Kick"},{n:8,color:5,shape:"ring",vol:.5,voice:"hihatGeschlossen",decay:35,name:"HiHat"},{n:5,color:3,shape:"diamond",vol:.68,voice:"glas",decay:62,reverbSend:.5,delaySend:.22,name:"Echo"}]},
+    {name:"Lektion 7 · Groove zum Song",cat:"Tutorial",desc:"Aufgabe: Szene exportieren und in Studie oder Riff importieren.",bpm:24,root:"D",scale:"mollPent",reverb:.3,drawMode:"trails",
+     rings:[{n:4,color:0,shape:"dot",vol:.92,voice:"kick",decay:45,name:"Kick"},{n:8,color:5,shape:"ring",vol:.48,voice:"hihatGeschlossen",decay:35,name:"HiHat"},{n:5,color:3,shape:"diamond",vol:.7,voice:"pluckWarm",name:"Melodie"},{n:3,color:1,shape:"ring",vol:.78,voice:"deepBass",octave:-1,name:"Bass"}]},
+    {name:"Lektion 8 · Speichern und Export",cat:"Tutorial",desc:"Aufgabe: Ändern, als eigene Szene speichern, MIDI oder WAV exportieren.",bpm:25,root:"F",scale:"durPent",reverb:.3,drawMode:"trails",
+     rings:[{n:4,color:0,shape:"dot",vol:.88,voice:"holz",name:"Basis"},{n:6,color:3,shape:"ring",vol:.74,voice:"glas",name:"Spiel"}]}
+
   ],
   studie:[
     {name:"Init – leerer Anfang",cat:"Init",desc:"Alles auf Null: eine leere Bahn, Punkte selbst setzen.",bpm:35,root:"C",scale:"mollPent",reverb:0,drawMode:"trails",master:.8,masterMuted:false,
@@ -3058,7 +3246,11 @@
      layers:[{steps:8,pattern:"X.....x.",color:0,voice:"kick",vol:.9,decay:48},
              {steps:8,pattern:"..X...X.",color:2,voice:"rim",vol:.65,decay:48},
              {steps:8,pattern:"x.x.x.x.",color:1,voice:"shaker",vol:.4,decay:55},
-             {steps:5,pattern:"X..x.",color:3,voice:"pluckWarm",vol:.58,decay:60,dir:"pendeln",reverbSend:.45,delaySend:.14}]}
+             {steps:5,pattern:"X..x.",color:3,voice:"pluckWarm",vol:.58,decay:60,dir:"pendeln",reverbSend:.45,delaySend:.14}]},
+    {name:"Lektion 5 · Studie und Abschnitte",cat:"Tutorial",desc:"Aufgabe: Abschnitte ansehen und Aufbau erzeugen.",bpm:36,root:"D",scale:"dorisch",reverb:.3,
+     layers:[{steps:4,pattern:"X..x",color:1,voice:"tief",vol:.9,name:"Fundament"},{steps:5,pattern:"X..x.",color:0,voice:"holz",vol:.82,name:"Schicht"},{steps:7,pattern:"X..x..x",color:3,voice:"glas",vol:.72,name:"Spitze"}],
+     sections:[{bars:2,active:[0]},{bars:2,active:[0,1]},{bars:2,active:[0,1,2]}]}
+
   ],
   riff:[
     {name:"Init – leerer Anfang",cat:"Init",desc:"Alles auf Null: eine leere Bahn, Punkte selbst setzen.",bpm:35,root:"C",scale:"mollPent",reverb:0,drawMode:"trails",master:.8,masterMuted:false,
@@ -3134,7 +3326,11 @@
               {pattern:"xxX.xxX.",voice:"kick",vol:.92,decay:48}],
        chain:"AABA",
        ending:{slots:4,pattern:"x.xX",voice:"tom",vol:.85,decay:55,enabled:true},
-       accentVoice:"snare",meterVoice:"klick",meterVol:.14,subVol:.04}}
+       accentVoice:"snare",meterVoice:"klick",meterVol:.14,subVol:.04}},
+    {name:"Lektion 6 · Riff und Kette",cat:"Tutorial",desc:"Aufgabe: Kette A A B C hören, Ending und Morph schalten.",bpm:104,root:"D",scale:"mollPent",reverb:.26,
+     riff:{steps:7,meter:[4,4],sub:16,cells:[{pattern:"X.x.x..",voice:"holz",name:"Basis"},{pattern:"X..x.x.",voice:"metall",name:"Antwort"},{pattern:"x.X.x..",voice:"glas",name:"Spitze"}],chain:"AABC",
+       ending:{slots:4,pattern:"x.xX",voice:"metall",enabled:true,name:"Fill"},meterVol:.35,subVol:.12,morph:false}}
+
   ]};
 
   var state={
@@ -4328,6 +4524,7 @@
     clearInterval(schedulerTimer);
     schedulerTimer=setInterval(schedulerTick,25);
     updateTransportUI();
+    if(state.appMode==="riff") updateChainUI();
   }
   function pause(){
     flushPendingResets();
@@ -4340,7 +4537,7 @@
     cancelModulation();
     prevPoints=null;
     updateTransportUI();
-    if(state.appMode==="riff") updateModulationUI();
+    if(state.appMode==="riff"){ updateModulationUI(); updateChainUI(); }
   }
   function togglePlay(){ state.playing?pause():play(); }
   function restart(){
@@ -4355,7 +4552,7 @@
     }else{
       state.phase=0;
     }
-    if(state.appMode==="riff") updateModulationUI();
+    if(state.appMode==="riff"){ updateModulationUI(); updateChainUI(); }
     drawFrame(performance.now());
   }
   /* Neuen Zustand in einen Modus laden (Preset, Zufall, Szene, Import). */
@@ -4637,15 +4834,13 @@
     return inner+(outer-inner)*(i/(count-1));
   }
   /* Eine Quelle für die Riff-Radien der gemeinsamen Ansicht:
-     Zeichnung und Hit-Testing lesen dieselben Werte. Parallel
-     liegen alle Bahnen konzentrisch, sonst die gewählte Zelle
-     innen und das Ending darunter. */
+     Zeichnung und Hit-Testing lesen dieselben Werte. Alle
+     Zellen A/B/C liegen immer konzentrisch (A außen, C innen),
+     das Ending als innerster Kreis darunter, der Takt-Ring
+     außen als feste Referenz — in Kette und Parallel gleich. */
   function riffSharedRadii(){
-    if(state.riff&&state.riff.parallel)
-      return {cells:[view.R*0.80,view.R*0.65,view.R*0.50],
-        ending:view.R*0.35};
-    return {cells:[view.R*0.62,view.R*0.62,view.R*0.62],
-      ending:view.R*0.36};
+    return {cells:[view.R*0.80,view.R*0.65,view.R*0.50],
+      ending:view.R*0.35};
   }
   function pointAt(radius,phase,cx,cy){
     var a=-Math.PI/2+phase*Math.PI*2;
@@ -5280,17 +5475,25 @@
       }
     }
   }
-  /* Eine Riff-Bahn (Zelle oder Ending) an beliebiger Mitte. */
-  function drawRiffTrack(holder,kind,cx,cy,radius,dim,selected){
+  /* Eine Riff-Bahn (Zelle oder Ending) an beliebiger Mitte.
+     Zwei getrennte Signale: Die spielende Bahn ist hell und
+     kräftig in ihrer Farbe, die ausgewählte trägt zusätzlich
+     einen hellen Rand — auch wenn gerade eine andere spielt. */
+  function drawRiffTrack(holder,kind,cx,cy,radius,dim,selected,playing){
     var hex=PALETTE[holder.colorIdx!=null?holder.colorIdx:(kind==="ending"?2:0)].hex;
     var key=kind==="ending"?"ending":"cell:"+holder.label;
     var hovered=hoverHit&&hoverHit.key===key&&!hoverHit.pointId;
-    ctx.strokeStyle=hexToRgba(hex,((hovered||selected)?0.75:0.42)*dim);
-    ctx.lineWidth=(hovered||selected)?2:1.3;
+    if(selected){
+      ctx.strokeStyle="rgba(238,242,234,"+(0.88*Math.max(dim,0.65))+")";
+      ctx.lineWidth=3.6;
+      ctx.beginPath(); ctx.arc(cx,cy,radius,0,Math.PI*2); ctx.stroke();
+    }
+    ctx.strokeStyle=hexToRgba(hex,((hovered||playing)?0.85:0.42)*dim);
+    ctx.lineWidth=(hovered||playing)?2.4:1.3;
     ctx.beginPath(); ctx.arc(cx,cy,radius,0,Math.PI*2); ctx.stroke();
     var ordered=sortedPoints(holder.pattern);
     if(state.viewOpts.fills&&ordered.length>2){
-      ctx.fillStyle=hexToRgba(hex,(selected?0.09:0.06)*dim);
+      ctx.fillStyle=hexToRgba(hex,(playing?0.09:selected?0.07:0.05)*dim);
       ctx.beginPath();
       ordered.forEach(function(point,k){
         var pp=nodePoint(radius,point.phase,cx,cy);
@@ -5359,11 +5562,12 @@
         :(track.kind==="cell"
         ? !!(playingCell&&playingCell.label===holder.label)
         : !!(state.playing&&isLastBar));
-      var selected=r.parallel
-        ? (track.kind==="cell"?track.index===state.selectedCell&&!state.selectedEnding
-          : !!state.selectedEnding)
-        : (track.kind==="cell"
-          ? (track.index===state.selectedCell||isPlaying) : isPlaying);
+      /* Ausgewählt und spielt sind getrennte Signale: Der
+         helle Rahmen folgt der Auswahl, Helligkeit und Tag
+         dem Spielstand — auch wenn eine andere Zelle spielt. */
+      var selected=track.kind==="cell"
+        ? track.index===state.selectedCell&&!state.selectedEnding
+        : !!state.selectedEnding;
       var dim=1;
       if(r.muted||!trackAudible(holder)) dim=0.4;
       else if(!r.parallel&&track.kind==="cell"&&state.playing&&!isPlaying) dim=0.62;
@@ -5372,7 +5576,7 @@
       beginSplitPanel(cell,hex,selected,hovered);
       var rOuter=cell.R*0.94, radius=cell.R*0.62;
       drawRiffMeter(cell.cx,cell.cy,rOuter);
-      drawRiffTrack(holder,track.kind,cell.cx,cell.cy,radius,dim,selected);
+      drawRiffTrack(holder,track.kind,cell.cx,cell.cy,radius,dim,selected,isPlaying);
       if(track.kind==="cell"){
         ctx.fillStyle=hexToRgba(hex,dim<1?0.10:0.20);
         ctx.font='700 '+Math.round(cell.R*0.34)+'px "Avenir Next","Segoe UI",system-ui,sans-serif';
@@ -5397,22 +5601,25 @@
         tags,dim>=1,holder,track.kind==="ending"?"Ending":"Zelle "+holder.label);
     });
   }
+  /* Gemeinsame Ansicht: Zellen A/B/C immer konzentrisch,
+     Ending innerster Kreis (wenn an), Takt-Ring außen.
+     Spielende Bahn hell, andere dezent, ausgewählte Bahn
+     mit hellem Rand. Mitte: spielende Zelle als fetter
+     Buchstabe, in Pause die ausgewählte, Parallel ∥. */
   function drawRiffFrame(nowMs){
     if(splitView()){ drawRiffSplitFrame(nowMs); return; }
     processHits();
     drawBackground();
     var r=state.riff; if(!r) return;
     var phase=currentPhase(), cycle=Math.floor(phase);
-    var displayCell=r.cells[state.selectedCell];
-    var playingCell=state.playing?cellForCycle(cycle):null;
-    var hex=PALETTE[displayCell.colorIdx!=null?displayCell.colorIdx:0].hex;
+    var selectedCell=r.cells[state.selectedCell];
+    var playingCell=state.playing&&!r.parallel?cellForCycle(cycle):null;
     var rOuter=view.R*0.94;
     var sharedRadii=riffSharedRadii();
-    var rInner=sharedRadii.cells[state.selectedCell], rEnd=sharedRadii.ending;
     var isLastBar=chainPosForCycle(cycle)===r.chain.length-1;
     if(state.viewOpts.grid){
       ctx.strokeStyle="rgba(232,238,230,0.045)"; ctx.lineWidth=1;
-      [0.3,0.52,0.74].forEach(function(f){
+      [0.35,0.50,0.65,0.80].forEach(function(f){
         ctx.beginPath(); ctx.arc(view.cx,view.cy,view.R*f,0,Math.PI*2); ctx.stroke();
       });
       for(var gIdx=0;gIdx<12;gIdx++){
@@ -5424,48 +5631,63 @@
       }
     }
     drawRiffMeter(view.cx,view.cy,rOuter);
-    var cellDim=(r.muted||!trackAudible(displayCell))?0.4:1;
-    if(r.parallel){
-      /* Alle Bahnen gleichzeitig als konzentrische Kreise,
-         gewählte Zelle hervorgehoben. */
-      r.cells.forEach(function(cell,ci){
-        var dim=(r.muted||!trackAudible(cell))?0.4
-          :(ci===state.selectedCell&&!state.selectedEnding?1:0.78);
-        drawRiffTrack(cell,"cell",view.cx,view.cy,sharedRadii.cells[ci],dim,
-          ci===state.selectedCell&&!state.selectedEnding);
-      });
-      if(r.ending.enabled){
-        var peDim=(r.muted||!trackAudible(r.ending))?0.4
-          :(state.selectedEnding?1:0.9);
-        drawRiffTrack(r.ending,"ending",view.cx,view.cy,sharedRadii.ending,
-          peDim,!!state.selectedEnding);
-      }
-    }else{
-      drawRiffTrack(displayCell,"cell",view.cx,view.cy,rInner,cellDim,false);
-      if(r.ending.enabled){
-        var eDim=(isLastBar&&state.playing?1:0.62)*((r.muted||!trackAudible(r.ending))?0.55:1);
-        drawRiffTrack(r.ending,"ending",view.cx,view.cy,rEnd,eDim,false);
-      }
+    /* Bahnen von außen nach innen: A, B, C, Ending. Parallel
+       spielen alle hell, in der Kette nur die aktuelle Zelle
+       und das Ending im letzten Takt; in Pause steht alles
+       gleich hell, die Auswahl trägt den hellen Rand. */
+    var playingTracks=[];
+    r.cells.forEach(function(cell,ci){
+      var isPlaying=r.parallel?!!state.playing
+        : !!(playingCell&&playingCell.label===cell.label);
+      var dim=(r.muted||!trackAudible(cell))?0.4
+        : (state.playing&&!isPlaying)?0.55:1;
+      var selected=ci===state.selectedCell&&!state.selectedEnding;
+      drawRiffTrack(cell,"cell",view.cx,view.cy,sharedRadii.cells[ci],
+        dim,selected,isPlaying);
+      if(isPlaying) playingTracks.push({holder:cell,radius:sharedRadii.cells[ci]});
+    });
+    if(r.ending.enabled){
+      var endingPlaying=!!state.playing&&(r.parallel||isLastBar);
+      var eDim=(r.muted||!trackAudible(r.ending))?0.4
+        : (state.playing&&!endingPlaying)?0.55:1;
+      drawRiffTrack(r.ending,"ending",view.cx,view.cy,sharedRadii.ending,
+        eDim,!!state.selectedEnding,endingPlaying);
+      if(endingPlaying)
+        playingTracks.push({holder:r.ending,radius:sharedRadii.ending});
     }
-    ctx.fillStyle=hexToRgba(hex,cellDim<1?0.10:0.20);
-    ctx.font='700 '+Math.round(view.R*0.34)+'px "Avenir Next","Segoe UI",system-ui,sans-serif';
+    var centerCell=playingCell||selectedCell;
+    var centerHex=PALETTE[(state.selectedEnding&&!playingCell
+      ? r.ending.colorIdx
+      : centerCell.colorIdx!=null?centerCell.colorIdx:0)].hex;
+    var centerDim=r.muted?0.10:(playingCell||r.parallel&&state.playing)?0.30:0.20;
+    ctx.fillStyle=hexToRgba(centerHex,centerDim);
+    ctx.font='700 '+Math.round(view.R*0.32)+'px "Avenir Next","Segoe UI",system-ui,sans-serif';
     ctx.textAlign="center"; ctx.textBaseline="middle";
-    ctx.fillText(r.parallel?"∥":displayCell.label,view.cx,view.cy-4);
-    if(r.parallel&&state.playing){
+    ctx.fillText(r.parallel?"∥":centerCell.label,view.cx,view.cy-4);
+    var subLabel=r.parallel&&state.playing?"Parallel"
+      : playingCell?"spielt "+playingCell.label
+      : state.selectedEnding?"Ending gewählt":"";
+    if(subLabel){
       ctx.fillStyle="rgba(238,242,234,0.72)";
       ctx.font='600 11px "Avenir Next","Segoe UI",system-ui,sans-serif';
-      ctx.fillText("Parallel",view.cx,view.cy+view.R*0.17);
-    }else if(playingCell){
-      ctx.fillStyle="rgba(238,242,234,0.72)";
-      ctx.font='600 11px "Avenir Next","Segoe UI",system-ui,sans-serif';
-      ctx.fillText("spielt "+playingCell.label,view.cx,view.cy+view.R*0.17);
+      ctx.fillText(subLabel,view.cx,view.cy+view.R*0.17);
     }
     drawRiffMeterFlashes(view.cx,view.cy,rOuter);
     drawPointer(phase,rOuter);
-    var ip=pointAt(rInner,phase), op=pointAt(rOuter,phase);
-    drawShape(ctx,ip.x,ip.y,4.6,displayCell.shape||"dot","#ffffff",
-      (displayCell.shape||"dot")!=="ring");
-    drawShape(ctx,ip.x,ip.y,3.2,displayCell.shape||"dot",hex,true);
+    /* Laufender Punkt auf jeder spielenden Bahn; in Pause
+       auf der ausgewählten Bahn. */
+    var pointerTracks=playingTracks.length?playingTracks
+      : [{holder:state.selectedEnding?r.ending:selectedCell,
+          radius:state.selectedEnding?sharedRadii.ending
+            : sharedRadii.cells[state.selectedCell]}];
+    pointerTracks.forEach(function(pt){
+      var pHex=PALETTE[pt.holder.colorIdx!=null?pt.holder.colorIdx:0].hex;
+      var ip=pointAt(pt.radius,phase);
+      drawShape(ctx,ip.x,ip.y,4.6,pt.holder.shape||"dot","#ffffff",
+        (pt.holder.shape||"dot")!=="ring");
+      drawShape(ctx,ip.x,ip.y,3.2,pt.holder.shape||"dot",pHex,true);
+    });
+    var op=pointAt(rOuter,phase);
     ctx.fillStyle="rgba(238,242,234,0.95)";
     ctx.beginPath(); ctx.arc(op.x,op.y,3.6,0,Math.PI*2); ctx.fill();
   }
@@ -5756,8 +5978,8 @@
   var GROUP_TITLES={
     presets:"Presets", tempo:"Tonart", export:"Export",
     orbitRings:"Ringe", studieLayer:"Layer", studieSections:"Abschnitte",
-    riffCells:"Takt & Zellen",
-    mixer:"Mixer", view:"Ansicht", riffChain:"Zellen-Kette", riffEnding:"Ending",
+    riffCells:"Takt",
+    mixer:"Mixer", view:"Ansicht", riffChain:"Zellen-Kette", riffEnding:"Zellen",
     riffMod:"Tempo-Modulation"
   };
   var groupOpen={
@@ -5827,7 +6049,7 @@
   var DEFAULT_GROUP_ORDER={
     orbit:["mixer","view","presets","orbitRings","tempo","export"],
     studie:["mixer","view","presets","studieLayer","studieSections","tempo","export"],
-    riff:["mixer","view","presets","riffCells","riffChain","riffEnding","riffMod","tempo","export"]
+    riff:["mixer","view","presets","riffCells","riffEnding","riffChain","riffMod","tempo","export"]
   };
   function loadGroupOrderStore(){
     try{
@@ -6145,13 +6367,6 @@
     if(anySolo()) return "Durch Solo aus";
     return "Aktiv";
   }
-  function trackStateSuffix(track){
-    var parts=[];
-    if(track.solo) parts.push("Solo");
-    if(track.muted) parts.push("Stumm");
-    else if(anySolo()&&!track.solo) parts.push("stumm (Solo)");
-    return parts.length?" · "+parts.join(" · "):"";
-  }
   function updateSMButtons(card,label,track){
     var soloBtn=card.querySelector('.sm-btn[data-act="solo"]');
     var muteBtn=card.querySelector('.sm-btn[data-act="mute"]');
@@ -6215,7 +6430,9 @@
         detailCardOpen["studie:"+layer.id]=false;
       });
     else if(mode==="riff"){
-      detailCardOpen["riff:cell"]=false;
+      detailCardOpen["riff:cellA"]=false;
+      detailCardOpen["riff:cellB"]=false;
+      detailCardOpen["riff:cellC"]=false;
       detailCardOpen["riff:ending"]=false;
     }
   }
@@ -6281,6 +6498,30 @@
   function setDetailCardOpen(key,open){
     detailCardOpen[key]=!!open;
     applyDetailCardState(document.querySelector('[data-detail-card="'+key+'"]'));
+  }
+  /* Alle Karten einklappen (Playbar-Knopf): alle Gruppen und
+     alle Detailkarten in allen Modi zu, damit beim Spielen die
+     Übersicht zurückkommt. Nur Anzeige — Wiedergabe, Entwurf,
+     Scrollposition und Modus bleiben unberührt. */
+  function closeAllCards(){
+    closeAllGroups();
+    Object.keys(detailCardOpen).forEach(function(key){
+      detailCardOpen[key]=false;
+    });
+    if(modeData.orbit&&modeData.orbit.rings)
+      modeData.orbit.rings.forEach(function(ring){
+        detailCardOpen["orbit:"+ring.id]=false;
+      });
+    if(modeData.studie&&modeData.studie.layers)
+      modeData.studie.layers.forEach(function(layer){
+        detailCardOpen["studie:"+layer.id]=false;
+      });
+    ["riff:cellA","riff:cellB","riff:cellC","riff:ending"]
+      .forEach(function(key){ detailCardOpen[key]=false; });
+    document.querySelectorAll("[data-detail-card]").forEach(function(card){
+      detailCardOpen[card.dataset.detailCard]=false;
+      applyDetailCardState(card);
+    });
   }
   function wireDetailToggle(card){
     card.querySelectorAll("[data-card-toggle]").forEach(function(btn){
@@ -6558,18 +6799,6 @@
       remove.setAttribute("aria-label",shown+" löschen");
       remove.setAttribute("title",shown+" löschen");
     }
-    if(state.appMode==="riff"&&track&&track.label){
-      var idx=state.riff.cells.indexOf(track);
-      var tab=idx>=0?document.querySelector('#cellTabs [data-cell="'+idx+'"]'):null;
-      if(tab){
-        tab.setAttribute("aria-label",shown+" bearbeiten"+trackStateSuffix(track));
-        var marks="";
-        if(track.solo) marks+=' <span class="tab-sm solo" title="Solo">S</span>';
-        if(track.muted) marks+=' <span class="tab-sm mute" title="Stumm">M</span>';
-        tab.innerHTML=escapeHTML(shown)+marks+
-          ' <span class="playing-dot" data-playing="'+idx+'" hidden>●</span>';
-      }
-    }
     card.querySelectorAll("[data-card-toggle]").forEach(function(toggle){
       toggle.dataset.detailTitle=shown;
     });
@@ -6671,21 +6900,53 @@
   var draftQuiet=false;
   var draftCheckTimer=null;
   var draftWriteTimer=null;
+  function isTutorialPreset(mode,name){
+    var preset=findPreset(mode,name);
+    return !!(preset&&preset.cat==="Tutorial");
+  }
+  function isReadonlyBind(mode,bind){
+    return !!(bind&&bind.kind==="preset"&&isTutorialPreset(mode,bind.name));
+  }
+  function cleanDraftStore(data){
+    var clean={drafts:data&&data.drafts&&typeof data.drafts==="object"?data.drafts:{},
+      variants:data&&data.variants&&typeof data.variants==="object"?data.variants:{}};
+    var changed=false;
+    ["orbit","studie","riff"].forEach(function(mode){
+      (LIBRARY[mode]||[]).forEach(function(preset){
+        if(preset.cat!=="Tutorial") return;
+        var draftId=mode+":preset:"+preset.name;
+        var variantId=mode+":"+preset.name;
+        if(Object.prototype.hasOwnProperty.call(clean.drafts,draftId)){
+          delete clean.drafts[draftId]; changed=true;
+        }
+        if(Object.prototype.hasOwnProperty.call(clean.variants,variantId)){
+          delete clean.variants[variantId]; changed=true;
+        }
+      });
+    });
+    return {data:clean,changed:changed};
+  }
   function readDraftStore(){
     try{
       var raw=localStorage.getItem(DRAFT_KEY);
       var data=raw?JSON.parse(raw):null;
       if(!data||typeof data!=="object") return {drafts:{},variants:{}};
-      return {drafts:data.drafts&&typeof data.drafts==="object"?data.drafts:{},
-        variants:data.variants&&typeof data.variants==="object"?data.variants:{}};
+      var cleaned=cleanDraftStore(data);
+      if(cleaned.changed){
+        try{ localStorage.setItem(DRAFT_KEY,JSON.stringify(cleaned.data)); }catch(e){}
+      }
+      return cleaned.data;
     }catch(e){ return {drafts:{},variants:{}}; }
   }
   function writeDraftStore(data){
-    try{ localStorage.setItem(DRAFT_KEY,JSON.stringify(data)); return true; }
-    catch(e){ return false; }
+    try{
+      localStorage.setItem(DRAFT_KEY,JSON.stringify(cleanDraftStore(data).data));
+      return true;
+    }catch(e){ return false; }
   }
   function presetBind(preset){
-    return {kind:"preset",name:preset.name,sub:preset.desc};
+    return {kind:"preset",name:preset.name,sub:preset.desc,cat:preset.cat,
+      readonly:preset.cat==="Tutorial"};
   }
   function sceneDescOf(scene){
     if(!scene||!scene.data||scene.data.sceneSub==null) return "";
@@ -6794,14 +7055,14 @@
   function currentBindDirty(){
     var mode=state.appMode;
     var bind=sceneBinds[mode];
-    if(!bind||bind.kind==="none"||!draftBaselines[mode]) return false;
+    if(!bind||bind.kind==="none"||isReadonlyBind(mode,bind)||!draftBaselines[mode]) return false;
     return liveSnapshot(mode)!==draftBaselines[mode];
   }
   function flushDraft(mode){
     if(draftQuiet) return;
     mode=mode||state.appMode;
     var bind=sceneBinds[mode];
-    if(!bind||bind.kind==="none"||!draftBaselines[mode]) return;
+    if(!bind||bind.kind==="none"||isReadonlyBind(mode,bind)||!draftBaselines[mode]) return;
     var snap=mode===state.appMode?serializeMode(mode):null;
     if(!snap){
       /* Inaktiver Modus: den zuletzt geschriebenen Entwurf behalten. */
@@ -6824,7 +7085,9 @@
     draftCheckTimer=setTimeout(function(){
       if(draftQuiet) return;
       var bind=sceneBinds[state.appMode];
-      if(bind&&bind.kind!=="none"){
+      if(bind&&isReadonlyBind(state.appMode,bind)){
+        updateDraftUI();
+      }else if(bind&&bind.kind!=="none"){
         if(!currentBindDirty()) clearDraft(state.appMode,bind);
         updateDraftUI();
         clearTimeout(draftWriteTimer);
@@ -6833,6 +7096,7 @@
     },140);
   }
   function draftButtonsHTML(mode,bind){
+    if(isReadonlyBind(mode,bind)) return "";
     var dirty=!!draftOf(mode,bind)||(mode===state.appMode&&sceneBinds[mode]&&
       bindId(mode,sceneBinds[mode])===bindId(mode,bind)&&currentBindDirty());
     return '<span class="draft-actions" data-draft-id="'+escapeHTML(bindId(mode,bind))+'"'+
@@ -6866,7 +7130,7 @@
     sceneBinds[mode]=bind;
     applyLoadedSpec(mode,saved.spec,saved.name,saved.sub);
     setBaselineFromSaved(mode);
-    var draft=draftOf(mode,bind);
+    var draft=isReadonlyBind(mode,bind)?null:draftOf(mode,bind);
     if(draft){
       applyLoadedSpec(mode,draft,saved.name,saved.sub);
       showReadout("Entwurf geladen");
@@ -6960,7 +7224,7 @@
   function saveActiveDraft(){
     var mode=state.appMode;
     var bind=sceneBinds[mode];
-    if(!bind||bind.kind==="none"||!currentBindDirty()) return;
+    if(!bind||bind.kind==="none"||isReadonlyBind(mode,bind)||!currentBindDirty()) return;
     var data=serializeMode(mode);
     if(bind.kind==="scene"){
       var list=loadMyScenes();
@@ -7021,7 +7285,7 @@
   }
   function discardDraft(mode,bind){
     bind=bind||sceneBinds[mode];
-    if(!bind||bind.kind==="none") return;
+    if(!bind||bind.kind==="none"||isReadonlyBind(mode,bind)) return;
     if(!window.confirm("Änderungen verwerfen? Der gespeicherte Stand wird wiederhergestellt.")) return;
     clearDraft(mode,bind);
     if(mode===state.appMode&&sceneBinds[mode]&&bindId(mode,sceneBinds[mode])===bindId(mode,bind)){
@@ -7036,6 +7300,7 @@
     showReadout("Änderungen verworfen");
   }
   function resetPresetVariant(mode,name){
+    if(isTutorialPreset(mode,name)) return;
     if(!window.confirm("Auf Original zurücksetzen? Die gespeicherte Variante wird gelöscht.")) return;
     var store=readDraftStore();
     delete store.variants[mode+":"+name];
@@ -7074,8 +7339,13 @@
     });
   }
   function exportDataForEntry(mode,bind,spec,name,sub){
+    var active=mode===state.appMode&&sceneBinds[mode]&&
+      bindId(mode,sceneBinds[mode])===bindId(mode,bind);
+    if(isReadonlyBind(mode,bind)){
+      return active?serializeMode(mode):sceneExportData(mode,spec,name,sub);
+    }
     var draft=draftOf(mode,bind);
-    if(mode===state.appMode&&sceneBinds[mode]&&bindId(mode,sceneBinds[mode])===bindId(mode,bind)){
+    if(active){
       flushDraft(mode);
       draft=draftOf(mode,bind)||draft;
       if(currentBindDirty()) return serializeMode(mode);
@@ -7084,15 +7354,17 @@
     return sceneExportData(mode,spec,name,sub);
   }
   function restoreDraftsOnBoot(){
+    readDraftStore();
     ["orbit","studie","riff"].forEach(function(mode){
       var preset=startPreset(mode);
       sceneBinds[mode]=presetBind(preset);
       setBaselineFromSaved(mode);
-      var draft=draftOf(mode,sceneBinds[mode]);
+      var draft=isReadonlyBind(mode,sceneBinds[mode])?null:draftOf(mode,sceneBinds[mode]);
       if(draft) modeData[mode]=hydrateMode(mode,draft);
     });
     applyModeData();
-    var activeDraft=draftOf(state.appMode,sceneBinds[state.appMode]);
+    var activeDraft=isReadonlyBind(state.appMode,sceneBinds[state.appMode])
+      ?null:draftOf(state.appMode,sceneBinds[state.appMode]);
     if(activeDraft){
       var view=viewOptsFromSpec(activeDraft);
       if(view) state.viewOpts={fills:view.fills,pulse:view.pulse,grid:view.grid,
@@ -7429,16 +7701,20 @@
       });
     }else if(state.riff){
       var r=state.riff;
-      var cell=r.cells[state.selectedCell];
       var playingLabel=r.chain[chainPosForCycle(cycle)];
-      var cellCard=$("cellCard");
-      if(cellCard&&cell){
+      /* Lauflicht in allen Zellenkarten: spielende Zelle hell,
+         die anderen gedimmt; Parallel alle hell. */
+      r.cells.forEach(function(cell){
+        var card=document.querySelector(
+          '[data-detail-card="riff:cell'+cell.label+'"]');
+        if(!card) return;
         paintLauflicht("cell"+cell.label,
-          cellCard.querySelector('[data-role="pattern"]'),
+          card.querySelector('[data-role="pattern"]'),
           sortedPoints(cell.pattern).map(function(pt){ return pt.phase; }),
-          frac,r.muted||(!r.parallel&&cell.label!==playingLabel)||!trackAudible(cell));
-      }
-      var endingCard=$("endingCard");
+          frac,r.muted||(!r.parallel&&cell.label!==playingLabel)||
+            !trackAudible(cell));
+      });
+      var endingCard=document.querySelector('[data-detail-card="riff:ending"]');
       var isLastBar=chainPosForCycle(cycle)===r.chain.length-1;
       if(endingCard){
         paintLauflicht("ending",
@@ -8265,15 +8541,16 @@
     var channels=r.cells.map(function(cell,ci){
       return mixerTrackChannel("cell"+cell.label,cellShown(cell),cell,85,50,{
         role:"Zelle "+cell.label,
-        selected:ci===state.selectedCell,
-        edit:{group:"riffCells",key:"riff:cell",cellIndex:ci},
+        selected:ci===state.selectedCell&&!state.selectedEnding,
+        edit:{group:"riffEnding",key:"riff:cell"+cell.label,cellIndex:ci},
         extraAudible:function(){ return !r.muted; },
         globalMuted:function(){ return r.muted; }
       });
     });
     channels.push(mixerTrackChannel("ending",endingShown(r.ending),r.ending,70,55,{
       role:"Ending",
-      edit:{group:"riffEnding",selector:"#endingCard"},
+      selected:!!state.selectedEnding,
+      edit:{group:"riffEnding",key:"riff:ending",ending:true},
       enabled:function(){ return r.ending.enabled; },
       extraAudible:function(){ return !r.muted; },
       globalMuted:function(){ return r.muted; }
@@ -8429,8 +8706,8 @@
             voiceOptions(state.riff.meterVoice,true)+'</select></div>'
           : ch.footer==="riffCellsJump"
           ? '<button type="button" class="mixer-edit-btn" data-act="riffCellsJump" '+
-            'aria-label="Takt und Zellen bearbeiten" '+
-            'title="Zu Takt &amp; Zellen springen">Edit</button>'
+            'aria-label="Takt bearbeiten" '+
+            'title="Zur Gruppe Takt springen">Edit</button>'
           : '<div class="mixer-edit-spacer" aria-hidden="true"></div>')+
         '</section>';
     }).join("");
@@ -8464,9 +8741,15 @@
     var target=ch.edit;
     if(!target) return;
     if(target.layerIndex!=null) selectLayer(target.layerIndex);
-    if(target.cellIndex!=null&&target.cellIndex!==state.selectedCell){
+    if(target.cellIndex!=null){
       state.selectedCell=target.cellIndex;
-      renderRiffEditor(); updateSceneUI(); renderMixer();
+      state.selectedEnding=false;
+      syncRiffSelectionUI(); updateSceneUI();
+      drawFrame(performance.now());
+    }
+    if(target.ending){
+      state.selectedEnding=true;
+      syncRiffSelectionUI(); updateSceneUI();
       drawFrame(performance.now());
     }
     setGroupOpen(target.group,true);
@@ -8489,7 +8772,7 @@
     },reduce?60:480);
     showReadout(ch.label+": Karte geöffnet");
   }
-  /* Sprung aus dem Sub-Klick-Kanalzug zur Gruppe „Takt & Zellen“,
+  /* Sprung aus dem Sub-Klick-Kanalzug zur Gruppe „Takt“,
      wo Subdivision-Schalter und 8tel/16tel-Wahl stehen. */
   function jumpToRiffCells(){
     setGroupOpen("riffCells",true);
@@ -8507,7 +8790,7 @@
     if(target) window.setTimeout(function(){
       target.focus({preventScroll:true});
     },reduce?60:480);
-    showReadout("Takt & Zellen geöffnet");
+    showReadout("Takt geöffnet");
   }
   function wireMixer(channels){
     channels.forEach(function(ch){
@@ -8677,82 +8960,151 @@
   function restorePageScroll(x,y){
     if(window.scrollX!==x||window.scrollY!==y) window.scrollTo(x,y);
   }
+  /* Auswahl-Markierung in Karten und Mixer nachziehen, ohne
+     Editor oder Mixer neu aufzubauen (Fokus und Scroll bleiben). */
+  function syncRiffSelectionUI(){
+    var letter="ABC".charAt(state.selectedCell);
+    document.querySelectorAll('[data-detail-card^="riff:"]').forEach(function(card){
+      var key=card.dataset.detailCard;
+      card.classList.toggle("active-track",state.selectedEnding
+        ? key==="riff:ending" : key==="riff:cell"+letter);
+    });
+    document.querySelectorAll("[data-mixer-channel]").forEach(function(el){
+      var id=el.dataset.mixerChannel;
+      if(id==="master") return;
+      el.classList.toggle("selected",state.selectedEnding
+        ? id==="ending" : id==="cell"+letter);
+    });
+  }
   function renderRiffEditor(){
     var scrollX=window.scrollX, scrollY=window.scrollY;
     var wrap=$("riffEditor");
     var secWrap=$("riffSecondaryGroups");
     var r=state.riff;
-    var cell=r.cells[state.selectedCell];
-    var cellHex=PALETTE[cell.colorIdx].hex;
-    var endingHex=PALETTE[r.ending.colorIdx].hex;
-    var cellOpen=detailOpen("riff:cell",false);
-    var cellRoleLabel="Zelle "+cell.label;
-    var cellLabel=trackDisplayLabel(cell,cellRoleLabel);
     var meterOpts=METERS.map(function(m){
       var v=m[0]+"/"+m[1];
       return '<option value="'+v+'"'+(m[0]===r.meter[0]&&m[1]===r.meter[1]?" selected":"")+'>'+v+'</option>';
     }).join("");
+    /* Karten-Beschreibungen: drei feste Zellen plus Ending,
+       jede mit eigener Detailkarte wie Ring und Layer. */
+    var riffCards=r.cells.map(function(cell,ci){
+      return {kind:"cell",holder:cell,index:ci,
+        key:"riff:cell"+cell.label,role:"Zelle "+cell.label,
+        uid:"cell"+cell.label,meterKey:"cell"+cell.label,
+        bodyId:"detailBodyRiffCell"+cell.label,min:0};
+    });
+    riffCards.push({kind:"ending",holder:r.ending,index:3,
+      key:"riff:ending",role:"Ending",uid:"ending",meterKey:"ending",
+      bodyId:"detailBodyRiffEnding",min:2});
+    function cardLabel(d){
+      return d.kind==="ending"?endingShown(d.holder):cellShown(d.holder);
+    }
+    function cardSummary(d){
+      return d.kind==="ending"?endingSummary(d.holder)
+        : trackSummary(d.holder,d.holder.pattern.length);
+    }
+    function cardCount(d){
+      return d.kind==="ending"?d.holder.slots:basePointCount("cell",d.holder);
+    }
+    function cardSelected(d){
+      return d.kind==="ending"?!!state.selectedEnding
+        : d.index===state.selectedCell&&!state.selectedEnding;
+    }
+    function riffCardHTML(d){
+      var holder=d.holder;
+      var hex=PALETTE[holder.colorIdx].hex;
+      var open=detailOpen(d.key,false);
+      var label=trackDisplayLabel(holder,d.role);
+      var shown=cardLabel(d);
+      var patternHint=d.kind==="ending"
+        ? holder.pattern.length+' Punkte · '+(r.parallel
+            ? "spielt im Parallelmodus jeden Takt mit"
+            : "spielt im letzten Takt der Kette über dem Riff")
+          +' · antippen: aktiv/stumm · Umschalt-Klick oder lang drücken: Akzent'
+        : 'Punkte in Phasenreihenfolge · antippen: aktiv/stumm · Umschalt-Klick oder lang drücken: Akzent';
+      return '<div class="ring-card detail-card orbit-card track-card'+
+        (open?" open":"")+(cardSelected(d)?" active-track":"")+'" id="'+
+        (d.kind==="ending"?"endingCard":"cellCard"+holder.label)+
+        '" data-detail-card="'+d.key+'" style="--ring-color:'+hex+'">'+
+        trackHeadHTML(d.key,label,cardSummary(d),d.bodyId,open,holder,
+          d.role,"",d.meterKey)+
+        '<div class="detail-body orbit-body" id="'+d.bodyId+'"'+(open?"":" hidden")+'>'+
+        '<div class="orbit-zones zones-riff">'+
+          pointsZoneHTML(shown,cardCount(d),"Basis-Punkte",d.min,16,
+            (d.kind==="ending"
+              ? '<div class="toggle-row ending-enabled-row"><button type="button" class="tool-btn" id="endingToggle" aria-pressed="'+holder.enabled+'">Ending '+(holder.enabled?"an":"aus")+'</button></div>'
+              : "")+
+            '<div class="pattern-row track-pattern" data-role="pattern">'+patternRowHTML(holder,hex)+'</div>'+
+            '<div class="seq-hint">'+patternHint+'</div>'+
+            toolsHTML()+formRowHTML(shown,holder,d.uid))+
+          soundZoneHTML(shown,
+            voiceOctaveHTML(d.uid,shown,holder,d.kind==="ending")+
+            scaleOverrideHTML(shown,holder,d.uid)+
+            chipsHTML(shown))+
+        '</div></div></div>';
+    }
+    /* Gruppe „Takt“: alles rund um Takt und Riff-Länge,
+       keine Zellen-Tabs und keine Zellenkarte hier. */
     wrap.innerHTML=
-      groupHTML("riffCells","Takt &amp; Zellen",
-        '<span class="count-badge" id="riffCellsMeta">'+r.steps+' gegen '+r.meter[0]+'/'+r.meter[1]+'</span>',
-      '<div class="riff-head-controls">'+
-      '<div class="sub-head">Takt &amp; Riff-Länge</div>'+
-      '<div class="sound-grid">'+
-      '<div><label class="field-label" for="meterSelect">Takt</label>'+
+      groupHTML("riffCells","Takt",
+        '<span class="count-badge" id="riffTaktMeta">'+r.steps+' gegen '+r.meter[0]+'/'+r.meter[1]+'</span>',
+      '<div class="riff-head-controls takt-zones">'+
+      '<section class="takt-zone" aria-label="Takt">'+
+      '<h3 class="takt-zone-head">Takt</h3>'+
+      '<div class="takt-zone-grid">'+
+      '<div class="takt-control"><label class="field-label" for="meterSelect">Taktart</label>'+
       '<select class="select" id="meterSelect" aria-label="Taktart">'+meterOpts+'</select></div>'+
-      '<div><div class="sub-label-row"><span class="field-label">Subdivision</span>'+
+      '<div class="takt-control takt-basis"><span class="field-label">Basis-Punkte</span>'+
+      '<div class="ratio-row riff-basis-row"><button type="button" class="step-btn" id="riffDec" aria-label="Basis-Punktzahl verringern">−</button>'+
+      '<span><span class="ratio-value">'+r.steps+'</span><span class="ratio-caption" style="display:block">je Zelle</span></span>'+
+      '<button type="button" class="step-btn" id="riffInc" aria-label="Basis-Punktzahl erhöhen">+</button>'+
+      '<input type="range" class="ratio-slider" id="riffStepsSlider" min="3" max="16" step="1" value="'+r.steps+'" aria-label="Basis-Punkte je Zelle, 3 bis 16, gleichmäßig verteilt"></div></div>'+
+      '</div>'+
+      '<p class="hint-line">Basis-Punkte verteilen alle Zellen gleichmäßig neu; einzelne Zellen dürfen abweichen.</p>'+
+      '</section>'+
+      '<section class="takt-zone" aria-label="Klicks">'+
+      '<h3 class="takt-zone-head">Klicks</h3>'+
+      '<div class="takt-zone-grid takt-zone-grid--clicks">'+
+      '<div class="takt-control"><div class="sub-label-row"><span class="field-label">Subdivision</span>'+
       '<button type="button" class="scale-switch" id="subToggle" role="switch" aria-checked="'+(r.subEnabled!==false)+'" '+
         'aria-label="Subdivision an oder aus" title="Subdivision an oder aus">'+
         '<span class="knob" aria-hidden="true"></span></button></div>'+
       '<div class="seg-small" id="subSeg" role="group" aria-label="Subdivision" style="grid-template-columns:1fr 1fr">'+
       '<button type="button" data-sub="8" aria-pressed="'+(r.subdivision===8)+'">8tel</button>'+
       '<button type="button" data-sub="16" aria-pressed="'+(r.subdivision===16)+'">16tel</button></div></div>'+
-      '<div><div class="sub-label-row"><span class="field-label">Takt-Klick</span>'+
+      '<div class="takt-control"><div class="sub-label-row"><span class="field-label">Takt-Klick</span>'+
       '<button type="button" class="scale-switch" id="meterToggle" role="switch" aria-checked="'+(r.meterEnabled!==false)+'" '+
         'aria-label="Takt-Klick an oder aus" title="Takt-Klick an oder aus">'+
         '<span class="knob" aria-hidden="true"></span></button></div>'+
-      '<div class="seq-hint">Klick auf den Taktzeiten, wie der An/Aus-Schalter im Mixer.</div></div></div>'+
-      '<div class="ratio-row riff-basis-row"><button type="button" class="step-btn" id="riffDec" aria-label="Basis-Punktzahl verringern">−</button>'+
-      '<span><span class="ratio-value">'+r.steps+'</span><span class="ratio-caption" style="display:block">Basis-Punkte</span></span>'+
-      '<button type="button" class="step-btn" id="riffInc" aria-label="Basis-Punktzahl erhöhen">+</button>'+
-      '<input type="range" class="ratio-slider" id="riffStepsSlider" min="3" max="16" step="1" value="'+r.steps+'" aria-label="Basis-Punkte je Zelle, 3 bis 16, gleichmäßig verteilt"></div>'+
-      '<p class="hint-line">Der Stepper verteilt alle Zellen gleichmäßig neu. Einzelne Zellen können in der Geometrie oder in ihrer Karte mehr oder weniger Punkte haben. Der äußere Takt-Ring ist die feste Referenz.</p>'+
-      '<div class="toggle-row" style="margin-top:12px">'+
+      '<p class="hint-line" style="margin-top:2px">Klick auf den Taktzeiten, synchron zum Mixer.</p></div>'+
+      '</div>'+
+      '<p class="hint-line">Der Sub-Klick im Mixer folgt der Subdivision: an = Unterteilungen, aus = nur Taktzeiten.</p>'+
+      '</section>'+
+      '<section class="takt-zone" aria-label="Spielweise">'+
+      '<h3 class="takt-zone-head">Spielweise</h3>'+
+      '<div class="takt-zone-grid">'+
+      '<div class="takt-control"><span class="field-label">Ablauf</span>'+
+      '<div class="takt-play-pills">'+
       '<button type="button" class="tool-btn" id="parallelToggle" aria-pressed="'+!!r.parallel+'" title="Zellen und Ending spielen gleichzeitig jeden Takt wie Ringe; Kette und Morph pausieren">Parallel</button>'+
       '<button type="button" class="tool-btn" id="morphToggle" aria-pressed="'+r.morph+'"'+(r.parallel?' disabled title="Morph pausiert im Parallelmodus"':' title="Nach jeder Phrase rotieren alle Zellenmuster einen Punktabstand weiter"')+'>Morph</button>'+
-      '<button type="button" class="tool-btn" id="riffMuteToggle" aria-pressed="'+r.muted+'">Riff stumm</button></div>'+
-      (r.parallel?'<p class="hint-line">Parallel an: Zellen A, B, C und Ending spielen gleichzeitig jeden Takt. Zellen-Kette und Morph pausieren.</p>':"")+
+      '<button type="button" class="tool-btn" id="riffMuteToggle" aria-pressed="'+r.muted+'">Riff stumm</button></div></div>'+
+      '<div class="takt-control"><label class="field-label" for="accentVoice">Akzent-Stimme</label>'+
+      '<select class="select" id="accentVoice" aria-label="Akzent-Stimme, gilt für alle Zellen">'+
+      voiceOptions(r.accentVoice,true)+'</select></div>'+
       '</div>'+
-      '<div class="sub-head">Zellen</div>'+
-      '<div class="cell-tabs" id="cellTabs" role="group" aria-label="Zelle bearbeiten">'+
-      r.cells.map(function(c,ci){
-        return '<button type="button" data-cell="'+ci+'" aria-pressed="'+(ci===state.selectedCell)+'" '+
-          'aria-label="'+escapeHTML(cellShown(c))+' bearbeiten'+trackStateSuffix(c)+'">'+
-          escapeHTML(cellShown(c))+
-          (c.solo?' <span class="tab-sm solo" title="Solo">S</span>':"")+
-          (c.muted?' <span class="tab-sm mute" title="Stumm">M</span>':"")+
-          ' <span class="playing-dot" data-playing="'+ci+'" hidden>●</span></button>';
-      }).join("")+'</div>'+
-      '<div class="ring-card detail-card orbit-card track-card'+(cellOpen?" open":"")+'" id="cellCard" data-detail-card="riff:cell" style="--ring-color:'+cellHex+'">'+
-      trackHeadHTML("riff:cell",cellLabel,trackSummary(cell,cell.pattern.length),
-        "detailBodyRiffCell",cellOpen,cell,cellRoleLabel,"","cell"+cell.label)+
-      '<div class="detail-body orbit-body" id="detailBodyRiffCell"'+(cellOpen?"":" hidden")+'>'+
-      '<div class="orbit-zones zones-riff">'+
-        pointsZoneHTML(cellLabel,basePointCount("cell",cell),"Basis-Punkte",0,16,
-          '<div class="pattern-row track-pattern" data-role="pattern">'+patternRowHTML(cell,cellHex)+'</div>'+
-          '<div class="seq-hint">Punkte in Phasenreihenfolge · antippen: aktiv/stumm · Umschalt-Klick oder lang drücken: Akzent</div>'+
-          toolsHTML()+formRowHTML(cellLabel,cell,"cell"+cell.label))+
-        soundZoneHTML(cellLabel,
-          voiceOctaveHTML("cell"+cell.label,cellLabel,cell,false)+
-          '<div class="accent-voice-row"><label class="field-label" for="accentVoice">Akzent-Stimme</label>'+
-          '<select class="select" id="accentVoice" aria-label="Akzent-Stimme, gilt für alle Zellen">'+
-          voiceOptions(r.accentVoice,true)+'</select>'+
-          '<div class="seq-hint">Gilt für Akzente aller Zellen.</div></div>'+
-          scaleOverrideHTML(cellLabel,cell,"cell"+cell.label)+
-          chipsHTML(cellLabel))+
-      '</div></div></div>');
-    /* Zusatzgruppen links, Haupt-Editor (Takt & Zellen) rechts */
+      '<p class="hint-line">'+(r.parallel
+        ? "Parallel an: Zellen und Ending spielen gleichzeitig; Kette und Morph pausieren. Die Akzent-Stimme gilt für alle Zellen."
+        : "Die Akzent-Stimme gilt für Akzente aller Zellen.")+'</p>'+
+      '</section>'+
+      '</div>');
+    /* Zusatzgruppen: Zellen mit vier eigenen Karten,
+       Zellen-Kette und Tempo-Modulation daneben. */
     secWrap.innerHTML=
+      groupHTML("riffEnding","Zellen",
+        '<span class="count-badge" id="riffZellenMeta">A · B · C · Ending '+(r.ending.enabled?"an":"aus")+'</span>',
+      '<p class="hint-line" style="margin:0 0 12px">Karte antippen wählt die Bahn — in der Bühne trägt sie den hellen Rand, die spielende Zelle ist hell und steht in der Mitte. Ending spielt im letzten Takt der Kette, Parallel jeden Takt.</p>'+
+      '<div class="ring-list" id="riffCardList">'+
+      riffCards.map(riffCardHTML).join("")+'</div>')+
       groupHTML("riffChain","Zellen-Kette",
         '<span class="count-badge" id="riffChainMeta">'+r.chain.join(" ")+(r.parallel?" · pausiert":"")+'</span>',
       '<div class="chain-row'+(r.parallel?" chain-paused":"")+'" id="chainRow"></div>'+
@@ -8761,43 +9113,7 @@
       '<button type="button" class="btn small" data-addcell="B"'+(r.parallel?" disabled":"")+'>+ B</button>'+
       '<button type="button" class="btn small" data-addcell="C"'+(r.parallel?" disabled":"")+'>+ C</button>'+
       '<button type="button" class="btn small" id="chainReset"'+(r.parallel?" disabled":"")+'>A A B C</button></div>'+
-      '<p class="hint-line">'+(r.parallel?"Parallel an: Die Kette pausiert, alle Zellen spielen gleichzeitig.":"Jede Zelle spielt einen Takt. Chip in der Kette antippen entfernt sie. Die aktive Zelle ist markiert.")+'</p>')+
-      groupHTML("riffEnding","Ending",
-        '<span class="count-badge" id="endingGroupMeta">Ending '+(r.ending.enabled?"an":"aus")+'</span>',
-      '<div class="ring-card orbit-card track-card open" id="endingCard" style="--ring-color:'+endingHex+'">'+
-      '<div class="ring-head detail-head orbit-head">'+
-        '<button type="button" class="color-dot-btn" data-act="color" '+
-          'aria-haspopup="true" aria-expanded="false" '+
-          'aria-label="Farbe von Ending ändern, aktuell '+PALETTE[r.ending.colorIdx].name+'" '+
-          'title="Farbe ändern">'+
-          '<span class="ring-dot" style="background:'+endingHex+';color:'+endingHex+'"></span></button>'+
-        '<div class="color-popover" data-role="colorPopover" role="group" aria-label="Farbe für Ending wählen" hidden>'+
-          PALETTE.map(function(c,ci){
-            return '<button type="button" class="swatch" data-color="'+ci+'" '+
-              'style="background:'+c.hex+'" aria-pressed="'+(ci===r.ending.colorIdx)+'" '+
-              'title="'+c.name+'" aria-label="Farbe '+c.name+' für Ending"></button>';
-          }).join("")+
-        '</div>'+
-        trackNameButtonHTML(r.ending,"Ending","ending")+
-        '<div class="detail-heading">'+
-        '<span class="detail-summary" data-role="cardSummary">'+endingSummary(r.ending)+'</span>'+
-        cardLevelHTML("ending",endingShown(r.ending))+'</div>'+
-        '<span class="detail-controls">'+
-        '<span class="head-mute-label" data-role="muteState"'+(r.ending.muted?"":" hidden")+'>Stumm</span>'+
-        smButtonsHTML(endingShown(r.ending),r.ending)+
-        '</span></div>'+
-      '<div class="detail-body orbit-body" id="detailBodyRiffEnding">'+
-      '<div class="orbit-zones zones-riff zones-riff-ending">'+
-        pointsZoneHTML("Ending",r.ending.slots,"Basis-Punkte",2,16,
-          '<div class="toggle-row ending-enabled-row"><button type="button" class="tool-btn" id="endingToggle" aria-pressed="'+r.ending.enabled+'">Ending '+(r.ending.enabled?"an":"aus")+'</button></div>'+
-          '<div class="pattern-row track-pattern" data-role="pattern">'+patternRowHTML(r.ending,endingHex)+'</div>'+
-          '<div class="seq-hint">'+r.ending.pattern.length+' Punkte · '+(r.parallel?"spielt im Parallelmodus jeden Takt mit":"spielt im letzten Takt der Kette über dem Riff")+' · antippen: aktiv/stumm · Umschalt-Klick oder lang drücken: Akzent</div>'+
-          toolsHTML()+formRowHTML("Ending",r.ending,"ending"))+
-        soundZoneHTML("Ending",
-          voiceOctaveHTML("ending","Ending",r.ending,true)+
-          scaleOverrideHTML("Ending",r.ending,"ending")+
-          chipsHTML("Ending"))+
-      '</div></div></div>')+
+      '<p class="hint-line">'+(r.parallel?"Parallel an: Die Kette pausiert, alle Zellen spielen gleichzeitig, das Ending jeden Takt. Ending-Chip antippen schaltet es an oder aus, Edit springt zu seiner Karte.":"Jede Zelle spielt einen Takt. Chip in der Kette antippen entfernt sie. Die aktive Zelle ist markiert. Der Ending-Chip dahinter spielt über dem letzten Takt: antippen schaltet das Ending an oder aus, Edit springt zu seiner Karte.")+'</p>')+
       groupHTML("riffMod","Tempo-Modulation",
         '<span class="count-badge" id="riffModMeta">'+r.modulation.grouping+' Sechzehntel</span>',
       '<div class="sound-grid">'+
@@ -8814,39 +9130,12 @@
       '<div class="mod-readout" id="modReadout"></div>');
     wireGroupToggles(wrap);
     wireGroupToggles(secWrap);
-    var cellCard=$("cellCard"), endingCard=$("endingCard");
-    wireDetailToggle(cellCard);
-    wireTrackName(cellCard,cell,cellRoleLabel);
-    wireTrackName(endingCard,r.ending,"Ending");
-    wireSMButtons(cellCard,cellLabel,cell,function(){
-      renderRiffEditor();
-    });
-    wireSMButtons(endingCard,endingShown(r.ending),r.ending,function(){
-      renderRiffEditor();
-    });
-    function cellFirstDegree(){
-      var first=cell.pattern.filter(function(s){return s.on;})[0];
-      return first?first.degree:0;
-    }
-    function endingFirstDegree(){
-      var first=r.ending.pattern.filter(function(s){return s.on;})[0];
-      return first?first.degree:0;
-    }
-    function refreshCell(){
-      cellLabel=cellShown(cell);
-      applyTrackNameDisplay(cellCard,cell,cellRoleLabel);
-      refreshTrackCard(cellCard,cellLabel,cell,trackSummary(cell,cell.pattern.length));
-    }
-    function refreshEnding(){
-      applyTrackNameDisplay(endingCard,r.ending,"Ending");
-      refreshTrackCard(endingCard,endingShown(r.ending),r.ending,endingSummary(r.ending));
-    }
 
-    /* Takt & Punkte */
+    /* Takt-Steuerungen */
     $("meterSelect").addEventListener("change",function(e){
       var parts=e.target.value.split("/");
       r.meter=[Number(parts[0]),Number(parts[1])];
-      var meta=$("riffCellsMeta");
+      var meta=$("riffTaktMeta");
       if(meta) meta.textContent=r.steps+" gegen "+r.meter[0]+"/"+r.meter[1];
       updateSceneUI(); afterPatternEdit();
     });
@@ -8915,53 +9204,94 @@
       renderMixer();
       afterPatternEdit();
     });
-    /* Zellen */
-    $("cellTabs").querySelectorAll("button").forEach(function(b){
-      b.addEventListener("click",function(){
-        state.selectedCell=Number(b.dataset.cell);
-        state.selectedEnding=false;
-        renderRiffEditor(); updateSceneUI(); drawFrame(performance.now());
-      });
-    });
-    var cellRow=cellCard.querySelector('[data-role="pattern"]');
-    wirePatternRow(cellRow,cell,cell,function(){
-      refreshCell(); afterPatternEdit();
-    });
-    wireTools(cellCard,cell,cellRow,function(){
-      refreshCell(); afterPatternEdit();
-    });
-    wireVoiceOctave(cellCard,cell,cellFirstDegree,refreshCell);
-    wireScaleOverride(cellCard,cellLabel,cell,cellFirstDegree,refreshCell);
-    wireChips(cellCard,cell,cell);
-    wireTrackColor(cellCard,cellLabel,cell,function(){
-      renderRiffEditor();
-      var fresh=document.querySelector('[data-detail-card="riff:cell"] [data-act="color"]');
-      var sx=window.scrollX, sy=window.scrollY;
-      if(fresh) fresh.focus({preventScroll:true});
-      restorePageScroll(sx,sy);
-    });
-    wireTrackShape(cellCard,cell,refreshCell);
     $("accentVoice").addEventListener("change",function(e){
       r.accentVoice=e.target.value;
+      var cell=r.cells[state.selectedCell];
+      var first=cell.pattern.filter(function(s2){return s2.on;})[0];
       var preview=pseudoTrack(r.accentVoice,0.8,cell.registerDegree,cell.decay,
         cell.reverbSend,cell.delaySend);
       preview.octave=cell.octave;
       preview.scaleOverride=validTonality(cell.scaleOverride)
         ? {root:cell.scaleOverride.root,scale:cell.scaleOverride.scale} : null;
-      audition(preview,cellFirstDegree(),true);
+      audition(preview,first?first.degree:0,true);
     });
-    function setCellSteps(n){
-      n=clamp(Math.round(n),0,16);
-      if(n===basePointCount("cell",cell)&&n===cell.pattern.length) return;
-      resizePattern(cell,n);
-      renderRiffEditor(); updateSceneUI(); afterPatternEdit();
+
+    /* Karten: Klick oder Öffnen wählt die Bahn, alle
+       Steuerungen wie in Ring- und Layer-Karten. */
+    function selectRiffCard(d){
+      var changed=d.kind==="ending"?!state.selectedEnding
+        : state.selectedEnding||d.index!==state.selectedCell;
+      if(d.kind==="ending") state.selectedEnding=true;
+      else{ state.selectedCell=d.index; state.selectedEnding=false; }
+      if(!changed) return;
+      syncRiffSelectionUI(); updateSceneUI();
+      drawFrame(performance.now());
     }
-    cellCard.querySelector('[data-act="dec"]').addEventListener("click",function(){ setCellSteps(basePointCount("cell",cell)-1); });
-    cellCard.querySelector('[data-act="inc"]').addEventListener("click",function(){ setCellSteps(basePointCount("cell",cell)+1); });
-    cellCard.querySelector('[data-role="pointsSlider"]').addEventListener("input",function(e){ setCellSteps(Number(e.target.value)); });
-    cellCard.querySelector('[data-act="resetPoints"]').addEventListener("click",function(){
-      resetPoints("cell",cell,cellLabel);
+    riffCards.forEach(function(d){
+      var card=document.querySelector('[data-detail-card="'+d.key+'"]');
+      if(!card) return;
+      var holder=d.holder;
+      wireDetailToggle(card);
+      wireTrackName(card,holder,d.role);
+      wireSMButtons(card,cardLabel(d),holder,function(){
+        renderRiffEditor();
+      });
+      function firstDegree(){
+        var first=holder.pattern.filter(function(s2){return s2.on;})[0];
+        return first?first.degree:0;
+      }
+      function refresh(){
+        applyTrackNameDisplay(card,holder,d.role);
+        refreshTrackCard(card,cardLabel(d),holder,cardSummary(d));
+      }
+      var row=card.querySelector('[data-role="pattern"]');
+      wirePatternRow(row,holder,holder,function(){
+        refresh(); afterPatternEdit();
+      });
+      wireTools(card,holder,row,function(){
+        refresh(); afterPatternEdit();
+      });
+      wireVoiceOctave(card,holder,firstDegree,refresh);
+      wireScaleOverride(card,cardLabel(d),holder,firstDegree,refresh);
+      wireChips(card,holder,holder);
+      wireTrackColor(card,cardLabel(d),holder,function(){
+        renderRiffEditor();
+        var fresh=document.querySelector(
+          '[data-detail-card="'+d.key+'"] [data-act="color"]');
+        var sx=window.scrollX, sy=window.scrollY;
+        if(fresh) fresh.focus({preventScroll:true});
+        restorePageScroll(sx,sy);
+      });
+      wireTrackShape(card,holder,refresh);
+      card.addEventListener("pointerdown",function(){ selectRiffCard(d); });
+      card.addEventListener("click",function(){ selectRiffCard(d); });
+      function setCardSteps(n){
+        n=clamp(Math.round(n),d.min,16);
+        if(n===cardCount(d)&&n===holder.pattern.length) return;
+        resizePattern(holder,n);
+        renderRiffEditor(); updateSceneUI(); afterPatternEdit();
+      }
+      card.querySelector('[data-act="dec"]').addEventListener("click",function(){ setCardSteps(cardCount(d)-1); });
+      card.querySelector('[data-act="inc"]').addEventListener("click",function(){ setCardSteps(cardCount(d)+1); });
+      card.querySelector('[data-role="pointsSlider"]').addEventListener("input",function(e){ setCardSteps(Number(e.target.value)); });
+      card.querySelector('[data-act="resetPoints"]').addEventListener("click",function(){
+        resetPoints(d.kind,holder,cardLabel(d));
+      });
+      if(d.kind==="ending"){
+        $("endingToggle").addEventListener("click",function(){
+          r.ending.enabled=!r.ending.enabled;
+          renderRiffEditor();
+          afterPatternEdit();
+          drawFrame(performance.now());
+          var fresh=$("endingToggle");
+          var sx=window.scrollX, sy=window.scrollY;
+          if(fresh) fresh.focus({preventScroll:true});
+          restorePageScroll(sx,sy);
+        });
+      }
+      refresh();
     });
+
     /* Kette */
     renderChain();
     secWrap.querySelectorAll("[data-addcell]").forEach(function(b){
@@ -8974,47 +9304,6 @@
     $("chainReset").addEventListener("click",function(){
       r.chain=["A","A","B","C"];
       renderChain(); afterPatternEdit();
-    });
-    /* Ending */
-    var endingRow=endingCard.querySelector('[data-role="pattern"]');
-    wirePatternRow(endingRow,r.ending,r.ending,function(){
-      refreshEnding(); afterPatternEdit();
-    });
-    wireTools(endingCard,r.ending,endingRow,function(){
-      refreshEnding(); afterPatternEdit();
-    });
-    wireVoiceOctave(endingCard,r.ending,endingFirstDegree,refreshEnding);
-    wireScaleOverride(endingCard,"Ending",r.ending,endingFirstDegree,refreshEnding);
-    wireChips(endingCard,r.ending,r.ending);
-    wireTrackColor(endingCard,"Ending",r.ending,function(){
-      renderRiffEditor();
-      var fresh=document.querySelector('#endingCard [data-act="color"]');
-      var sx=window.scrollX, sy=window.scrollY;
-      if(fresh) fresh.focus({preventScroll:true});
-      restorePageScroll(sx,sy);
-    });
-    wireTrackShape(endingCard,r.ending,refreshEnding);
-    $("endingToggle").addEventListener("click",function(){
-      r.ending.enabled=!r.ending.enabled;
-      renderRiffEditor();
-      afterPatternEdit();
-      drawFrame(performance.now());
-      var fresh=$("endingToggle");
-      var sx=window.scrollX, sy=window.scrollY;
-      if(fresh) fresh.focus({preventScroll:true});
-      restorePageScroll(sx,sy);
-    });
-    function setEndingSlots(n){
-      n=clamp(Math.round(n),2,16);
-      if(n===r.ending.slots&&n===r.ending.pattern.length) return;
-      resizePattern(r.ending,n);
-      renderRiffEditor(); afterPatternEdit();
-    }
-    endingCard.querySelector('[data-act="dec"]').addEventListener("click",function(){ setEndingSlots(r.ending.slots-1); });
-    endingCard.querySelector('[data-act="inc"]').addEventListener("click",function(){ setEndingSlots(r.ending.slots+1); });
-    endingCard.querySelector('[data-role="pointsSlider"]').addEventListener("input",function(e){ setEndingSlots(Number(e.target.value)); });
-    endingCard.querySelector('[data-act="resetPoints"]').addEventListener("click",function(){
-      resetPoints("ending",r.ending,"Ending");
     });
     renderMixer();
     /* Modulation */
@@ -9034,8 +9323,6 @@
       });
     });
     $("modTrigger").addEventListener("click",triggerModulation);
-    refreshCell();
-    refreshEnding();
     updateChainUI();
     updateModulationUI();
     restorePageScroll(scrollX,scrollY);
@@ -9060,6 +9347,62 @@
       });
       row.appendChild(chip);
     });
+    /* Ending-Chip hinter der Kette: zeigt Name/Rolle und Zustand,
+       leuchtet im letzten Takt (Parallel durchgehend), Antippen
+       schaltet an/aus, Edit springt zur Ending-Karte. Er ist kein
+       Ketten-Element und lässt sich nicht entfernen. */
+    var ending=state.riff.ending;
+    var wrap=document.createElement("span");
+    wrap.className="chain-ending";
+    var eChip=document.createElement("button");
+    eChip.type="button";
+    eChip.className="chain-ending-chip"+(ending.enabled?"":" is-off");
+    eChip.id="chainEndingToggle";
+    eChip.style.setProperty("--ending-color",
+      PALETTE[ending.colorIdx!=null?ending.colorIdx:0].hex);
+    eChip.setAttribute("aria-pressed",ending.enabled?"true":"false");
+    eChip.setAttribute("aria-label",
+      trackDisplayLabel(ending,"Ending")+
+      (ending.enabled
+        ? (state.riff.parallel
+            ? ": spielt jeden Takt. Antippen schaltet aus."
+            : ": spielt über dem letzten Takt der Kette. Antippen schaltet aus.")
+        : ": aus. Antippen schaltet an."));
+    eChip.title="Ending an oder aus";
+    var dot=document.createElement("span");
+    dot.className="ending-dot"; dot.setAttribute("aria-hidden","true");
+    var name=document.createElement("span");
+    name.textContent="+ "+trackDisplayLabel(ending,"Ending");
+    var eState=document.createElement("span");
+    eState.className="ending-state";
+    eState.textContent=!ending.enabled?"aus"
+      :state.riff.parallel?"spielt jeden Takt":"letzter Takt";
+    eChip.appendChild(dot); eChip.appendChild(name);
+    eChip.appendChild(eState);
+    eChip.addEventListener("click",function(){
+      state.riff.ending.enabled=!state.riff.ending.enabled;
+      renderRiffEditor();
+      afterPatternEdit();
+      drawFrame(performance.now());
+      var fresh=$("chainEndingToggle");
+      var sx=window.scrollX, sy=window.scrollY;
+      if(fresh) fresh.focus({preventScroll:true});
+      restorePageScroll(sx,sy);
+    });
+    var eEdit=document.createElement("button");
+    eEdit.type="button"; eEdit.className="chain-ending-edit";
+    eEdit.id="chainEndingEdit"; eEdit.textContent="Edit";
+    eEdit.setAttribute("aria-label",
+      trackDisplayLabel(ending,"Ending")+" bearbeiten");
+    eEdit.title="Zur Ending-Karte springen";
+    eEdit.addEventListener("click",function(){
+      jumpToEditCard({
+        label:trackDisplayLabel(state.riff.ending,"Ending"),
+        edit:{group:"riffEnding",key:"riff:ending",ending:true}
+      });
+    });
+    wrap.appendChild(eChip); wrap.appendChild(eEdit);
+    row.appendChild(wrap);
     updateChainUI();
   }
   function updateChainUI(){
@@ -9069,23 +9412,32 @@
     row.querySelectorAll(".chain-chip").forEach(function(chip,i){
       chip.classList.toggle("active",!state.riff.parallel&&i===pos);
     });
-    var tabs=$("cellTabs");
-    if(tabs){
-      var playingLabel=state.playing?state.riff.chain[pos]:null;
-      tabs.querySelectorAll("[data-playing]").forEach(function(dot){
-        dot.hidden=state.riff.parallel
-          ? !state.playing
-          : !("ABC".charAt(Number(dot.dataset.playing))===playingLabel);
-      });
+    var eChip=$("chainEndingToggle");
+    if(eChip){
+      var lit=!!state.playing&&!!state.riff.ending.enabled&&
+        (state.riff.parallel||pos===state.riff.chain.length-1);
+      eChip.classList.toggle("is-lit",lit);
     }
   }
+  /* Pattern-Zeilen und Tonfolge-Chips aller Zellenkarten
+     plus Ending nachziehen (z. B. nach Morph-Rotation),
+     ohne die Karten neu aufzubauen. */
   function refreshRiffPatternUI(){
-    var card=$("cellCard");
-    if(!card||!state.riff) return;
-    var cell=state.riff.cells[state.selectedCell];
-    var row=card.querySelector('[data-role="pattern"]');
-    if(row) refreshPatternRow(row,cell);
-    renderGenericChips(card,cell,cell);
+    if(!state.riff) return;
+    state.riff.cells.forEach(function(cell){
+      var card=document.querySelector(
+        '[data-detail-card="riff:cell'+cell.label+'"]');
+      if(!card) return;
+      var row=card.querySelector('[data-role="pattern"]');
+      if(row) refreshPatternRow(row,cell);
+      renderGenericChips(card,cell,cell);
+    });
+    var endingCard=document.querySelector('[data-detail-card="riff:ending"]');
+    if(endingCard){
+      var erow=endingCard.querySelector('[data-role="pattern"]');
+      if(erow) refreshPatternRow(erow,state.riff.ending);
+      renderGenericChips(endingCard,state.riff.ending,state.riff.ending);
+    }
   }
   function updateModulationUI(){
     var el=$("modReadout");
@@ -9800,7 +10152,8 @@
   }
   /* Alle editierbaren Bahnen des aktiven Modus mit Radius und Label.
      Der äußere Takt-Ring im Riff ist bewusst nicht dabei: Er ist die
-     feste Referenz. Bearbeitet wird die gewählte Zelle. */
+     feste Referenz. Im Riff sind alle Zellen und das Ending
+     editierbar, jede auf ihrem eigenen Radius. */
   function editableTracks(){
     if(state.appMode==="orbit"){
       var count=state.rings.length;
@@ -9840,23 +10193,14 @@
       });
     }
     var sharedRadii=riffSharedRadii();
-    var tracks;
-    if(state.riff.parallel){
-      /* Parallel sind alle gezeichneten Bahnen editierbar, jede
-         auf ihrem eigenen Radius. */
-      tracks=state.riff.cells.map(function(cell,ci){
-        return {kind:"cell",holder:cell,track:cell,index:ci,
-          label:cellShown(cell),radius:sharedRadii.cells[ci],
-          cx:view.cx,cy:view.cy,cell:null,
-          colorIdx:cell.colorIdx,key:"cell:"+cell.label};
-      });
-    }else{
-      var cell=state.riff.cells[state.selectedCell];
-      tracks=[{kind:"cell",holder:cell,track:cell,index:state.selectedCell,
-        label:cellShown(cell),radius:sharedRadii.cells[state.selectedCell],
+    /* Immer alle Zellen editierbar, jede auf ihrem eigenen
+       Radius — Kette und Parallel gleich. Antippen wählt. */
+    var tracks=state.riff.cells.map(function(cell,ci){
+      return {kind:"cell",holder:cell,track:cell,index:ci,
+        label:cellShown(cell),radius:sharedRadii.cells[ci],
         cx:view.cx,cy:view.cy,cell:null,
-        colorIdx:cell.colorIdx,key:"cell:"+cell.label}];
-    }
+        colorIdx:cell.colorIdx,key:"cell:"+cell.label};
+    });
     if(state.riff.ending.enabled){
       tracks.push({kind:"ending",holder:state.riff.ending,track:state.riff.ending,
         label:endingShown(state.riff.ending),radius:sharedRadii.ending,cx:view.cx,cy:view.cy,cell:null,
@@ -9880,17 +10224,19 @@
         setDetailCardOpen("studie:"+track.holder.id,true);
       }
     }else if(track.kind==="cell"){
+      var cellChanged=state.selectedEnding||
+        track.index!==state.selectedCell;
+      state.selectedCell=track.index;
       state.selectedEnding=false;
-      if(track.index!==state.selectedCell){
-        state.selectedCell=track.index;
-        renderRiffEditor(); updateSceneUI(); renderMixer();
-      }
+      if(cellChanged){ syncRiffSelectionUI(); updateSceneUI(); }
       if(openCard){
-        setGroupOpen("riffCells",true);
-        setDetailCardOpen("riff:cell",true);
+        setGroupOpen("riffEnding",true);
+        setDetailCardOpen("riff:cell"+track.holder.label,true);
       }
     }else if(track.kind==="ending"){
+      var endingChanged=!state.selectedEnding;
       state.selectedEnding=true;
+      if(endingChanged){ syncRiffSelectionUI(); updateSceneUI(); }
       if(openCard){
         setGroupOpen("riffEnding",true);
         setDetailCardOpen("riff:ending",true);
@@ -10270,7 +10616,7 @@
     var hit=hitTest(pos.x,pos.y,e.pointerType);
     if(!hit) return;
     if(hit.kind==="meter"){
-      showReadout("Äußerer Takt-Ring ist die feste Referenz — Punkte setzt du im Riff- und Ending-Kreis");
+      showReadout("Äußerer Takt-Ring ist die feste Referenz — Punkte setzt du auf den Zellen- und Ending-Kreisen");
       return;
     }
     if(e.pointerType==="touch"){
@@ -10499,6 +10845,7 @@
     var top=stageWrap.getBoundingClientRect().top+window.scrollY-12;
     window.scrollTo({top:Math.max(0,top),behavior:reduce?"auto":"smooth"});
   });
+  $("collapseAllBtn").addEventListener("click",closeAllCards);
   $("randomBtn").addEventListener("click",function(){ randomScene(false); });
   $("randomPlusBtn").addEventListener("click",function(){ randomScene(true); });
   $("fsRandomBtn").addEventListener("click",function(){ randomScene(false); });
@@ -10637,15 +10984,130 @@
   $("fsCloseBtn").addEventListener("click",exitFullscreen);
   document.addEventListener("fullscreenchange",function(){ setTimeout(resizeCanvas,60); });
 
-  /* Info-Dialog */
+  /* Tutorial und Info-Dialog */
   var infoDialog=$("infoDialog");
-  $("infoBtn").addEventListener("click",function(){
-    if(infoDialog.showModal) infoDialog.showModal();
-    else infoDialog.setAttribute("open","");
-    /* Fokus auf den Schließen-Button darf den Dialog nicht ans Ende scrollen. */
-    infoDialog.scrollTop=0;
-    try{ $("infoCloseBtn").focus({preventScroll:true}); }catch(e){}
-    infoDialog.scrollTop=0;
+  var tutorialDialog=$("tutorialDialog");
+  var TUTORIAL_KEY="ekliptik-groove-tutorial-v1";
+  var TUTORIAL_LESSONS=[
+    {title:"Erster Groove in Orbit",mode:"orbit",preset:"Lektion 1 · Erster Groove",
+     goal:"Hören, wie zwei Ringe gegeneinander laufen.",
+     text:"Jeder Ring ist eine Bahn mit eigenen Punkten. Ein laufender Punkt umkreist alle Ringe in derselben Zeit und löst beim Passieren jedes aktiven Punkts einen Ton aus. Drei gegen vier heißt: Die Ringe treffen sich nur am Anfang wieder, dazwischen entsteht die Bewegung. Tempo steht in der Playbar und zählt in Orbit volle Umläufe.",
+     tryStep:"Lernpreset laden, Play drücken und einen Punkt langsam entlang seiner Bahn ziehen. Höre, wie sich das Muster verschiebt."},
+    {title:"Punkte setzen und schalten",mode:"orbit",preset:"Lektion 2 · Punkte setzen",
+     goal:"Die Geometrie direkt mit der Hand formen.",
+     text:"Auf eine freie Stelle der Bahn tippen setzt einen Punkt. Ziehen verschiebt ihn, Antippen schaltet ihn aktiv oder stumm, Umschalt-Klick setzt einen Akzent, lang drücken löscht ihn. Auf dem Handy gilt: Wischen scrollt, kurzes Antippen setzt, halten und ziehen greift sicher. Die Zahl in der Karte ist die Basis-Punktzahl, der runde Pfeil stellt sie gleichmäßig wieder her.",
+     tryStep:"Setze einen neuen Punkt, schalte einen anderen stumm und gib einem dritten einen Akzent."},
+    {title:"Klang formen",mode:"orbit",preset:"Lektion 3 · Klang formen",
+     goal:"Aus denselben Punkten einen anderen Klang machen.",
+     text:"Jede Bahn hat Stimme, Oktave und Tonfolge. Die Chips in der Karte sind die Töne in Punktreihenfolge: Klick höher, Alt- oder Rechtsklick tiefer, Umkehren spiegelt die Reihe. Aufwärts, Abwärts und Pendeln ordnen deine eigene Tonfolge nur neu. Mit Eigene Skala bekommt eine Bahn eigenen Grundton und eigene Skala, alle anderen folgen der globalen Tonart.",
+     tryStep:"Wechsle die Stimme der Melodie, kehre ihre Tonfolge um und schalte kurz Eigene Skala ein."},
+    {title:"Mixer und Effekte",mode:"orbit",preset:"Lektion 4 · Mixer und Effekte",
+     goal:"Pegel, Ausklang, Hall und Echo je Bahn einstellen.",
+     text:"Der globale Mixer zeigt immer die Kanäle des aktiven Modus. Volume macht lauter oder leiser, Decay bestimmt den Ausklang. Reverb und Delay sind Sends: Jede Bahn schickt ihren Anteil in einen gemeinsamen Raum und ein tempo-synchrones Echo. S ist Solo, M ist Stumm, M schlägt S. Der Edit-Knopf im Kanalzug springt zur Karte der Bahn.",
+     tryStep:"Ziehe den Delay-Send der Echo-Bahn hoch und höre, wie das Echo im Tempo antwortet. Dann Decay der Kick kurz und lang testen."},
+    {title:"Studie und Abschnitte",mode:"studie",preset:"Lektion 5 · Studie und Abschnitte",
+     goal:"Schichten über die Zeit aufbauen.",
+     text:"In Studie liegen bis zu sechs Layer als Polygone auf einem gemeinsamen Umlauf. Abschnitte bestimmen, welche Layer in welchem Takt spielen, so entsteht ein Aufbau statt einer Endlosschleife. Pausierende Layer bleiben gedimmt sichtbar. Aufbau erzeugen baut eine Steigerung über vier Abschnitte, danach kannst du jeden Abschnitt fein einstellen.",
+     tryStep:"Höre einen Durchlauf der Abschnitte und schalte dann in einem Abschnitt einen Layer an oder aus."},
+    {title:"Riff und Kette",mode:"riff",preset:"Lektion 6 · Riff und Kette",
+     goal:"Zellen als Phrase verstehen, Ending als Fill.",
+     text:"Die Zellen A, B und C sind Ringe mit eigenem Muster, die Kette bestimmt ihre Reihenfolge, jede Zelle spielt einen Takt. Die spielende Zelle ist hell und steht als Buchstabe in der Mitte. Das Ending spielt nur im letzten Takt über der Zelle, wie ein Fill am Phrasenende. Morph rotiert alle Zellenmuster nach jeder Phrase einen Punktabstand weiter, der Groove wandert langsam.",
+     tryStep:"Höre die Kette A A B C, schalte das Ending am Chip aus und wieder an, dann Morph einschalten und zwei Phrasen zuhören."},
+    {title:"Vom Groove zum Song",mode:"orbit",preset:"Lektion 7 · Groove zum Song",
+     goal:"Einen Groove in einen anderen Modus tragen.",
+     text:"Jede Szene und jedes Preset hat einen Download-Knopf für den JSON-Export. Importieren geht in jeden Modus: Ringe werden Layer oder Zellen plus Ending, Punkte, Stimmen, Pegel, Namen und Effekte wandern mit. In den Riff schaltet der Import Parallel ein und die Klicks aus, damit alle Bahnen gleichzeitig spielen, das Tempo wird umgerechnet. So wächst aus einem Groove ein Song in mehreren Modi.",
+     tryStep:"Exportiere dieses Lernpreset per Download-Knopf, wechsle in Studie oder Riff und importiere die Datei dort."},
+    {title:"Speichern und Export",mode:"orbit",preset:"Lektion 8 · Speichern und Export",
+     goal:"Eigene Arbeit sichern und in die DAW bringen.",
+     text:"Änderungen an Szenen und normalen Presets merkt sich die App als Entwurf, auch über Wechsel und Neuladen. Die pulsierende Diskette speichert, Verwerfen stellt den gespeicherten Stand wieder her. Lernpresets sind schreibgeschützt und starten immer sauber; einen Übungsstand speicherst du als eigene Szene. So bleibt dein Groove in diesem Browser, JSON ist dein Backup. MIDI bringt eine Spur je Bahn in die DAW, WAV rendert den Klang offline mit Effekten und Ausklang.",
+     tryStep:"Ändere einen Punkt, speichere den Stand mit „Szene speichern“ als eigene Szene und exportiere danach MIDI oder WAV in der Export-Gruppe."}
+  ];
+  var tutorialIndex=0;
+  function tutorialDone(){
+    try{
+      var raw=localStorage.getItem(TUTORIAL_KEY);
+      var list=raw?JSON.parse(raw):[];
+      return Array.isArray(list)?list:[];
+    }catch(e){ return []; }
+  }
+  function tutorialSaveDone(list){
+    try{ localStorage.setItem(TUTORIAL_KEY,JSON.stringify(list)); }catch(e){}
+  }
+  function renderTutorial(){
+    var done=tutorialDone();
+    var count=TUTORIAL_LESSONS.filter(function(_,i){return done.indexOf(i)>=0;}).length;
+    $("tutorialProgressBar").style.width=(count/TUTORIAL_LESSONS.length*100)+"%";
+    $("tutorialProgressLabel").textContent=count+" von "+TUTORIAL_LESSONS.length+" Lektionen erledigt";
+    var list=$("tutorialList");
+    list.innerHTML="";
+    TUTORIAL_LESSONS.forEach(function(lesson,i){
+      var b=document.createElement("button");
+      b.type="button";
+      b.className="tutorial-lesson"+(i===tutorialIndex?" active":"")+(done.indexOf(i)>=0?" done":"");
+      b.setAttribute("aria-current",i===tutorialIndex?"true":"false");
+      b.innerHTML='<span class="tutorial-num">'+(done.indexOf(i)>=0?"✓":(i+1))+'</span>'+
+        '<span class="tutorial-lesson-main"><span class="tutorial-lesson-title">'+escapeHTML(lesson.title)+'</span>'+
+        '<span class="tutorial-lesson-goal">'+escapeHTML(lesson.goal)+'</span></span>';
+      b.addEventListener("click",function(){ tutorialIndex=i; renderTutorial(); });
+      list.appendChild(b);
+    });
+    var lesson=TUTORIAL_LESSONS[tutorialIndex];
+    var isDone=done.indexOf(tutorialIndex)>=0;
+    $("tutorialDetail").innerHTML=
+      '<h3>Lektion '+(tutorialIndex+1)+' · '+escapeHTML(lesson.title)+'</h3>'+
+      '<p class="tutorial-goal">'+escapeHTML(lesson.goal)+'</p>'+
+      '<p>'+escapeHTML(lesson.text)+'</p>'+
+      '<p class="tutorial-try"><strong>Ausprobieren:</strong> '+escapeHTML(lesson.tryStep)+'</p>'+
+      '<div class="tutorial-actions">'+
+      '<button type="button" class="btn primary" id="tutorialLoadBtn">Lernpreset laden</button>'+
+      '<button type="button" class="btn" id="tutorialDoneBtn" aria-pressed="'+isDone+'">'+(isDone?"Erledigt ✓":"Als erledigt markieren")+'</button>'+
+      '</div>'+
+      '<div class="tutorial-nav">'+
+      '<button type="button" class="btn" id="tutorialPrevBtn"'+(tutorialIndex===0?" disabled":"")+'>Zurück</button>'+
+      '<button type="button" class="btn" id="tutorialNextBtn"'+(tutorialIndex===TUTORIAL_LESSONS.length-1?" disabled":"")+'>Weiter</button>'+
+      '</div>';
+    $("tutorialLoadBtn").addEventListener("click",function(){
+      var preset=(LIBRARY[lesson.mode]||[]).filter(function(p){return p.name===lesson.preset;})[0];
+      if(!preset){ showReadout("Lernpreset nicht gefunden"); return; }
+      if(state.appMode!==lesson.mode) switchAppMode(lesson.mode);
+      openPresetEntry(lesson.mode,preset);
+      tutorialDialog.close();
+      showReadout("Lektion "+(tutorialIndex+1)+": "+lesson.tryStep);
+      var stage=$("stageWrap");
+      if(stage&&stage.scrollIntoView) stage.scrollIntoView({behavior:"smooth",block:"start"});
+    });
+    $("tutorialDoneBtn").addEventListener("click",function(){
+      var next=tutorialDone();
+      var at=next.indexOf(tutorialIndex);
+      if(at>=0) next.splice(at,1); else next.push(tutorialIndex);
+      tutorialSaveDone(next);
+      renderTutorial();
+    });
+    $("tutorialPrevBtn").addEventListener("click",function(){
+      if(tutorialIndex>0){ tutorialIndex--; renderTutorial(); }
+    });
+    $("tutorialNextBtn").addEventListener("click",function(){
+      if(tutorialIndex<TUTORIAL_LESSONS.length-1){ tutorialIndex++; renderTutorial(); }
+    });
+  }
+  function openDialog(dialog,closeId){
+    if(dialog.showModal) dialog.showModal();
+    else dialog.setAttribute("open","");
+    dialog.scrollTop=0;
+    try{ $(closeId).focus({preventScroll:true}); }catch(e){}
+    dialog.scrollTop=0;
+  }
+  $("tutorialBtn").addEventListener("click",function(){
+    renderTutorial();
+    openDialog(tutorialDialog,"tutorialCloseBtn");
+  });
+  $("tutorialCloseBtn").addEventListener("click",function(){ tutorialDialog.close(); });
+  tutorialDialog.addEventListener("click",function(e){
+    if(e.target===tutorialDialog) tutorialDialog.close();
+  });
+  $("tutorialOverviewBtn").addEventListener("click",function(){
+    tutorialDialog.close();
+    openDialog(infoDialog,"infoCloseBtn");
   });
   $("infoCloseBtn").addEventListener("click",function(){ infoDialog.close(); });
   infoDialog.addEventListener("click",function(e){
@@ -10657,7 +11119,7 @@
     if(e.code!=="Space" || e.repeat) return;
     var t=e.target;
     if(t && (t.tagName==="INPUT"||t.tagName==="SELECT"||t.tagName==="TEXTAREA"||t.tagName==="BUTTON")) return;
-    if(infoDialog.open) return;
+    if(infoDialog.open||tutorialDialog.open) return;
     e.preventDefault();
     togglePlay();
   });
@@ -11283,6 +11745,9 @@
     sceneExportData:sceneExportData,
     sceneDownloadData:sceneDownloadData,
     translateSceneSpec:translateSceneSpec,
+    closeAllCards:closeAllCards,
+    groupOpen:groupOpen,
+    detailCardOpen:detailCardOpen,
     hydrateMode:hydrateMode,
     storeMyScenes:storeMyScenes,
     saveCurrentScene:saveCurrentScene,
@@ -11346,6 +11811,27 @@
     DEFAULT_GROUP_ORDER:DEFAULT_GROUP_ORDER
   };
 
+
+  /* Hinweise mobil hinter ?-Knopf: Desktop zeigt sie wie bisher,
+     mobil erst nach Antippen. Statuszeilen (aria-live) bleiben sichtbar. */
+  function enhanceHints(){
+    document.querySelectorAll(".group .hint-line:not([aria-live])").forEach(function(hint){
+      if(hint.dataset.hintEnhanced) return;
+      hint.dataset.hintEnhanced="1";
+      var btn=document.createElement("button");
+      btn.type="button"; btn.className="hint-toggle"; btn.textContent="?";
+      btn.setAttribute("aria-expanded","false");
+      btn.setAttribute("aria-label","Hinweis anzeigen");
+      btn.title="Hinweis anzeigen";
+      btn.addEventListener("click",function(){
+        var open=hint.classList.toggle("hint-open");
+        btn.setAttribute("aria-expanded",open?"true":"false");
+        btn.setAttribute("aria-label",open?"Hinweis ausblenden":"Hinweis anzeigen");
+      });
+      hint.parentNode.insertBefore(btn,hint);
+    });
+  }
+  var hintObserver=new MutationObserver(function(){ enhanceHints(); });
   /* ================= Start ================= */
   document.querySelectorAll("[data-view-opt]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -11357,6 +11843,8 @@
     });
   });
   wireGroupToggles(document);
+  enhanceHints();
+  hintObserver.observe(document.body,{childList:true,subtree:true});
   applyGroupOrder();
   restoreDraftsOnBoot();
   syncAllControls();
